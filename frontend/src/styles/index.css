@@ -49,6 +49,13 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
     letter-spacing: -0.02em;
   }
+
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+  }
 }
 
 /* Controlled Global Theme Transition (280ms cubic-bezier) */

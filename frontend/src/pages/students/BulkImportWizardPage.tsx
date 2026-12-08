@@ -143,16 +143,16 @@ export const BulkImportWizardPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
+    <div className="space-y-6 max-w-5xl mx-auto pb-12 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
             <UploadCloud className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Bulk Student Registration Wizard</h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h1 className="text-xl font-bold text-[#292126] dark:text-white">Bulk Student Registration Wizard</h1>
+            <p className="text-xs text-[#53434B] dark:text-[#c7b9c1] mt-0.5">
               3-Step automated CSV / Excel intake with row-level validation and sequential Register Number assignment
             </p>
           </div>
@@ -160,11 +160,11 @@ export const BulkImportWizardPage: React.FC = () => {
 
         {/* Wizard Step Indicator */}
         <div className="flex items-center gap-2 text-xs font-semibold">
-          <span className={`px-2.5 py-1 rounded-full ${step >= 1 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>1</span>
-          <span className="text-slate-300">&rarr;</span>
-          <span className={`px-2.5 py-1 rounded-full ${step >= 2 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>2</span>
-          <span className="text-slate-300">&rarr;</span>
-          <span className={`px-2.5 py-1 rounded-full ${step === 3 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>3</span>
+          <span className={`px-2.5 py-1 rounded-full ${step >= 1 ? 'bg-[#800021] text-white' : 'bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] dark:text-[#a89aa1]'}`}>1</span>
+          <span className="text-[#81747A] dark:text-[#5a4550]">&rarr;</span>
+          <span className={`px-2.5 py-1 rounded-full ${step >= 2 ? 'bg-[#800021] text-white' : 'bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] dark:text-[#a89aa1]'}`}>2</span>
+          <span className="text-[#81747A] dark:text-[#5a4550]">&rarr;</span>
+          <span className={`px-2.5 py-1 rounded-full ${step === 3 ? 'bg-[#800021] text-white' : 'bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] dark:text-[#a89aa1]'}`}>3</span>
         </div>
       </div>
 
@@ -173,14 +173,14 @@ export const BulkImportWizardPage: React.FC = () => {
         <div
           className={`p-4 rounded-xl text-sm flex items-center gap-3 border shadow-sm transition-all ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-              : 'bg-rose-50 text-rose-900 border-rose-200'
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/50'
+              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800/50'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -188,14 +188,14 @@ export const BulkImportWizardPage: React.FC = () => {
 
       {/* STEP 1: UPLOAD & PLACEMENT SELECTION */}
       {step === 1 && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-          <h2 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm space-y-6">
+          <h2 className="text-sm font-bold text-[#292126] dark:text-white border-b border-[#EADDE0] dark:border-[#38232c] pb-2">
             Step 1: Academic Target Placement & File Intake
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Programme</label>
+              <label className="block text-xs font-semibold text-[#53434B] dark:text-[#d1c3cb] mb-1">Programme</label>
               <select
                 value={selectedProgramme}
                 onChange={(e) => {
@@ -203,7 +203,7 @@ export const BulkImportWizardPage: React.FC = () => {
                   setSelectedBatch('');
                   setSelectedSection('');
                 }}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-[#800021]/25 focus:border-[#800021]"
               >
                 <option value="">Select Programme...</option>
                 {programmes.map((p: any) => (
@@ -215,7 +215,7 @@ export const BulkImportWizardPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Batch</label>
+              <label className="block text-xs font-semibold text-[#53434B] dark:text-[#d1c3cb] mb-1">Batch</label>
               <select
                 value={selectedBatch}
                 disabled={!selectedProgramme}
@@ -223,7 +223,7 @@ export const BulkImportWizardPage: React.FC = () => {
                   setSelectedBatch(e.target.value);
                   setSelectedSection('');
                 }}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:bg-slate-100"
+                className="w-full px-3 py-2 text-xs border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-[#800021]/25 focus:border-[#800021] disabled:bg-slate-100 dark:disabled:bg-[#1a1116] disabled:text-[#81747A] dark:disabled:text-[#7c6d75] disabled:cursor-not-allowed"
               >
                 <option value="">Select Batch...</option>
                 {batches.map((b: any) => (
@@ -235,12 +235,12 @@ export const BulkImportWizardPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Section</label>
+              <label className="block text-xs font-semibold text-[#53434B] dark:text-[#d1c3cb] mb-1">Section</label>
               <select
                 value={selectedSection}
                 disabled={!selectedBatch}
                 onChange={(e) => setSelectedSection(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:bg-slate-100"
+                className="w-full px-3 py-2 text-xs border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-[#800021]/25 focus:border-[#800021] disabled:bg-slate-100 dark:disabled:bg-[#1a1116] disabled:text-[#81747A] dark:disabled:text-[#7c6d75] disabled:cursor-not-allowed"
               >
                 <option value="">Select Section...</option>
                 {sections.map((s: any) => (
@@ -252,24 +252,24 @@ export const BulkImportWizardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-4">
+          <div className="p-4 bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl flex items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold text-slate-800 block">Download Template</span>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs font-bold text-[#292126] dark:text-white block">Download Template</span>
+              <span className="text-[11px] text-[#53434B] dark:text-[#c7b9c1]">
                 Official CSV format with headers: fullName, gender, contactNo, parentEmail, applicationId
               </span>
             </div>
             <a
               href="/api/v1/bulk/students/template"
               download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c] hover:bg-[#FFF0F3] dark:hover:bg-[#291b24] text-[#292126] dark:text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
             >
               <Download className="w-3.5 h-3.5" /> Download CSV Template
             </a>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-[#53434B] dark:text-[#d1c3cb] mb-1">
               Paste CSV Data (or leave empty to test with sample intake batch)
             </label>
             <textarea
@@ -277,11 +277,11 @@ export const BulkImportWizardPage: React.FC = () => {
               placeholder="fullName,gender,contactNo,parentEmail,parentContactNo,applicationId&#10;Kavitha Selvam,Female,+91 9876543210,parent@example.com,+91 9876543200,APP-2024-9001"
               value={csvRawText}
               onChange={(e) => setCsvRawText(e.target.value)}
-              className="w-full font-mono text-xs p-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full font-mono text-xs p-3 border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white placeholder-[#81747A] dark:placeholder-[#8f7e87] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#800021]/25 focus:border-[#800021]"
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="flex justify-end gap-3 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
             <Button
               variant="primary"
               size="md"
@@ -297,11 +297,11 @@ export const BulkImportWizardPage: React.FC = () => {
 
       {/* STEP 2: ROW VALIDATION PREVIEW */}
       {step === 2 && previewData && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm space-y-6">
+          <div className="flex items-center justify-between border-b border-[#EADDE0] dark:border-[#38232c] pb-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Step 2: Validation Preview</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-sm font-bold text-[#292126] dark:text-white">Step 2: Validation Preview</h2>
+              <p className="text-xs text-[#53434B] dark:text-[#c7b9c1]">
                 {previewData.validCount} valid record(s) ready to import &bull; {previewData.invalidCount} error(s) detected
               </p>
             </div>
@@ -314,10 +314,10 @@ export const BulkImportWizardPage: React.FC = () => {
           {/* Invalid Rows Alert if any */}
           {previewData.invalidRows.length > 0 && (
             <div className="space-y-2">
-              <span className="text-xs font-bold text-rose-700 block">Identified Row Validation Issues:</span>
+              <span className="text-xs font-bold text-rose-700 dark:text-rose-400 block">Identified Row Validation Issues:</span>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {previewData.invalidRows.map((inv: any, i: number) => (
-                  <div key={i} className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900">
+                  <div key={i} className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 rounded-xl text-xs text-rose-900 dark:text-rose-200">
                     <span className="font-bold">Row {inv.rowNumber}:</span> {inv.errors.join(', ')}
                   </div>
                 ))}
@@ -327,10 +327,10 @@ export const BulkImportWizardPage: React.FC = () => {
 
           {/* Valid Rows Table */}
           <div>
-            <span className="text-xs font-bold text-slate-800 block mb-2">Valid Students Ready for Registration:</span>
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
+            <span className="text-xs font-bold text-[#292126] dark:text-white block mb-2">Valid Students Ready for Registration:</span>
+            <div className="overflow-x-auto border border-[#EADDE0] dark:border-[#38232c] rounded-xl">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <thead className="bg-[#FFF8F6] dark:bg-[#140D11] text-[#53434B] dark:text-[#c7b9c1] font-semibold border-b border-[#EADDE0] dark:border-[#38232c]">
                   <tr>
                     <th className="py-2.5 px-3">#</th>
                     <th className="py-2.5 px-3">Student Name</th>
@@ -339,14 +339,14 @@ export const BulkImportWizardPage: React.FC = () => {
                     <th className="py-2.5 px-3">App ID</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tbody className="divide-y divide-[#EADDE0] dark:divide-[#38232c] text-[#292126] dark:text-white">
                   {previewData.validRows.map((r: any, idx: number) => (
-                    <tr key={idx} className="hover:bg-slate-50">
-                      <td className="py-2.5 px-3 font-mono text-slate-400">{r.rowNumber}</td>
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">{r.fullName}</td>
+                    <tr key={idx} className="hover:bg-[#FFF8F6] dark:hover:bg-[#291b24]">
+                      <td className="py-2.5 px-3 font-mono text-[#81747A] dark:text-[#a89aa1]">{r.rowNumber}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[#292126] dark:text-white">{r.fullName}</td>
                       <td className="py-2.5 px-3">{r.gender}</td>
                       <td className="py-2.5 px-3 font-mono">{r.contactNo}</td>
-                      <td className="py-2.5 px-3 font-mono text-indigo-600">{r.applicationId}</td>
+                      <td className="py-2.5 px-3 font-mono text-[#800021] dark:text-[#f0abb9]">{r.applicationId}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -354,7 +354,7 @@ export const BulkImportWizardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-3 border-t border-slate-100">
+          <div className="flex justify-between items-center pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
             <Button variant="secondary" size="sm" icon={<ArrowLeft className="w-4 h-4" />} onClick={() => setStep(1)}>
               Back
             </Button>
@@ -373,27 +373,27 @@ export const BulkImportWizardPage: React.FC = () => {
 
       {/* STEP 3: CONFIRMATION & REGISTER NUMBERS */}
       {step === 3 && importResult && (
-        <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center space-y-6">
-          <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto">
+        <div className="bg-white dark:bg-[#1e151b] p-8 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm text-center space-y-6">
+          <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Bulk Registration Complete!</h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <h2 className="text-xl font-bold text-[#292126] dark:text-white">Bulk Registration Complete!</h2>
+            <p className="text-xs text-[#53434B] dark:text-[#c7b9c1] mt-1">
               Successfully generated Register Numbers for {importResult.importedCount} student(s) in active section
             </p>
           </div>
 
           {/* Generated Numbers Table */}
-          <div className="max-w-2xl mx-auto border border-slate-200 rounded-xl overflow-hidden text-left text-xs">
-            <div className="bg-slate-50 p-3 font-bold text-slate-700 border-b border-slate-200">
+          <div className="max-w-2xl mx-auto border border-[#EADDE0] dark:border-[#38232c] rounded-xl overflow-hidden text-left text-xs">
+            <div className="bg-[#FFF8F6] dark:bg-[#140D11] p-3 font-bold text-[#292126] dark:text-white border-b border-[#EADDE0] dark:border-[#38232c]">
               Assigned Register Numbers
             </div>
-            <div className="divide-y divide-slate-100 max-h-60 overflow-y-auto">
+            <div className="divide-y divide-[#EADDE0] dark:divide-[#38232c] max-h-60 overflow-y-auto">
               {importResult.students.map((s: any) => (
                 <div key={s.id} className="p-3 flex items-center justify-between">
-                  <span className="font-semibold text-slate-900">{s.fullName}</span>
+                  <span className="font-semibold text-[#292126] dark:text-white">{s.fullName}</span>
                   <Badge variant="primary" size="sm" className="font-mono">
                     {s.registerNo}
                   </Badge>
