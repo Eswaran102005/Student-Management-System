@@ -222,10 +222,24 @@ export const DashboardPage: React.FC = () => {
 
   const isAllDropdownsSelected = Boolean(selectedProg && selectedBatch && selectedSec);
 
+  // 1b. Query Active Semester boundaries for date picker guard
+  const { data: semestersList } = useQuery({
+    queryKey: ['dashboard-semesters'],
+    queryFn: async () => {
+      const res = await api.get('/masters/semesters');
+      return (res.data.data || []) as Array<{ id: string; startDate: string; endDate: string; isActive: boolean }>;
+    },
+  });
+  const activeSemesterStartStr = useMemo(() => {
+    const active = semestersList?.find((s) => s.isActive);
+    return active?.startDate ? new Date(active.startDate).toISOString().split('T')[0] : undefined;
+  }, [semestersList]);
+
   // 2. Query Hours Status for the selected section and date
   const {
     data: hoursStatusData,
     isLoading: isHoursLoading,
+    error: hoursError,
     refetch: refetchHours,
   } = useQuery({
     queryKey: ['hours-status', selectedProg, selectedBatch, selectedSec, selectedDate],
@@ -248,7 +262,9 @@ export const DashboardPage: React.FC = () => {
       };
     },
     enabled: isAllDropdownsSelected && Boolean(selectedDate),
+    retry: false,
   });
+  const dateRestrictionMessage = (hoursError as any)?.response?.data?.message || null;
 
   // 3. Query Session Students for Drawer Marking
   const { data: sessionData, isLoading: isSessionLoading } = useQuery({
@@ -471,7 +487,11 @@ export const DashboardPage: React.FC = () => {
             >
               <CalendarIcon className="w-3.5 h-3.5" />
               <span>
-                {hoursStatusData?.isNonWorkingDay
+                {dateRestrictionMessage
+                  ? 'Restricted Date'
+                  : !isAllDropdownsSelected
+                  ? 'Select Filters'
+                  : hoursStatusData?.isNonWorkingDay
                   ? 'Non-Working Day'
                   : hoursStatusData?.dayOrder
                   ? `Day Order ${hoursStatusData.dayOrder}`
@@ -551,6 +571,7 @@ export const DashboardPage: React.FC = () => {
             </label>
             <input
               type="date"
+              min={activeSemesterStartStr}
               max={todayStr}
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
@@ -627,8 +648,28 @@ export const DashboardPage: React.FC = () => {
               </span>
             </div>
 
-            {/* Non-working day warning */}
-            {hoursStatusData?.isNonWorkingDay && (
+            {/* Missing dropdown selection empty state ("No Records Found") */}
+            {!isAllDropdownsSelected ? (
+              <div className="p-8 rounded-2xl bg-[#FFF8F6] dark:bg-[#140D11] border border-dashed border-[#EADDE0] dark:border-[#38232c] text-center space-y-2">
+                <Users className="w-8 h-8 text-[#800021]/40 mx-auto" />
+                <h4 className="font-extrabold text-sm text-[#292126] dark:text-white">
+                  No Records Found
+                </h4>
+                <p className="text-xs text-[#81747A] dark:text-[#a89aa1] max-w-md mx-auto">
+                  Please select Programme, Batch, Section, and Date from the filter bar above to load hourly attendance.
+                </p>
+              </div>
+            ) : dateRestrictionMessage ? (
+              <div className="p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-300 dark:border-rose-800 text-center space-y-2">
+                <ShieldAlert className="w-8 h-8 text-rose-600 dark:text-rose-400 mx-auto" />
+                <h4 className="font-extrabold text-sm text-rose-900 dark:text-rose-200">
+                  Date Not Selectable
+                </h4>
+                <p className="text-xs text-rose-800 dark:text-rose-300 max-w-md mx-auto">
+                  {dateRestrictionMessage}
+                </p>
+              </div>
+            ) : hoursStatusData?.isNonWorkingDay ? (
               <div className="p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-800 text-center space-y-2">
                 <ShieldAlert className="w-8 h-8 text-amber-600 dark:text-amber-400 mx-auto" />
                 <h4 className="font-extrabold text-sm text-amber-900 dark:text-amber-200">
@@ -639,10 +680,10 @@ export const DashboardPage: React.FC = () => {
                     'Attendance marking is disabled because this date is designated as a holiday in the academic calendar.'}
                 </p>
               </div>
-            )}
+            ) : null}
 
             {/* Hour Cards Grid */}
-            {!hoursStatusData?.isNonWorkingDay && (
+            {isAllDropdownsSelected && !dateRestrictionMessage && !hoursStatusData?.isNonWorkingDay && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {isHoursLoading ? (
                   Array.from({ length: 6 }).map((_, i) => (
@@ -1072,7 +1113,7 @@ export const DashboardPage: React.FC = () => {
                       <Users className="w-10 h-10 text-[#800021]/30 mx-auto" />
                       <div>
                         <p className="font-extrabold text-sm text-[#292126] dark:text-white">
-                          No Students Enrolled in this Section
+                          No Records Found — No Students Enrolled in this Section
                         </p>
                         <p className="text-[11px] text-[#53434B] dark:text-[#c7b9c1] max-w-xs mx-auto mt-1">
                           This batch/section currently has 0 registered students. Switch to an active section with students to mark attendance.

@@ -147,6 +147,21 @@ describe('Phase 7: Reports Engine Integration Tests', () => {
       expect(res.body.data).toHaveProperty('proformas');
       expect(res.body.data.proformas.length).toBeGreaterThan(0);
     });
+
+    it('should warn when future month is selected in Boost Up report', async () => {
+      const res = await request(app)
+        .get('/api/v1/reports/boost-up')
+        .set('Authorization', `Bearer ${staffToken}`)
+        .query({
+          programmeId,
+          batchId,
+          sectionId,
+          month: '2029-12',
+        });
+
+      expect(res.status).toBe(200);
+      expect(res.body.data.warningMessage).toContain('Future month selected');
+    });
   });
 
   describe('Binary Report Export Engine (PDF & Excel)', () => {
@@ -182,6 +197,26 @@ describe('Phase 7: Reports Engine Integration Tests', () => {
       expect(res.status).toBe(200);
       expect(res.header['content-type']).toContain('application/pdf');
       expect(res.header['content-disposition']).toContain('attachment');
+    });
+
+    it('should export monthly, semester, and boost-up reports as Excel', async () => {
+      const monthlyRes = await request(app)
+        .get('/api/v1/reports/export/monthly/excel')
+        .set('Authorization', `Bearer ${staffToken}`)
+        .query({ programmeId, batchId, sectionId, month: '2026-10' });
+      expect(monthlyRes.status).toBe(200);
+
+      const semRes = await request(app)
+        .get('/api/v1/reports/export/semester/excel')
+        .set('Authorization', `Bearer ${staffToken}`)
+        .query({ programmeId, batchId, sectionId });
+      expect(semRes.status).toBe(200);
+
+      const boostRes = await request(app)
+        .get('/api/v1/reports/export/boost_up/excel')
+        .set('Authorization', `Bearer ${staffToken}`)
+        .query({ programmeId, batchId, sectionId });
+      expect(boostRes.status).toBe(200);
     });
   });
 });

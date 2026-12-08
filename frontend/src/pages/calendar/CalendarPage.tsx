@@ -39,6 +39,10 @@ export const CalendarPage: React.FC = () => {
   const [calendarLevels, setCalendarLevels] = useState<any[]>([]);
   const [activities, setActivities] = useState<any[]>([]);
   const [nonWorkingDays, setNonWorkingDays] = useState<any[]>([]);
+  const [workingDaySplits, setWorkingDaySplits] = useState<any[]>([]);
+  const [courseConfigs, setCourseConfigs] = useState<any[]>([]);
+  const [programmes, setProgrammes] = useState<any[]>([]);
+  const [selectedLevelId, setSelectedLevelId] = useState<string>('');
 
   // Generator form
   const [totalDayOrders, setTotalDayOrders] = useState<number>(6);
@@ -52,12 +56,29 @@ export const CalendarPage: React.FC = () => {
   const [isHourModalOpen, setIsHourModalOpen] = useState(false);
   const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
   const [isSubActivityModalOpen, setIsSubActivityModalOpen] = useState(false);
+  const [isLevelModalOpen, setIsLevelModalOpen] = useState(false);
+  const [isNonWorkingModalOpen, setIsNonWorkingModalOpen] = useState(false);
+  const [isWorkingSplitModalOpen, setIsWorkingSplitModalOpen] = useState(false);
+  const [isCourseConfigModalOpen, setIsCourseConfigModalOpen] = useState(false);
 
   // Form states
   const [holidayForm, setHolidayForm] = useState({ name: '', date: '', description: '', isRestricted: false });
   const [hourForm, setHourForm] = useState({ calendarLevelId: '', hourNumber: 1, name: '', startTime: '09:00', endTime: '10:00', sessionType: 'FN' });
   const [activityForm, setActivityForm] = useState({ name: '' });
   const [subActivityForm, setSubActivityForm] = useState({ activityId: '', name: '' });
+  const [levelForm, setLevelForm] = useState({
+    name: '',
+    code: '',
+    session: '',
+    startDate: '',
+    endDate: '',
+    noOfWorkingDays: 90,
+    noOfWorkingHours: 6,
+    workingDaysPerWeek: 5,
+  });
+  const [nonWorkingForm, setNonWorkingForm] = useState({ date: '', reason: '' });
+  const [workingSplitForm, setWorkingSplitForm] = useState({ date: '', activityId: '', description: '' });
+  const [courseConfigForm, setCourseConfigForm] = useState({ programmeId: '', calendarLevelId: '' });
 
   useEffect(() => {
     fetchInitialCalendarData();
@@ -65,12 +86,15 @@ export const CalendarPage: React.FC = () => {
 
   const fetchInitialCalendarData = async () => {
     try {
-      const [semRes, holRes, levRes, actRes, nwdRes] = await Promise.all([
+      const [semRes, holRes, levRes, actRes, nwdRes, splitRes, cfgRes, progRes] = await Promise.all([
         api.get('/masters/semesters'),
         api.get('/calendar/holidays'),
         api.get('/calendar/levels'),
         api.get('/calendar/activities'),
         api.get('/calendar/non-working-days'),
+        api.get('/calendar/working-day-splits'),
+        api.get('/calendar/course-configs'),
+        api.get('/masters/programmes'),
       ]);
 
       if (semRes.data.success) {
@@ -83,11 +107,15 @@ export const CalendarPage: React.FC = () => {
       if (levRes.data.success) {
         setCalendarLevels(levRes.data.data);
         if (levRes.data.data.length > 0) {
-          setHourForm((prev) => ({ ...prev, calendarLevelId: levRes.data.data[0].id }));
+          setHourForm((prev) => ({ ...prev, calendarLevelId: prev.calendarLevelId || levRes.data.data[0].id }));
+          setSelectedLevelId((prev) => prev || levRes.data.data[0].id);
         }
       }
       if (actRes.data.success) setActivities(actRes.data.data);
       if (nwdRes.data.success) setNonWorkingDays(nwdRes.data.data);
+      if (splitRes.data.success) setWorkingDaySplits(splitRes.data.data);
+      if (cfgRes.data.success) setCourseConfigs(cfgRes.data.data);
+      if (progRes.data.success) setProgrammes(progRes.data.data);
     } catch (err) {
       console.error('Failed to fetch calendar data:', err);
       toast.error('Data Load Error', 'Could not load institutional calendar configuration.');
@@ -182,6 +210,84 @@ export const CalendarPage: React.FC = () => {
       }
     } catch (err: any) {
       toast.error('Sub-Activity Error', err.response?.data?.message || 'Failed to create sub-activity.');
+    }
+  };
+
+  // Calendar Level creation
+  const handleCreateLevel = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await api.post('/calendar/levels', {
+        ...levelForm,
+        noOfWorkingDays: Number(levelForm.noOfWorkingDays),
+        noOfWorkingHours: Number(levelForm.noOfWorkingHours),
+        workingDaysPerWeek: Number(levelForm.workingDaysPerWeek),
+      });
+      if (res.data.success) {
+        setIsLevelModalOpen(false);
+        setLevelForm({
+          name: '',
+          code: '',
+          session: '',
+          startDate: '',
+          endDate: '',
+          noOfWorkingDays: 90,
+          noOfWorkingHours: 6,
+          workingDaysPerWeek: 5,
+        });
+        fetchInitialCalendarData();
+        toast.success('Calendar Level Created', 'Academic calendar tier saved and ready for course mapping.');
+      }
+    } catch (err: any) {
+      toast.error('Calendar Level Error', err.response?.data?.message || 'Failed to create calendar level.');
+    }
+  };
+
+  // Non-Working Day creation
+  const handleCreateNonWorkingDay = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await api.post('/calendar/non-working-days', nonWorkingForm);
+      if (res.data.success) {
+        setIsNonWorkingModalOpen(false);
+        setNonWorkingForm({ date: '', reason: '' });
+        fetchInitialCalendarData();
+        toast.success('Non-Working Day Mapped', 'Attendance marking will be blocked on this date.');
+      }
+    } catch (err: any) {
+      toast.error('Mapping Error', err.response?.data?.message || 'Failed to map non-working day.');
+    }
+  };
+
+  // Working Day Split creation
+  const handleCreateWorkingSplit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await api.post('/calendar/working-day-splits', workingSplitForm);
+      if (res.data.success) {
+        setIsWorkingSplitModalOpen(false);
+        setWorkingSplitForm({ date: '', activityId: '', description: '' });
+        fetchInitialCalendarData();
+        toast.success('Working Day Split Saved', 'Working day mapped to selected institutional activity.');
+      }
+    } catch (err: any) {
+      toast.error('Split Error', err.response?.data?.message || 'Failed to split working day.');
+    }
+  };
+
+  // Course Calendar Config mapping
+  const handleSaveCourseConfig = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await api.post('/calendar/course-configs', courseConfigForm);
+      if (res.data.success) {
+        setIsCourseConfigModalOpen(false);
+        setCourseConfigForm({ programmeId: '', calendarLevelId: '' });
+        fetchInitialCalendarData();
+        toast.success('Course Configured', res.data.message || 'Programme mapped to calendar level.');
+      }
+    } catch (err: any) {
+      toast.error('Course Configuration Error', err.response?.data?.message || 'Failed to map course calendar.');
     }
   };
 
@@ -615,14 +721,33 @@ export const CalendarPage: React.FC = () => {
           >
             {/* Levels Card */}
             <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] p-6 shadow-xs space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                Calendar Tiers & Levels
-              </h3>
+              <div className="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                    Calendar Tiers & Levels
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Define session dates, total working days, and daily hours per academic level.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setIsLevelModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a] transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Create Calendar Level
+                </button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {calendarLevels.map((lvl) => (
                   <div
                     key={lvl.id}
-                    className="p-4 rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] space-y-2"
+                    onClick={() => setSelectedLevelId(lvl.id)}
+                    className={`p-4 rounded-xl border transition-all cursor-pointer space-y-2 ${
+                      (selectedLevelId || calendarLevels[0]?.id) === lvl.id
+                        ? 'border-[#800021] bg-[#fdf2f4] dark:bg-[#400010]/30'
+                        : 'border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24]'
+                    }`}
                   >
                     <div className="flex items-center justify-between">
                       <h4 className="font-bold text-slate-900 dark:text-white text-sm">{lvl.name}</h4>
@@ -632,12 +757,50 @@ export const CalendarPage: React.FC = () => {
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                       <div>Session Split: <span className="font-bold text-slate-800 dark:text-slate-100">{lvl.session}</span></div>
+                      <div>Duration: <span className="font-bold text-slate-800 dark:text-slate-100">{new Date(lvl.startDate).toLocaleDateString()} – {new Date(lvl.endDate).toLocaleDateString()}</span></div>
+                      <div>Working Days: <span className="font-bold text-slate-800 dark:text-slate-100">{lvl.noOfWorkingDays} Days ({lvl.workingDaysPerWeek} Days/Week)</span></div>
                       <div>Teaching Hours: <span className="font-bold text-slate-800 dark:text-slate-100">{lvl.noOfWorkingHours} Hours / Day</span></div>
-                      <div>Working Days: <span className="font-bold text-slate-800 dark:text-slate-100">{lvl.workingDaysPerWeek} Days / Week</span></div>
                     </div>
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Course Calendar Configuration Card */}
+            <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] p-6 shadow-xs space-y-4">
+              <div className="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                    Configure Course to Calendar Level
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Bind each Degree Programme / Course to its institutional Calendar Level and Hour Schedule.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setIsCourseConfigModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-[#800021] dark:text-[#FFE4D8] hover:border-[#800021] transition-colors cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  Configure Course
+                </button>
+              </div>
+              {courseConfigs.length === 0 ? (
+                <p className="text-xs text-slate-500 italic py-2">No courses mapped to a calendar level yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {courseConfigs.map((cfg) => (
+                    <div key={cfg.id} className="p-3.5 rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24]">
+                      <div className="font-bold text-xs text-[#800021] dark:text-[#f0abb9]">
+                        {cfg.programme?.code} — {cfg.programme?.name || 'Programme'}
+                      </div>
+                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-1">
+                        Level: {cfg.calendarLevel?.name} ({cfg.calendarLevel?.session})
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Hours Grid */}
@@ -661,7 +824,7 @@ export const CalendarPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                {calendarLevels[0]?.hourMappings?.map((h: any) => (
+                {(calendarLevels.find((l) => l.id === selectedLevelId) || calendarLevels[0])?.hourMappings?.map((h: any) => (
                   <div
                     key={h.id}
                     className="p-3.5 rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-center space-y-2 hover:border-[#800021] transition-all"
@@ -746,6 +909,49 @@ export const CalendarPage: React.FC = () => {
                 </div>
               ))}
             </div>
+
+            {/* Split Working Days by Activity */}
+            <div className="pt-4 border-t border-[#EADDE0] dark:border-[#382630] space-y-3">
+              <div className="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                    Split Working Days by Activity ({workingDaySplits.length})
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Allocate specific working calendar dates to institutional activities.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setIsWorkingSplitModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-[#800021] dark:text-[#FFE4D8] hover:border-[#800021] transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Split Working Day
+                </button>
+              </div>
+
+              {workingDaySplits.length === 0 ? (
+                <p className="text-xs text-slate-400 italic">No working days split by activity yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {workingDaySplits.map((sp) => (
+                    <div key={sp.id} className="p-3.5 rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-bold text-[#800021] dark:text-[#f0abb9]">
+                          {new Date(sp.date).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+                        </span>
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                          {sp.activity?.name || 'Activity'}
+                        </span>
+                      </div>
+                      {sp.description && (
+                        <p className="text-xs text-slate-600 dark:text-slate-300">{sp.description}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </motion.div>
         )}
 
@@ -758,13 +964,22 @@ export const CalendarPage: React.FC = () => {
             exit={{ opacity: 0, y: -8 }}
             className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] p-6 shadow-xs space-y-4"
           >
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                Mapped Non-Working Days
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Attendance marking is automatically blocked on these dates as required by Core Rule #3.
-              </p>
+            <div className="flex flex-wrap justify-between items-center gap-3">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                  Mapped Non-Working Days
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Attendance marking is automatically blocked on these dates as required by Core Rule #3.
+                </p>
+              </div>
+              <button
+                onClick={() => setIsNonWorkingModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a] transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Map Non-Working Day
+              </button>
             </div>
 
             <DataTable
@@ -1006,6 +1221,268 @@ export const CalendarPage: React.FC = () => {
               className="px-5 py-2 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a]"
             >
               Create Sub-Activity
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Create Calendar Level Modal */}
+      <Modal isOpen={isLevelModalOpen} onClose={() => setIsLevelModalOpen(false)} title="Create & Map Calendar Level">
+        <form onSubmit={handleCreateLevel} className="space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Level Name *
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Undergraduate Odd Sem"
+                value={levelForm.name}
+                onChange={(e) => setLevelForm({ ...levelForm, name: e.target.value })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Level Code *
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. UG_ODD_2026"
+                value={levelForm.code}
+                onChange={(e) => setLevelForm({ ...levelForm, code: e.target.value.toUpperCase() })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-mono font-semibold"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Academic Session *
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. 2026-2027 ODD"
+              value={levelForm.session}
+              onChange={(e) => setLevelForm({ ...levelForm, session: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Start Date *
+              </label>
+              <input
+                type="date"
+                value={levelForm.startDate}
+                onChange={(e) => setLevelForm({ ...levelForm, startDate: e.target.value })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                End Date *
+              </label>
+              <input
+                type="date"
+                value={levelForm.endDate}
+                onChange={(e) => setLevelForm({ ...levelForm, endDate: e.target.value })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Working Days *
+              </label>
+              <input
+                type="number"
+                min={1}
+                value={levelForm.noOfWorkingDays}
+                onChange={(e) => setLevelForm({ ...levelForm, noOfWorkingDays: Number(e.target.value) })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Working Hours *
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={12}
+                value={levelForm.noOfWorkingHours}
+                onChange={(e) => setLevelForm({ ...levelForm, noOfWorkingHours: Number(e.target.value) })}
+                required
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Days / Week *
+              </label>
+              <select
+                value={levelForm.workingDaysPerWeek}
+                onChange={(e) => setLevelForm({ ...levelForm, workingDaysPerWeek: Number(e.target.value) })}
+                className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+              >
+                <option value={5}>5 Days</option>
+                <option value={6}>6 Days</option>
+              </select>
+            </div>
+          </div>
+          <div className="flex justify-end gap-3 pt-3">
+            <button type="button" onClick={() => setIsLevelModalOpen(false)} className="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              Cancel
+            </button>
+            <button type="submit" className="px-5 py-2 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a]">
+              Save Calendar Level
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Map Non-Working Day Modal */}
+      <Modal isOpen={isNonWorkingModalOpen} onClose={() => setIsNonWorkingModalOpen(false)} title="Map Non-Working Day">
+        <form onSubmit={handleCreateNonWorkingDay} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Date *
+            </label>
+            <input
+              type="date"
+              value={nonWorkingForm.date}
+              onChange={(e) => setNonWorkingForm({ ...nonWorkingForm, date: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Reason *
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Annual Maintenance / Local Holiday"
+              value={nonWorkingForm.reason}
+              onChange={(e) => setNonWorkingForm({ ...nonWorkingForm, reason: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            />
+          </div>
+          <div className="flex justify-end gap-3 pt-3">
+            <button type="button" onClick={() => setIsNonWorkingModalOpen(false)} className="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              Cancel
+            </button>
+            <button type="submit" className="px-5 py-2 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a]">
+              Save Non-Working Day
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Split Working Day Modal */}
+      <Modal isOpen={isWorkingSplitModalOpen} onClose={() => setIsWorkingSplitModalOpen(false)} title="Split Working Day by Activity">
+        <form onSubmit={handleCreateWorkingSplit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Working Date *
+            </label>
+            <input
+              type="date"
+              value={workingSplitForm.date}
+              onChange={(e) => setWorkingSplitForm({ ...workingSplitForm, date: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Activity *
+            </label>
+            <select
+              value={workingSplitForm.activityId}
+              onChange={(e) => setWorkingSplitForm({ ...workingSplitForm, activityId: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            >
+              <option value="">Select Activity</option>
+              {activities.map((a) => (
+                <option key={a.id} value={a.id}>{a.name}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Description
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Forenoon classes, Afternoon Seminar"
+              value={workingSplitForm.description}
+              onChange={(e) => setWorkingSplitForm({ ...workingSplitForm, description: e.target.value })}
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            />
+          </div>
+          <div className="flex justify-end gap-3 pt-3">
+            <button type="button" onClick={() => setIsWorkingSplitModalOpen(false)} className="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              Cancel
+            </button>
+            <button type="submit" className="px-5 py-2 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a]">
+              Save Working Split
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Configure Course Calendar Level Modal */}
+      <Modal isOpen={isCourseConfigModalOpen} onClose={() => setIsCourseConfigModalOpen(false)} title="Configure Course Calendar Level">
+        <form onSubmit={handleSaveCourseConfig} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Course / Programme *
+            </label>
+            <select
+              value={courseConfigForm.programmeId}
+              onChange={(e) => setCourseConfigForm({ ...courseConfigForm, programmeId: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            >
+              <option value="">Select Course / Programme</option>
+              {programmes.map((p) => (
+                <option key={p.id} value={p.id}>{p.code} — {p.name}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Calendar Level *
+            </label>
+            <select
+              value={courseConfigForm.calendarLevelId}
+              onChange={(e) => setCourseConfigForm({ ...courseConfigForm, calendarLevelId: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold"
+            >
+              <option value="">Select Calendar Level</option>
+              {calendarLevels.map((l) => (
+                <option key={l.id} value={l.id}>{l.name} ({l.session})</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex justify-end gap-3 pt-3">
+            <button type="button" onClick={() => setIsCourseConfigModalOpen(false)} className="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              Cancel
+            </button>
+            <button type="submit" className="px-5 py-2 text-xs font-bold rounded-xl bg-[#800021] text-white hover:bg-[#66001a]">
+              Map Course Level
             </button>
           </div>
         </form>

@@ -307,7 +307,7 @@ export async function getDayOrderForDate(req: Request, res: Response, next: Next
     }
 
     const queryDate = new Date(String(date));
-    queryDate.setHours(0, 0, 0, 0);
+    queryDate.setUTCHours(0, 0, 0, 0);
 
     // 1. Check if it's explicitly a non-working day
     const nonWorking = await prisma.nonWorkingDay.findFirst({
@@ -371,6 +371,125 @@ export async function getDayOrderForDate(req: Request, res: Response, next: Next
         dayOrder: !isWeekend ? ((dayOfWeek - 1) % 6) + 1 : null,
         reason: isWeekend ? 'Sunday' : undefined,
       },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 8. WORKING DAY SPLITS BY ACTIVITY
+// ----------------------------------------------------
+const workingDaySplitSchema = z.object({
+  date: z.string().transform((str) => new Date(str)),
+  activityId: z.string().min(1, 'Activity is required'),
+  description: z.string().optional(),
+});
+
+export async function listWorkingDaySplits(req: Request, res: Response, next: NextFunction) {
+  try {
+    const [splits, activities] = await Promise.all([
+      prisma.workingDaySplit.findMany({ orderBy: { date: 'asc' } }),
+      prisma.activity.findMany({ include: { subActivities: true } }),
+    ]);
+    const activityMap = new Map(activities.map((a) => [a.id, a]));
+    const enriched = splits.map((s) => ({
+      ...s,
+      activity: activityMap.get(s.activityId) || null,
+    }));
+    return res.json({ success: true, data: enriched });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function createWorkingDaySplit(req: Request, res: Response, next: NextFunction) {
+  try {
+    const data = workingDaySplitSchema.parse(req.body);
+    const activity = await prisma.activity.findUnique({ where: { id: data.activityId } });
+    if (!activity) {
+      return res.status(404).json({ success: false, message: 'Selected activity not found' });
+    }
+    const split = await prisma.workingDaySplit.create({
+      data: {
+        date: data.date,
+        activityId: data.activityId,
+        description: data.description || null,
+      },
+    });
+    return res.status(201).json({
+      success: true,
+      message: `Working day split saved for ${activity.name}`,
+      data: { ...split, activity },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 9. COURSE CALENDAR CONFIGURATION (PROGRAMME -> LEVEL)
+// ----------------------------------------------------
+const courseCalendarConfigSchema = z.object({
+  programmeId: z.string().min(1, 'Programme / Course is required'),
+  calendarLevelId: z.string().min(1, 'Calendar Level is required'),
+});
+
+export async function listCourseCalendarConfigs(req: Request, res: Response, next: NextFunction) {
+  try {
+    const [configs, programmes] = await Promise.all([
+      prisma.courseCalendarConfig.findMany({
+        include: { calendarLevel: true },
+      }),
+      prisma.programme.findMany({ orderBy: { code: 'asc' } }),
+    ]);
+    const progMap = new Map(programmes.map((p) => [p.id, p]));
+    const enriched = configs.map((c) => ({
+      ...c,
+      programme: progMap.get(c.programmeId) || null,
+    }));
+    return res.json({ success: true, data: enriched });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function upsertCourseCalendarConfig(req: Request, res: Response, next: NextFunction) {
+  try {
+    const data = courseCalendarConfigSchema.parse(req.body);
+    const [programme, calendarLevel] = await Promise.all([
+      prisma.programme.findUnique({ where: { id: data.programmeId } }),
+      prisma.calendarLevel.findUnique({ where: { id: data.calendarLevelId } }),
+    ]);
+    if (!programme) {
+      return res.status(404).json({ success: false, message: 'Selected course/programme not found' });
+    }
+    if (!calendarLevel) {
+      return res.status(404).json({ success: false, message: 'Selected calendar level not found' });
+    }
+
+    const existing = await prisma.courseCalendarConfig.findFirst({
+      where: { programmeId: data.programmeId },
+    });
+
+    const config = existing
+      ? await prisma.courseCalendarConfig.update({
+          where: { id: existing.id },
+          data: { calendarLevelId: data.calendarLevelId },
+          include: { calendarLevel: true },
+        })
+      : await prisma.courseCalendarConfig.create({
+          data: {
+            programmeId: data.programmeId,
+            calendarLevelId: data.calendarLevelId,
+          },
+          include: { calendarLevel: true },
+        });
+
+    return res.status(existing ? 200 : 201).json({
+      success: true,
+      message: `${programme.code} mapped to ${calendarLevel.name}`,
+      data: { ...config, programme },
     });
   } catch (err) {
     next(err);

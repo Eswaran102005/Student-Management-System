@@ -95,6 +95,48 @@ describe('Phase 3: Calendar Module Integration Tests', () => {
       expect(subRes.status).toBe(201);
       expect(subRes.body.data.name).toBe('Coding Hackathon 2024');
     });
+
+    it('should split working days by activity and configure course calendar level', async () => {
+      const activity = await prisma.activity.findFirst();
+      const programme = await prisma.programme.findFirst();
+      const level = await prisma.calendarLevel.findFirst();
+      expect(activity).toBeDefined();
+      expect(programme).toBeDefined();
+      expect(level).toBeDefined();
+
+      const splitRes = await request(app)
+        .post('/api/v1/calendar/working-day-splits')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          date: '2026-10-15',
+          activityId: activity!.id,
+          description: 'Forenoon Lecture + Afternoon Workshop',
+        });
+      expect(splitRes.status).toBe(201);
+      expect(splitRes.body.data.activity.name).toBe(activity!.name);
+
+      const listSplitsRes = await request(app)
+        .get('/api/v1/calendar/working-day-splits')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(listSplitsRes.status).toBe(200);
+      expect(listSplitsRes.body.data.length).toBeGreaterThan(0);
+
+      const cfgRes = await request(app)
+        .post('/api/v1/calendar/course-configs')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          programmeId: programme!.id,
+          calendarLevelId: level!.id,
+        });
+      expect([200, 201]).toContain(cfgRes.status);
+      expect(cfgRes.body.data.calendarLevelId).toBe(level!.id);
+
+      const listCfgRes = await request(app)
+        .get('/api/v1/calendar/course-configs')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(listCfgRes.status).toBe(200);
+      expect(listCfgRes.body.data.some((c: any) => c.programmeId === programme!.id)).toBe(true);
+    });
   });
 
   describe('Day Order Generator & Date Lookup', () => {
@@ -126,9 +168,9 @@ describe('Phase 3: Calendar Module Integration Tests', () => {
     });
 
     it('should return isWorkingDay: true and dayOrder for a valid scheduled weekday', async () => {
-      // Find a working allocation in DB
+      // Find a working allocation in DB for this semester
       const workingAlloc = await prisma.dayOrderAllocation.findFirst({
-        where: { isWorking: true },
+        where: { semesterId, isWorking: true },
       });
       expect(workingAlloc).toBeDefined();
 

@@ -203,6 +203,7 @@ export const ReportsPage: React.FC = () => {
             batchId: selectedBatch,
             sectionId: selectedSection,
             proformaId: selectedProforma || undefined,
+            month: selectedMonth || undefined,
             search: searchTerm || undefined,
           },
         });
@@ -228,7 +229,10 @@ export const ReportsPage: React.FC = () => {
       if (activeTab === 'daily') params.date = selectedDate;
       if (activeTab === 'monthly') params.month = selectedMonth;
       if (activeTab === 'semester') params.semesterId = selectedSemester;
-      if (activeTab === 'boost_up') params.proformaId = selectedProforma;
+      if (activeTab === 'boost_up') {
+        params.proformaId = selectedProforma;
+        params.month = selectedMonth;
+      }
 
       const endpoint = `/reports/export/${activeTab}/${format}`;
       const response = await api.get(endpoint, {
@@ -457,23 +461,36 @@ export const ReportsPage: React.FC = () => {
           )}
 
           {activeTab === 'boost_up' && (
-            <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
-                Proforma Category
-              </label>
-              <select
-                value={selectedProforma}
-                onChange={(e) => setSelectedProforma(e.target.value)}
-                className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
-              >
-                <option value="">All Proformas</option>
-                {reportData?.proformas?.map((pf: any) => (
-                  <option key={pf.id} value={pf.id}>
-                    {pf.code} - {pf.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <>
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  Proforma Category
+                </label>
+                <select
+                  value={selectedProforma}
+                  onChange={(e) => setSelectedProforma(e.target.value)}
+                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                >
+                  <option value="">All Proformas</option>
+                  {reportData?.proformas?.map((pf: any) => (
+                    <option key={pf.id} value={pf.id}>
+                      {pf.code} - {pf.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  Month Filter
+                </label>
+                <input
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                />
+              </div>
+            </>
           )}
 
           {/* Student Search */}
@@ -495,8 +512,8 @@ export const ReportsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Advisory Notice */}
-      {activeTab === 'monthly' && reportData?.warningMessage && (
+      {/* Advisory Notice (Monthly, Semester & Boost-Up future/previous semester warnings) */}
+      {(activeTab === 'monthly' || activeTab === 'semester' || activeTab === 'boost_up') && reportData?.warningMessage && (
         <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/40 rounded-2xl p-4 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>

@@ -103,10 +103,19 @@ export async function getHoursStatus(req: Request, res: Response, next: NextFunc
       dayOrder = ((diffDays % 6) + 1);
     }
 
-    // Get mapped hours for this calendar level
-    const hourMappings = await prisma.hourMapping.findMany({
-      orderBy: { hourNumber: 'asc' },
+    // Get mapped hours for this course's configured calendar level (falling back to all configured hours)
+    const courseConfig = await prisma.courseCalendarConfig.findFirst({
+      where: { programmeId: String(programmeId) },
     });
+    const levelHours = courseConfig
+      ? await prisma.hourMapping.findMany({
+          where: { calendarLevelId: courseConfig.calendarLevelId },
+          orderBy: { hourNumber: 'asc' },
+        })
+      : [];
+    const hourMappings = levelHours.length > 0
+      ? levelHours
+      : await prisma.hourMapping.findMany({ orderBy: { hourNumber: 'asc' } });
 
     // Fallback default 6 hours if not populated in DB
     const hoursToProcess = hourMappings.length > 0 ? hourMappings : [

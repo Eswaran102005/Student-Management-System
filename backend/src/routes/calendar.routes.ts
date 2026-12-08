@@ -13,6 +13,10 @@ import {
   createNonWorkingDay,
   generateDayOrders,
   getDayOrderForDate,
+  listWorkingDaySplits,
+  createWorkingDaySplit,
+  listCourseCalendarConfigs,
+  upsertCourseCalendarConfig,
 } from '../controllers/calendar.controller';
 import { authenticateToken } from '../middlewares/auth';
 import { requirePermission } from '../middlewares/rbac';
@@ -44,6 +48,14 @@ router.post('/sub-activities', requirePermission('CALENDAR', 'create'), createSu
 // Non-Working Days
 router.get('/non-working-days', requirePermission('CALENDAR', 'view'), listNonWorkingDays);
 router.post('/non-working-days', requirePermission('CALENDAR', 'create'), createNonWorkingDay);
+
+// Working Day Splits
+router.get('/working-day-splits', requirePermission('CALENDAR', 'view'), listWorkingDaySplits);
+router.post('/working-day-splits', requirePermission('CALENDAR', 'create'), createWorkingDaySplit);
+
+// Course Calendar Configuration
+router.get('/course-configs', requirePermission('CALENDAR', 'view'), listCourseCalendarConfigs);
+router.post('/course-configs', requirePermission('CALENDAR', 'create'), upsertCourseCalendarConfig);
 
 // Day Order Generator
 router.post('/generate-day-orders', requirePermission('CALENDAR', 'create'), generateDayOrders);
