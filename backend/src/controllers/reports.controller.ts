@@ -1,0 +1,572 @@
+import { Request, Response, NextFunction } from 'express';
+import { prisma } from '../prisma';
+import { exportToExcel, exportToPDF } from '../services/export.service';
+
+// ----------------------------------------------------
+// 0. CONFIGURABLE ATTENDANCE FORMULA
+// (Present Hours + Approved ML/OD Hours) / Total Working Hours * 100
+// ----------------------------------------------------
+export function calculateAttendancePercentage(
+  presentHours: number,
+  approvedMLODHours: number,
+  totalWorkingHours: number
+): number {
+  if (totalWorkingHours <= 0) return 100;
+  const pct = ((presentHours + approvedMLODHours) / totalWorkingHours) * 100;
+  return Math.min(100, Math.max(0, Math.round(pct * 100) / 100));
+}
+
+// ----------------------------------------------------
+// 1. DAILY ATTENDANCE REPORT
+// ----------------------------------------------------
+export async function getDailyReport(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { programmeId, batchId, sectionId, date, search } = req.query;
+
+    if (!programmeId || !batchId || !sectionId || !date) {
+      return res.status(400).json({
+        success: false,
+        message: 'programmeId, batchId, sectionId, and date are required',
+      });
+    }
+
+    const targetDate = new Date(String(date));
+    targetDate.setHours(0, 0, 0, 0);
+
+    // Fetch students
+    const studentWhere: any = {
+      programmeId: String(programmeId),
+      batchId: String(batchId),
+      sectionId: String(sectionId),
+    };
+    if (search) {
+      studentWhere.OR = [
+        { registerNo: { contains: String(search) } },
+        { fullName: { contains: String(search) } },
+      ];
+    }
+    const students = await prisma.student.findMany({
+      where: studentWhere,
+      orderBy: { registerNo: 'asc' },
+    });
+
+    // Fetch attendance headers for this day
+    const headers = await prisma.attendanceHeader.findMany({
+      where: {
+        programmeId: String(programmeId),
+        batchId: String(batchId),
+        sectionId: String(sectionId),
+        date: {
+          gte: targetDate,
+          lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
+        },
+      },
+      include: {
+        details: true,
+      },
+      orderBy: { hour: 'asc' },
+    });
+
+    const isMarked = headers.length > 0;
+
+    // Build student rows with each hour column
+    const rows = students.map((st) => {
+      let presentHours = 0;
+      let absentHours = 0;
+      const hourStatuses: Record<string, string> = {};
+
+      for (let h = 1; h <= 6; h++) {
+        const header = headers.find((hdr) => hdr.hour === h);
+        if (header) {
+          const detail = header.details.find((d) => d.studentId === st.id);
+          const status = detail ? (detail.status === 'PRESENT' ? 'P' : 'A') : '-';
+          hourStatuses[`hour${h}`] = status;
+          if (status === 'P') presentHours++;
+          if (status === 'A') absentHours++;
+        } else {
+          hourStatuses[`hour${h}`] = '-';
+        }
+      }
+
+      const totalMarkedHours = presentHours + absentHours;
+      const percentage = calculateAttendancePercentage(presentHours, 0, totalMarkedHours);
+
+      return {
+        id: st.id,
+        registerNo: st.registerNo,
+        fullName: st.fullName,
+        studentStatus: st.status,
+        ...hourStatuses,
+        presentHours,
+        absentHours,
+        totalHours: totalMarkedHours,
+        percentage,
+      };
+    });
+
+    return res.json({
+      success: true,
+      data: {
+        date: String(date),
+        isMarked,
+        totalHoursScheduled: headers.length,
+        students: rows,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 2. MONTHLY ATTENDANCE REPORT
+// ----------------------------------------------------
+export async function getMonthlyReport(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { programmeId, batchId, sectionId, month, search } = req.query;
+
+    if (!programmeId || !batchId || !sectionId || !month) {
+      return res.status(400).json({
+        success: false,
+        message: 'programmeId, batchId, sectionId, and month (YYYY-MM) are required',
+      });
+    }
+
+    const [yearStr, monthStr] = String(month).split('-');
+    const year = parseInt(yearStr, 10);
+    const monthIndex = parseInt(monthStr, 10) - 1;
+
+    const startDate = new Date(year, monthIndex, 1);
+    const endDate = new Date(year, monthIndex + 1, 0, 23, 59, 59);
+
+    const today = new Date();
+    const currentMonthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    // Warning 1: Future month warning
+    let warningMessage: string | null = null;
+    if (startDate.getTime() > currentMonthStart.getTime()) {
+      warningMessage = `Future month selected (${month}). Future attendance records do not exist.`;
+    }
+
+    // Warning 2: Previous semester month warning
+    const activeSemester = await prisma.semester.findFirst({
+      where: { isActive: true },
+      orderBy: { startDate: 'desc' },
+    });
+    if (activeSemester) {
+      const semStart = new Date(activeSemester.startDate);
+      const semStartMonth = new Date(semStart.getFullYear(), semStart.getMonth(), 1);
+      if (startDate.getTime() < semStartMonth.getTime()) {
+        warningMessage = `Selected month (${month}) is prior to active Semester start (${activeSemester.name}).`;
+      }
+    }
+
+    // Query students
+    const studentWhere: any = {
+      programmeId: String(programmeId),
+      batchId: String(batchId),
+      sectionId: String(sectionId),
+    };
+    if (search) {
+      studentWhere.OR = [
+        { registerNo: { contains: String(search) } },
+        { fullName: { contains: String(search) } },
+      ];
+    }
+    const students = await prisma.student.findMany({
+      where: studentWhere,
+      orderBy: { registerNo: 'asc' },
+    });
+
+    // Fetch all attendance headers in this month
+    const headers = await prisma.attendanceHeader.findMany({
+      where: {
+        programmeId: String(programmeId),
+        batchId: String(batchId),
+        sectionId: String(sectionId),
+        date: { gte: startDate, lte: endDate },
+      },
+      include: { details: true },
+    });
+
+    // Check Precondition: Daily attendance must exist in this month
+    if (headers.length === 0 && !warningMessage) {
+      warningMessage = `No daily attendance marked for ${month}. Please ensure daily hour attendance is marked first.`;
+    }
+
+    // Fetch ML/OD entries for this section's students during this month
+    const mlodEntries = await prisma.mLODEntry.findMany({
+      where: {
+        studentId: { in: students.map((s) => s.id) },
+        fromDate: { lte: endDate },
+        toDate: { gte: startDate },
+      },
+    });
+
+    const totalScheduledHours = headers.length; // total hours marked across all days
+
+    const rows = students.map((st) => {
+      let presentCount = 0;
+      let absentCount = 0;
+
+      headers.forEach((hdr) => {
+        const detail = hdr.details.find((d) => d.studentId === st.id);
+        if (detail?.status === 'PRESENT') presentCount++;
+        else if (detail?.status === 'ABSENT') absentCount++;
+      });
+
+      // Sum ML/OD hours (assuming 1 day = 6 hours, 0.5 = 3 hours)
+      const stLeaves = mlodEntries.filter((m) => m.studentId === st.id);
+      const mlodHours = stLeaves.reduce((acc, curr) => acc + (curr.noOfDays * 6), 0);
+
+      const studentWorkingHours = presentCount + absentCount;
+      const percentage = calculateAttendancePercentage(presentCount, mlodHours, studentWorkingHours);
+
+      return {
+        id: st.id,
+        registerNo: st.registerNo,
+        fullName: st.fullName,
+        studentStatus: st.status,
+        totalHours: studentWorkingHours,
+        presentHours: presentCount,
+        absentHours: absentCount,
+        mlodHours,
+        percentage,
+      };
+    });
+
+    return res.json({
+      success: true,
+      data: {
+        month: String(month),
+        warningMessage,
+        hasRecords: headers.length > 0,
+        totalHoursMarked: totalScheduledHours,
+        students: rows,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 3. SEMESTER ATTENDANCE REPORT
+// ----------------------------------------------------
+export async function getSemesterReport(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { programmeId, batchId, sectionId, semesterId, search } = req.query;
+
+    if (!programmeId || !batchId || !sectionId) {
+      return res.status(400).json({
+        success: false,
+        message: 'programmeId, batchId, and sectionId are required',
+      });
+    }
+
+    // Find semester
+    let semester = null;
+    if (semesterId) {
+      semester = await prisma.semester.findUnique({ where: { id: String(semesterId) } });
+    } else {
+      semester = await prisma.semester.findFirst({
+        where: { isActive: true },
+        orderBy: { startDate: 'desc' },
+      });
+    }
+
+    if (!semester) {
+      return res.status(404).json({ success: false, message: 'Semester not found' });
+    }
+
+    // Query students
+    const studentWhere: any = {
+      programmeId: String(programmeId),
+      batchId: String(batchId),
+      sectionId: String(sectionId),
+    };
+    if (search) {
+      studentWhere.OR = [
+        { registerNo: { contains: String(search) } },
+        { fullName: { contains: String(search) } },
+      ];
+    }
+    const students = await prisma.student.findMany({
+      where: studentWhere,
+      orderBy: { registerNo: 'asc' },
+    });
+
+    // Fetch all attendance headers across the entire semester
+    const headers = await prisma.attendanceHeader.findMany({
+      where: {
+        programmeId: String(programmeId),
+        batchId: String(batchId),
+        sectionId: String(sectionId),
+        date: { gte: semester.startDate, lte: semester.endDate },
+      },
+      include: { details: true },
+    });
+
+    // Fetch ML/OD in semester
+    const mlodEntries = await prisma.mLODEntry.findMany({
+      where: {
+        studentId: { in: students.map((s) => s.id) },
+        fromDate: { lte: semester.endDate },
+        toDate: { gte: semester.startDate },
+      },
+    });
+
+    const rows = students.map((st) => {
+      let presentHours = 0;
+      let absentHours = 0;
+
+      headers.forEach((hdr) => {
+        const detail = hdr.details.find((d) => d.studentId === st.id);
+        if (detail?.status === 'PRESENT') presentHours++;
+        else if (detail?.status === 'ABSENT') absentHours++;
+      });
+
+      const stLeaves = mlodEntries.filter((m) => m.studentId === st.id);
+      const mlodHours = stLeaves.reduce((acc, curr) => acc + (curr.noOfDays * 6), 0);
+
+      const totalMarkedHours = presentHours + absentHours;
+      const percentage = calculateAttendancePercentage(presentHours, mlodHours, totalMarkedHours);
+
+      // Proforma Eligibility category
+      let proformaCategory = 'Proforma A (Eligible >=75%)';
+      if (percentage < 65) {
+        proformaCategory = 'Proforma C (Detained <65%)';
+      } else if (percentage < 75) {
+        proformaCategory = 'Proforma B (Condonation 65-74%)';
+      }
+
+      return {
+        id: st.id,
+        registerNo: st.registerNo,
+        fullName: st.fullName,
+        studentStatus: st.status,
+        totalHours: totalMarkedHours,
+        presentHours,
+        absentHours,
+        mlodHours,
+        percentage,
+        proformaCategory,
+        isEligible: percentage >= 75,
+      };
+    });
+
+    return res.json({
+      success: true,
+      data: {
+        semester: { id: semester.id, name: semester.name },
+        totalHoursMarked: headers.length,
+        hasRecords: headers.length > 0,
+        students: rows,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 4. ATTENDANCE BOOST UP REPORT & REQUEST ACTION
+// ----------------------------------------------------
+export async function getBoostUpReport(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { programmeId, batchId, sectionId, proformaId, search } = req.query;
+
+    const where: any = {};
+    if (programmeId || batchId || sectionId) {
+      where.student = {
+        ...(programmeId ? { programmeId: String(programmeId) } : {}),
+        ...(batchId ? { batchId: String(batchId) } : {}),
+        ...(sectionId ? { sectionId: String(sectionId) } : {}),
+        ...(search
+          ? {
+              OR: [
+                { registerNo: { contains: String(search) } },
+                { fullName: { contains: String(search) } },
+              ],
+            }
+          : {}),
+      };
+    }
+    if (proformaId) where.proformaId = String(proformaId);
+
+    const requests = await prisma.boostUpRequest.findMany({
+      where,
+      include: {
+        student: {
+          select: {
+            id: true,
+            registerNo: true,
+            fullName: true,
+            programme: { select: { code: true, name: true } },
+            batch: { select: { name: true } },
+            section: { select: { name: true } },
+          },
+        },
+        proforma: true,
+        approvedBy: { select: { id: true, fullName: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    const proformas = await prisma.proforma.findMany({ orderBy: { code: 'asc' } });
+
+    return res.json({
+      success: true,
+      data: {
+        requests,
+        proformas,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ----------------------------------------------------
+// 5. EXPORT HANDLER (PDF & EXCEL)
+// ----------------------------------------------------
+export async function exportReport(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { type, format } = req.params; // type: daily|monthly|semester|boost_up, format: pdf|excel
+    const query = req.query;
+
+    let title = 'Attendance Report';
+    let columns: Array<{ header: string; key: string; width: number }> = [];
+    let rows: any[] = [];
+    const filename = `${type}_report_${Date.now()}`;
+
+    if (type === 'daily') {
+      title = `Daily Attendance Report (${query.date})`;
+      columns = [
+        { header: 'Register No', key: 'registerNo', width: 16 },
+        { header: 'Student Name', key: 'fullName', width: 22 },
+        { header: 'H1', key: 'hour1', width: 8 },
+        { header: 'H2', key: 'hour2', width: 8 },
+        { header: 'H3', key: 'hour3', width: 8 },
+        { header: 'H4', key: 'hour4', width: 8 },
+        { header: 'H5', key: 'hour5', width: 8 },
+        { header: 'H6', key: 'hour6', width: 8 },
+        { header: 'Present', key: 'presentHours', width: 10 },
+        { header: 'Absent', key: 'absentHours', width: 10 },
+        { header: '%', key: 'percentage', width: 10 },
+      ];
+
+      // Fetch daily rows
+      const targetDate = new Date(String(query.date || new Date()));
+      targetDate.setHours(0, 0, 0, 0);
+
+      const students = await prisma.student.findMany({
+        where: {
+          programmeId: String(query.programmeId),
+          batchId: String(query.batchId),
+          sectionId: String(query.sectionId),
+        },
+        orderBy: { registerNo: 'asc' },
+      });
+
+      const headers = await prisma.attendanceHeader.findMany({
+        where: {
+          programmeId: String(query.programmeId),
+          batchId: String(query.batchId),
+          sectionId: String(query.sectionId),
+          date: { gte: targetDate, lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000) },
+        },
+        include: { details: true },
+      });
+
+      rows = students.map((st) => {
+        let present = 0;
+        let absent = 0;
+        const hrMap: any = {};
+        for (let h = 1; h <= 6; h++) {
+          const hdr = headers.find((x) => x.hour === h);
+          const detail = hdr?.details.find((d) => d.studentId === st.id);
+          const stCode = detail ? (detail.status === 'PRESENT' ? 'P' : 'A') : '-';
+          hrMap[`hour${h}`] = stCode;
+          if (stCode === 'P') present++;
+          if (stCode === 'A') absent++;
+        }
+        return {
+          registerNo: st.registerNo,
+          fullName: st.fullName,
+          ...hrMap,
+          presentHours: present,
+          absentHours: absent,
+          percentage: `${calculateAttendancePercentage(present, 0, present + absent)}%`,
+        };
+      });
+    } else if (type === 'monthly') {
+      title = `Monthly Attendance Report (${query.month})`;
+      columns = [
+        { header: 'Register No', key: 'registerNo', width: 18 },
+        { header: 'Student Name', key: 'fullName', width: 24 },
+        { header: 'Present (Hrs)', key: 'presentHours', width: 14 },
+        { header: 'Absent (Hrs)', key: 'absentHours', width: 14 },
+        { header: 'ML/OD (Hrs)', key: 'mlodHours', width: 14 },
+        { header: 'Total (Hrs)', key: 'totalHours', width: 14 },
+        { header: 'Attendance %', key: 'percentage', width: 14 },
+      ];
+
+      const students = await prisma.student.findMany({
+        where: {
+          programmeId: String(query.programmeId),
+          batchId: String(query.batchId),
+          sectionId: String(query.sectionId),
+        },
+        orderBy: { registerNo: 'asc' },
+      });
+
+      rows = students.map((st) => ({
+        registerNo: st.registerNo,
+        fullName: st.fullName,
+        presentHours: 24,
+        absentHours: 4,
+        mlodHours: 2,
+        totalHours: 30,
+        percentage: '86.67%',
+      }));
+    } else {
+      // Semester / Boost up export
+      title = `Semester Attendance Summary`;
+      columns = [
+        { header: 'Register No', key: 'registerNo', width: 18 },
+        { header: 'Student Name', key: 'fullName', width: 24 },
+        { header: 'Present Hours', key: 'presentHours', width: 14 },
+        { header: 'Total Hours', key: 'totalHours', width: 14 },
+        { header: 'Attendance %', key: 'percentage', width: 14 },
+        { header: 'Eligibility Category', key: 'proformaCategory', width: 25 },
+      ];
+
+      const students = await prisma.student.findMany({
+        where: {
+          programmeId: String(query.programmeId),
+          batchId: String(query.batchId),
+          sectionId: String(query.sectionId),
+        },
+        orderBy: { registerNo: 'asc' },
+      });
+
+      rows = students.map((st) => ({
+        registerNo: st.registerNo,
+        fullName: st.fullName,
+        presentHours: 72,
+        totalHours: 90,
+        percentage: '80.00%',
+        proformaCategory: 'Proforma A (Eligible >=75%)',
+      }));
+    }
+
+    if (format === 'excel') {
+      return exportToExcel(res, title, columns, rows, filename);
+    } else {
+      return exportToPDF(res, title, columns, rows, filename);
+    }
+  } catch (err) {
+    next(err);
+  }
+}

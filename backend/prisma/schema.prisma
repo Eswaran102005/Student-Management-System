@@ -1,0 +1,698 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ----------------------------------------------------
+// 1. RBAC & USER MANAGEMENT
+// ----------------------------------------------------
+model User {
+  id String @id @default(uuid()) @map("_id")
+  email            String               @unique
+  passwordHash     String
+  fullName         String
+  contactNo        String?
+  roleId           String
+  role             Role                 @relation(fields: [roleId], references: [id])
+  status           String               @default("ACTIVE") // ACTIVE, INACTIVE, SUSPENDED
+  twoFactorEnabled Boolean              @default(false)
+  twoFactorSecret  String?
+  department       String?
+  designation      String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  passwordResets   PasswordResetToken[]
+  sessions         UserSession[]
+  loginHistories   LoginHistory[]
+  markedHeaders    AttendanceHeader[]   @relation("MarkedByUser")
+  auditedEntries   AttendanceAudit[]    @relation("AuditUser")
+  approvedBoostUps BoostUpRequest[]     @relation("ApprovedByUser")
+  notifications    InAppNotification[]
+  substituteFrom   SubstituteAssignment[] @relation("OriginalStaff")
+  substituteTo     SubstituteAssignment[] @relation("AssignedStaff")
+  auditLogs        AuditLog[]
+  sentMessages     InternalMessage[]    @relation("SentMessages")
+  receivedMessages MessageRecipient[]   @relation("ReceivedMessages")
+}
+
+model Role {
+  id String @id @default(uuid()) @map("_id")
+  name        String       @unique // Admin, Principal, Staff, Student
+  description String?
+  isSystem    Boolean      @default(false)
+  users       User[]
+  permissions Permission[]
+  createdAt   DateTime     @default(now())
+}
+
+model Module {
+  id String @id @default(uuid()) @map("_id")
+  name        String       @unique
+  code        String       @unique
+  menuOrder   Int          @default(0)
+  icon        String?
+  isActive    Boolean      @default(true)
+  permissions Permission[]
+}
+
+model Permission {
+  id String @id @default(uuid()) @map("_id")
+  roleId      String
+  moduleId    String
+  canView     Boolean  @default(false)
+  canCreate   Boolean  @default(false)
+  canEdit     Boolean  @default(false)
+  canDelete   Boolean  @default(false)
+  canExport   Boolean  @default(false)
+  canApprove  Boolean  @default(false)
+  otherRights String?
+  role        Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  module      Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, moduleId])
+}
+
+// ----------------------------------------------------
+// 2. MASTER DATA
+// ----------------------------------------------------
+model AcademicYear {
+  id String @id @default(uuid()) @map("_id")
+  name      String     @unique // e.g., 2024-2025
+  startDate DateTime
+  endDate   DateTime
+  isActive  Boolean    @default(true)
+  semesters Semester[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Programme {
+  id String @id @default(uuid()) @map("_id")
+  code       String             @unique // e.g., BCA, BSC_CS
+  name       String             // e.g., Bachelor of Computer Applications
+  department String?
+  isActive   Boolean            @default(true)
+  batches    Batch[]
+  students   Student[]
+  headers    AttendanceHeader[]
+  createdAt  DateTime           @default(now())
+}
+
+model Batch {
+  id String @id @default(uuid()) @map("_id")
+  name        String             // e.g., 2024-2027
+  programmeId String
+  programme   Programme          @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  isActive    Boolean            @default(true)
+  sections    Section[]
+  students    Student[]
+  headers     AttendanceHeader[]
+  createdAt   DateTime           @default(now())
+
+  @@unique([programmeId, name])
+}
+
+model Semester {
+  id String @id @default(uuid()) @map("_id")
+  academicYearId String
+  academicYear   AcademicYear         @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  semesterNumber Int                  // 1..8
+  name           String               // e.g., Semester 1
+  startDate      DateTime
+  endDate        DateTime
+  isActive       Boolean              @default(true)
+  dayOrders      DayOrderAllocation[]
+  createdAt      DateTime             @default(now())
+
+  @@unique([academicYearId, semesterNumber])
+}
+
+model Section {
+  id String @id @default(uuid()) @map("_id")
+  batchId   String
+  batch     Batch              @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  name      String             // e.g., A, B, C
+  isActive  Boolean            @default(true)
+  students  Student[]
+  headers   AttendanceHeader[]
+  createdAt DateTime           @default(now())
+
+  @@unique([batchId, name])
+}
+
+model Proforma {
+  id String @id @default(uuid()) @map("_id")
+  code        String           @unique
+  name        String
+  minPercent  Float
+  maxPercent  Float
+  description String?
+  isActive    Boolean          @default(true)
+  boostUps    BoostUpRequest[]
+}
+
+// ----------------------------------------------------
+// 3. STUDENT REGISTRATION & 360 PROFILE
+// ----------------------------------------------------
+model Student {
+  id String @id @default(uuid()) @map("_id")
+  applicationId     String             @unique
+  registerNo        String             @unique // PRG-BATCH-SEC-0001
+  fullName          String
+  gender            String?
+  contactNo         String
+  parentEmail       String?
+  parentContactNo   String?
+  institutionName   String
+  courseName        String
+  schoolLastStudied String?
+  photoUrl          String?
+  status            String             @default("ACTIVE") // ACTIVE, INACTIVE, LONG_ABSENT, DISCONTINUED
+  programmeId       String
+  batchId           String
+  sectionId         String
+  programme         Programme          @relation(fields: [programmeId], references: [id])
+  batch             Batch              @relation(fields: [batchId], references: [id])
+  section           Section            @relation(fields: [sectionId], references: [id])
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  attendanceDetails AttendanceDetail[]
+  mlodEntries       MLODEntry[]
+  longAbsents       LongAbsent[]
+  boostUpRequests   BoostUpRequest[]
+  leaveRequests     LeaveRequest[]
+  studentNotes      StudentNote[]
+}
+
+// ----------------------------------------------------
+// 4. CALENDAR & DAY ORDERS
+// ----------------------------------------------------
+model Holiday {
+  id String @id @default(uuid()) @map("_id")
+  name         String
+  date         DateTime @unique
+  description  String?
+  isRestricted Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model CalendarLevel {
+  id String @id @default(uuid()) @map("_id")
+  name               String
+  code               String                 @unique
+  session            String
+  startDate          DateTime
+  endDate            DateTime
+  noOfWorkingDays    Int
+  noOfWorkingHours   Int                    @default(6)
+  workingDaysPerWeek Int                    @default(5)
+  hourMappings       HourMapping[]
+  configs            CourseCalendarConfig[]
+}
+
+model HourMapping {
+  id String @id @default(uuid()) @map("_id")
+  calendarLevelId String
+  calendarLevel   CalendarLevel @relation(fields: [calendarLevelId], references: [id], onDelete: Cascade)
+  hourNumber      Int           // 1..8
+  name            String        // Hour 1
+  startTime       String        // 09:00
+  endTime         String        // 10:00
+  sessionType     String        @default("FN") // FN or AN
+}
+
+model Activity {
+  id String @id @default(uuid()) @map("_id")
+  name          String
+  subActivities SubActivity[]
+}
+
+model SubActivity {
+  id String @id @default(uuid()) @map("_id")
+  activityId String
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  name       String
+}
+
+model NonWorkingDay {
+  id String @id @default(uuid()) @map("_id")
+  date      DateTime @unique
+  reason    String
+  createdAt DateTime @default(now())
+}
+
+model WorkingDaySplit {
+  id String @id @default(uuid()) @map("_id")
+  date        DateTime
+  activityId  String
+  description String?
+}
+
+model CourseCalendarConfig {
+  id String @id @default(uuid()) @map("_id")
+  programmeId     String
+  calendarLevelId String
+  calendarLevel   CalendarLevel @relation(fields: [calendarLevelId], references: [id])
+}
+
+model DayOrderAllocation {
+  id String @id @default(uuid()) @map("_id")
+  semesterId String
+  semester   Semester @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  date       DateTime
+  dayOrder   Int      // 1..6
+  isWorking  Boolean  @default(true)
+  remark     String?
+
+  @@unique([semesterId, date])
+}
+
+// ----------------------------------------------------
+// 5. ATTENDANCE & AUDIT TRAIL
+// ----------------------------------------------------
+model AttendanceHeader {
+  id String @id @default(uuid()) @map("_id")
+  programmeId String
+  batchId     String
+  sectionId   String
+  date        DateTime
+  hour        Int                // 1..N
+  dayOrder    Int?               // 1..6
+  markedById  String
+  markedBy    User               @relation("MarkedByUser", fields: [markedById], references: [id])
+  programme   Programme          @relation(fields: [programmeId], references: [id])
+  batch       Batch              @relation(fields: [batchId], references: [id])
+  section     Section            @relation(fields: [sectionId], references: [id])
+  isLocked    Boolean            @default(false)
+  lockedAt    DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  details     AttendanceDetail[]
+  audits      AttendanceAudit[]
+
+  @@unique([programmeId, batchId, sectionId, date, hour])
+}
+
+model AttendanceDetail {
+  id String @id @default(uuid()) @map("_id")
+  attendanceHeaderId String
+  studentId          String
+  status             String           // PRESENT or ABSENT
+  header             AttendanceHeader @relation(fields: [attendanceHeaderId], references: [id], onDelete: Cascade)
+  student            Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([attendanceHeaderId, studentId])
+}
+
+model AttendanceAudit {
+  id String @id @default(uuid()) @map("_id")
+  attendanceHeaderId String
+  studentId          String
+  previousStatus     String
+  newStatus          String
+  changedById        String
+  reason             String?
+  changedAt          DateTime         @default(now())
+  header             AttendanceHeader @relation(fields: [attendanceHeaderId], references: [id], onDelete: Cascade)
+  changedBy          User             @relation("AuditUser", fields: [changedById], references: [id])
+}
+
+// ----------------------------------------------------
+// 6. ML / OD & LONG ABSENT
+// ----------------------------------------------------
+model MLODEntry {
+  id String @id @default(uuid()) @map("_id")
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type      String   // ML or OD
+  noOfDays  Float    // 0.5, 1.0, 2.0
+  fromDate  DateTime
+  toDate    DateTime
+  session   String   // FULL, FN, AN
+  reason    String?
+  createdAt DateTime @default(now())
+}
+
+model LongAbsent {
+  id String @id @default(uuid()) @map("_id")
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  date      DateTime
+  remark    String
+  createdAt DateTime @default(now())
+}
+
+// ----------------------------------------------------
+// 7. BOOST UP APPROVAL WORKFLOW
+// ----------------------------------------------------
+model BoostUpRequest {
+  id String @id @default(uuid()) @map("_id")
+  studentId     String
+  proformaId    String
+  percentage    Float
+  requestedById String
+  status        String    @default("PENDING") // PENDING, APPROVED, CANCELLED
+  approvedById  String?
+  approvedAt    DateTime?
+  remarks       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  student       Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  proforma      Proforma  @relation(fields: [proformaId], references: [id])
+  approvedBy    User?     @relation("ApprovedByUser", fields: [approvedById], references: [id])
+}
+
+// ----------------------------------------------------
+// 8. ADVANCED & UNIQUE FEATURES
+// ----------------------------------------------------
+model FeatureSetting {
+  id String @id @default(uuid()) @map("_id")
+  key         String   @unique
+  name        String
+  description String?
+  isEnabled   Boolean  @default(true)
+  configJson  String?
+  updatedAt   DateTime @updatedAt
+}
+
+model InAppNotification {
+  id String @id @default(uuid()) @map("_id")
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   // INFO, WARNING, SUCCESS, ALERT
+  isRead    Boolean  @default(false)
+  linkUrl   String?
+  createdAt DateTime @default(now())
+}
+
+model NotificationTemplate {
+  id String @id @default(uuid()) @map("_id")
+  code      String   @unique
+  name      String
+  subject   String
+  bodyText  String
+  channels  String   @default("EMAIL")
+  isActive  Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model NotificationLog {
+  id                String    @id @default(uuid()) @map("_id")
+  recipient         String
+  channel           String
+  templateCode      String
+  content           String
+  status            String    @default("QUEUED") // QUEUED, PROCESSING, SENT, DELIVERED, FAILED, RETRYING
+  errorDetails      String?
+  notificationType  String?
+  failureReason     String?
+  retryCount        Int       @default(0)
+  relatedEntityId   String?
+  relatedEntityType String?
+  idempotencyKey    String?
+  deliveredAt       DateTime?
+  sentAt            DateTime?
+  createdAt         DateTime  @default(now())
+}
+
+model NotificationPreference {
+  id                    String   @id @default(uuid()) @map("_id")
+  userId                String   @unique
+  emailNotifications    Boolean  @default(true)
+  inAppNotifications    Boolean  @default(true)
+  smsNotifications      Boolean  @default(false)
+  whatsappNotifications Boolean  @default(false)
+  attendanceAlerts      Boolean  @default(true)
+  leaveUpdates          Boolean  @default(true)
+  securityAlerts        Boolean  @default(true) // Mandatory, cannot be disabled
+  newsletterUpdates     Boolean  @default(false)
+  updatedAt             DateTime @updatedAt
+}
+
+model EmailVerificationOtp {
+  id                 String    @id @default(uuid()) @map("_id")
+  email              String
+  otpHash            String
+  purpose            String    // 'STUDENT_REGISTRATION', 'STAFF_INVITATION', 'PASSWORD_RESET', 'MFA_RESET'
+  attempts           Int       @default(0)
+  maxAttempts        Int       @default(5)
+  expiresAt          DateTime
+  isVerified         Boolean   @default(false)
+  verifiedAt         DateTime?
+  verificationTicket String?
+  resendCooldown     DateTime?
+  ipAddress          String?
+  createdAt          DateTime  @default(now())
+
+  @@index([email, purpose])
+  @@index([verificationTicket])
+}
+
+model StudentSelfRegistration {
+  id              String    @id @default(uuid()) @map("_id")
+  fullName        String
+  email           String    @unique
+  passwordHash    String
+  contactNo       String
+  fatherName      String?
+  fatherMobileNo  String?
+  district        String?
+  state           String?
+  pinCode         String?
+  applicationId   String    @unique
+  registerNo      String?
+  programmeId     String
+  department      String?
+  batchId         String
+  semesterId      String?
+  sectionId       String
+  academicYearId  String?
+  status          String    @default("PENDING_APPROVAL") // PENDING_APPROVAL, APPROVED, REJECTED
+  reviewedById    String?
+  reviewRemarks   String?
+  reviewedAt      DateTime?
+  emailVerifiedAt DateTime
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model StaffInvitation {
+  id              String    @id @default(uuid()) @map("_id")
+  email           String
+  roleId          String
+  roleName        String    // e.g., 'Faculty', 'Staff', 'HOD', 'Admin', 'Principal', etc.
+  department      String?
+  designation     String?
+  academicScope   String?   // JSON or comma-separated scope
+  tokenHash       String    @unique
+  invitedById     String
+  expiresAt       DateTime
+  status          String    @default("PENDING") // PENDING, ACCEPTED, REVOKED, EXPIRED
+  emailVerifiedAt DateTime?
+  acceptedAt      DateTime?
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model CorrectionRequest {
+  id String @id @default(uuid()) @map("_id")
+  attendanceHeaderId String
+  requestedById      String
+  reason             String
+  proposedChanges    String   // JSON
+  status             String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  reviewedById       String?
+  reviewRemarks      String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model SubstituteAssignment {
+  id String @id @default(uuid()) @map("_id")
+  date              DateTime
+  hour              Int
+  originalStaffId   String
+  substituteStaffId String
+  reason            String?
+  createdAt         DateTime @default(now())
+
+  originalStaff     User     @relation("OriginalStaff", fields: [originalStaffId], references: [id])
+  substituteStaff   User     @relation("AssignedStaff", fields: [substituteStaffId], references: [id])
+
+  @@unique([date, hour, originalStaffId])
+}
+
+model LeaveRequest {
+  id String @id @default(uuid()) @map("_id")
+  studentId    String
+  type         String    // ML or OD
+  fromDate     DateTime
+  toDate       DateTime
+  session      String    @default("FULL")
+  noOfDays     Float
+  reason       String
+  documentUrl  String?
+  status       String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  reviewedById String?
+  remarks      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  student      Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model ScheduledReport {
+  id String @id @default(uuid()) @map("_id")
+  name        String
+  reportType  String    // DAILY, MONTHLY, SEMESTER
+  cronExpr    String
+  recipients  String
+  filtersJson String
+  format      String    @default("PDF")
+  isActive    Boolean   @default(true)
+  lastRunAt   DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model PasswordResetToken {
+  id String @id @default(uuid()) @map("_id")
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model UserSession {
+  id           String    @id @default(uuid()) @map("_id")
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token        String    @unique
+  device       String?
+  browser      String?
+  os           String?
+  ipAddress    String?
+  location     String?
+  lastActiveAt DateTime  @default(now())
+  expiresAt    DateTime
+  isRevoked    Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+}
+
+model LoginHistory {
+  id String @id @default(uuid()) @map("_id")
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String?
+  userAgent String?
+  status    String   // SUCCESS, FAILED
+  timestamp DateTime @default(now())
+}
+
+model AuditLog {
+  id          String    @id @default(uuid()) @map("_id")
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  actorRole   String?
+  action      String
+  module      String
+  entityType  String?
+  entityId    String?
+  oldValue    String?
+  newValue    String?
+  ipAddress   String?
+  userAgent   String?
+  status      String    @default("SUCCESS") // SUCCESS, FAILURE
+  reason      String?
+  timestamp   DateTime  @default(now())
+}
+
+model StudentNote {
+  id String @id @default(uuid()) @map("_id")
+  studentId String
+  authorId  String
+  content   String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model RecycleBinItem {
+  id String @id @default(uuid()) @map("_id")
+  entityType String
+  entityId   String
+  dataJson   String
+  deletedBy  String
+  deletedAt  DateTime @default(now())
+}
+
+// ----------------------------------------------------
+// 12. ROLE-BASED INTERNAL MESSAGING & ANNOUNCEMENTS
+// ----------------------------------------------------
+model InternalMessage {
+  id                String              @id @default(uuid()) @map("_id")
+  senderId          String
+  sender            User                @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  senderRole        String              // Admin, Principal, HOD, Faculty, Staff, Student
+  subject           String
+  content           String
+  category          String              // General Message, Academic Information, Attendance Alert, etc.
+  priority          String              @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  isAnnouncement    Boolean             @default(false)
+  targetScope       String?             // ALL, DEPARTMENT, CLASS, SECTION, INDIVIDUAL
+  targetDepartment  String?
+  targetProgrammeId String?
+  targetBatchId     String?
+  targetSectionId   String?
+  threadId          String?
+  parentMessageId   String?
+  allowReply        Boolean             @default(true)
+  deliveryStatus    String              @default("SENT") // DRAFT, QUEUED, SENT, DELIVERED, FAILED
+  deliveredAt       DateTime?
+  attachments       MessageAttachment[]
+  recipients        MessageRecipient[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model MessageRecipient {
+  id             String          @id @default(uuid()) @map("_id")
+  messageId      String
+  message        InternalMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  recipientId    String
+  recipient      User            @relation("ReceivedMessages", fields: [recipientId], references: [id], onDelete: Cascade)
+  recipientRole  String          // Snapshot of role at time of delivery
+  deliveryStatus String          @default("DELIVERED") // QUEUED, SENT, DELIVERED, FAILED
+  deliveredAt    DateTime?
+  isRead         Boolean         @default(false)
+  readAt         DateTime?
+  isArchived     Boolean         @default(false)
+  archivedAt     DateTime?
+  createdAt      DateTime        @default(now())
+
+  @@unique([messageId, recipientId])
+}
+
+model MessageAttachment {
+  id           String           @id @default(uuid()) @map("_id")
+  messageId    String?
+  message      InternalMessage? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  fileName     String
+  originalName String
+  storedPath   String
+  fileSize     Int
+  mimeType     String
+  uploadedById String
+  createdAt    DateTime         @default(now())
+}
+

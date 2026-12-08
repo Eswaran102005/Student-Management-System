@@ -1,0 +1,7 @@
+aws_region         = "ap-south-1"
+api_image          = "123456789012.dkr.ecr.ap-south-1.amazonaws.com/eduattend-api:latest"
+database_url       = "mongodb+srv://eswaran102005:****@cluster0.dmhigpg.mongodb.net/eduattend?retryWrites=true&w=majority"
+jwt_access_secret  = "super_secret_jwt_access_key_min_32_characters_prod"
+jwt_refresh_secret = "super_secret_jwt_refresh_key_min_32_characters_prod"
+certificate_arn    = "arn:aws:acm:ap-south-1:123456789012:certificate/abcdef-1234-5678"
+
