@@ -173,11 +173,24 @@ export const MessagingCenterPage: React.FC = () => {
   // Fetch Authorized Recipients for Compose
   const fetchRecipients = async (search = '') => {
     try {
-      const res = await api.get('/messages/authorized-recipients', {
+      const res = await api.get('/messages/recipients', {
         params: { search },
       });
       if (res.data?.success) {
-        setRecipientsList(res.data.data);
+        const payload = res.data.data;
+        const rawList = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload?.recipients)
+          ? payload.recipients
+          : [];
+        const normalized: AuthorizedRecipient[] = rawList.map((rec: any) => ({
+          id: rec.id,
+          fullName: rec.fullName,
+          email: rec.email,
+          department: rec.department ?? null,
+          role: rec.role || { name: rec.roleName || 'User' },
+        }));
+        setRecipientsList(normalized);
       }
     } catch (err) {
       console.warn('Failed to fetch authorized recipients:', err);

@@ -24,6 +24,7 @@ router.use(authenticateToken);
 
 // 1. Recipient discovery & Real-time SSE Stream
 router.get('/recipients', getAuthorizedRecipients);
+router.get('/authorized-recipients', getAuthorizedRecipients);
 router.get('/stream', streamMessages);
 router.get('/unread-count', getUnreadCount);
 
