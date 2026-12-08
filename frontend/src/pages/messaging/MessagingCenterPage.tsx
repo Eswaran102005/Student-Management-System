@@ -153,6 +153,7 @@ export const MessagingCenterPage: React.FC = () => {
   // Announcement State (for Admin, Principal, HOD, Faculty)
   const [announcementScope, setAnnouncementScope] = useState<'ALL' | 'DEPARTMENT' | 'CLASS'>('DEPARTMENT');
   const [announcementDept, setAnnouncementDept] = useState('');
+  const [departmentsList, setDepartmentsList] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Envelope Seal Animation State
@@ -226,6 +227,22 @@ export const MessagingCenterPage: React.FC = () => {
     }
   };
 
+  // Fetch Departments for Announcement Hub dropdown
+  const fetchDepartments = async () => {
+    try {
+      const res = await api.get('/masters/departments');
+      if (res.data?.success && Array.isArray(res.data.data)) {
+        const list = new Set<string>(res.data.data);
+        if (user?.department?.trim()) {
+          list.add(user.department.trim());
+        }
+        setDepartmentsList(Array.from(list).sort());
+      }
+    } catch (err) {
+      console.warn('Failed to fetch departments:', err);
+    }
+  };
+
   useEffect(() => {
     if (activeTab === 'INBOX') {
       fetchInbox();
@@ -233,6 +250,8 @@ export const MessagingCenterPage: React.FC = () => {
       fetchSent();
     } else if (activeTab === 'COMPOSE') {
       fetchRecipients(recipientSearch);
+    } else if (activeTab === 'ANNOUNCEMENTS' && departmentsList.length === 0) {
+      fetchDepartments();
     }
   }, [activeTab, inboxFilter, categoryFilter]);
 
@@ -1190,15 +1209,24 @@ export const MessagingCenterPage: React.FC = () => {
               <label className="text-xs font-extrabold uppercase tracking-wider text-[#292126] dark:text-white">
                 Target Department Name
               </label>
-              <input
-                type="text"
-                placeholder={user?.department || 'e.g. School of Computing Sciences'}
+              <select
                 value={announcementDept}
                 onChange={(e) => setAnnouncementDept(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#FFF8F6] dark:bg-[#160f13] border border-[#EADDE0] dark:border-[#38232c] text-[#292126] dark:text-white placeholder:text-[#81747A] focus:outline-none focus:ring-2 focus:ring-[#800021]"
-              />
-              <p className="text-[11px] text-[#81747A]">
-                Leave blank to automatically use your assigned department ({user?.department || 'Default'}).
+                className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#FFF8F6] dark:bg-[#160f13] border border-[#EADDE0] dark:border-[#38232c] text-[#292126] dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#800021]"
+              >
+                <option value="">
+                  {user?.department
+                    ? `-- Default: ${user.department} --`
+                    : '-- Select Target Department --'}
+                </option>
+                {departmentsList.map((dept) => (
+                  <option key={dept} value={dept}>
+                    {dept}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1]">
+                Select a department from the dropdown or keep default to target your assigned department ({user?.department || 'Default'}).
               </p>
             </div>
           )}
