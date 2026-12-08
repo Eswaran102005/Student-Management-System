@@ -44,8 +44,20 @@ export const createApp = (): Express => {
   app.use(securityHeaders);
   app.use(corsOptions);
 
-  // 3. Response Compression (Gzip/Brotli)
-  app.use(compression());
+  // 3. Response Compression (Gzip/Brotli), skipping SSE streams to prevent buffering
+  app.use(
+    compression({
+      filter: (req, res) => {
+        if (
+          req.path.endsWith('/stream') ||
+          req.headers.accept?.includes('text/event-stream')
+        ) {
+          return false;
+        }
+        return compression.filter(req, res);
+      },
+    })
+  );
 
   // 4. Body Parsing & Cookie Parsing
   app.use(express.json({ limit: '10mb' }));

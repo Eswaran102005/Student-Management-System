@@ -486,6 +486,10 @@ export async function streamMessages(req: Request, res: Response) {
     return;
   }
 
+  // Keep long-lived SSE socket open without Node/proxy inactivity timeout
+  req.socket?.setTimeout(0);
+  res.setTimeout?.(0);
+
   // Setup SSE Headers
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
@@ -493,17 +497,32 @@ export async function streamMessages(req: Request, res: Response) {
     Connection: 'keep-alive',
     'X-Accel-Buffering': 'no',
   });
+  res.flushHeaders?.();
 
-  res.write(`data: ${JSON.stringify({ type: 'connected', timestamp: new Date() })}\n\n`);
+  const safeWrite = (chunk: string) => {
+    if (!res.writableEnded && !res.destroyed) {
+      res.write(chunk);
+    }
+  };
 
-  // Send initial unread count
-  const initialUnread = await MessagingService.getUnreadCount(userId);
-  res.write(
-    `data: ${JSON.stringify({ type: 'unread_count', data: { count: initialUnread } })}\n\n`
-  );
+  safeWrite(`data: ${JSON.stringify({ type: 'connected', timestamp: new Date() })}\n\n`);
+
+  // Send initial unread count (wrapped safely so stream never throws after writeHead)
+  try {
+    const initialUnread = await MessagingService.getUnreadCount(userId);
+    safeWrite(
+      `data: ${JSON.stringify({
+        type: 'unread_count',
+        payload: { unreadCount: initialUnread },
+        timestamp: new Date(),
+      })}\n\n`
+    );
+  } catch (err) {
+    console.warn('[SSE] Failed to load initial unread count:', err);
+  }
 
   const eventListener = (payload: any) => {
-    res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    safeWrite(`data: ${JSON.stringify(payload)}\n\n`);
   };
 
   const channel = `user:${userId}`;
@@ -511,12 +530,15 @@ export async function streamMessages(req: Request, res: Response) {
 
   // Heartbeat keep-alive ping every 25 seconds
   const heartbeat = setInterval(() => {
-    res.write(': ping\n\n');
+    safeWrite(': ping\n\n');
   }, 25000);
 
   req.on('close', () => {
     clearInterval(heartbeat);
     messagingEventBus.off(channel, eventListener);
+    if (!res.writableEnded) {
+      res.end();
+    }
   });
 }
 
