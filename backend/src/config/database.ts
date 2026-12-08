@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 import env from './environment';
 
+let dbConnectionPromise: Promise<typeof mongoose> | null = null;
+let isDbReady = false;
+let listenersRegistered = false;
+
 export const connectDatabase = async (): Promise<typeof mongoose> => {
   try {
     const mongoUri = env.databaseUrl;
@@ -8,17 +12,23 @@ export const connectDatabase = async (): Promise<typeof mongoose> => {
       throw new Error('DATABASE_URL is not defined in environment variables');
     }
 
-    mongoose.connection.on('connected', () => {
-      console.log(' Mongoose connected to MongoDB Atlas (eduattend)');
-    });
+    if (!listenersRegistered) {
+      listenersRegistered = true;
 
-    mongoose.connection.on('error', (err) => {
-      console.error(' Mongoose connection error:', err);
-    });
+      mongoose.connection.on('connected', () => {
+        isDbReady = true;
+        console.log(' Mongoose connected to MongoDB Atlas (eduattend)');
+      });
 
-    mongoose.connection.on('disconnected', () => {
-      console.warn('⚠️ Mongoose disconnected from MongoDB Atlas');
-    });
+      mongoose.connection.on('error', (err) => {
+        console.error(' Mongoose connection error:', err);
+      });
+
+      mongoose.connection.on('disconnected', () => {
+        isDbReady = false;
+        console.warn('⚠️ Mongoose disconnected from MongoDB Atlas');
+      });
+    }
 
     // Connection Pool Configuration tuned for 5,000 Concurrent Virtual Users
     // 20 API Tasks x 75 maxPoolSize = 1,500 connections (safely matching M40 cluster limits)
@@ -32,11 +42,31 @@ export const connectDatabase = async (): Promise<typeof mongoose> => {
       autoIndex: process.env.NODE_ENV !== 'production', // Don't auto-index in high-scale prod to prevent lockups
     });
 
+    isDbReady = true;
     return conn;
   } catch (error) {
+    isDbReady = false;
     console.error('❌ Failed to connect to MongoDB Atlas:', error);
     throw error;
   }
+};
+
+export const startDatabaseConnection = (): Promise<typeof mongoose> => {
+  if (!dbConnectionPromise) {
+    isDbReady = false;
+    dbConnectionPromise = connectDatabase().catch((err) => {
+      dbConnectionPromise = null;
+      throw err;
+    });
+  }
+  return dbConnectionPromise;
+};
+
+export const waitForDatabaseReady = async (): Promise<void> => {
+  if (isDbReady || mongoose.connection.readyState === 1 || !dbConnectionPromise) {
+    return;
+  }
+  await dbConnectionPromise;
 };
 
 export const disconnectDatabase = async (): Promise<void> => {

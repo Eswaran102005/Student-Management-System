@@ -21,8 +21,18 @@ export default defineConfig({
         timeout: 0,
         proxyTimeout: 0,
         configure: (proxy) => {
-          proxy.on('error', (err, _req, res) => {
+          proxy.on('error', (err, req, res) => {
             if (res && 'writeHead' in res && !res.headersSent) {
+              const isSse = req.url?.includes('/stream') || req.headers.accept?.includes('text/event-stream');
+              if (isSse) {
+                res.writeHead(503, {
+                  'Content-Type': 'text/event-stream',
+                  'Cache-Control': 'no-cache',
+                  'Retry-After': '2',
+                });
+                res.end('retry: 2000\n\n');
+                return;
+              }
               res.writeHead(502, { 'Content-Type': 'application/json' });
               res.end(
                 JSON.stringify({

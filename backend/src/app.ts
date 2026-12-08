@@ -2,6 +2,7 @@ import express, { Express } from 'express';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import env from './config/environment';
+import { waitForDatabaseReady } from './config/database';
 import { setupSwagger } from './config/swagger';
 import { errorHandler } from './middlewares/errorHandler';
 import { securityHeaders, corsOptions, generalApiLimiter } from './middlewares/security';
@@ -88,8 +89,23 @@ export const createApp = (): Express => {
   });
 
   // 9. REST API Routes (/api/v1 and /api aliases) with general rate limiting
+  const ensureDatabaseReady: express.RequestHandler = async (_req, _res, next) => {
+    try {
+      await waitForDatabaseReady();
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+
   const mountRoutes = (prefix: string) => {
     app.use(`${prefix}/health`, healthRoutes);
+    app.use(prefix, (req, res, next) => {
+      if (req.path === '/health' || req.path.startsWith('/health/')) {
+        return next();
+      }
+      return ensureDatabaseReady(req, res, next);
+    });
     app.use(`${prefix}/auth`, authRoutes);
     app.use(`${prefix}/rbac`, rbacRoutes);
     app.use(`${prefix}/masters`, masterRoutes);
