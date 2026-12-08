@@ -112,14 +112,14 @@ export const ScheduledReportsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+          <div className="p-3 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-xl">
             <CalendarClock className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Scheduled & Auto-Emailed Reports</h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Scheduled & Auto-Emailed Reports</h1>
+            <p className="text-xs text-slate-500 dark:text-[#a89aa1] mt-0.5">
               Automate periodic attendance PDF/Excel exports dispatched directly to Principal and Department HOD inboxes
             </p>
           </div>
@@ -140,32 +140,32 @@ export const ScheduledReportsPage: React.FC = () => {
         <div
           className={`p-4 rounded-xl text-sm flex items-center gap-3 border shadow-sm transition-all ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-              : 'bg-rose-50 text-rose-900 border-rose-200'
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/50'
+              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800/50'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
           )}
           <span>{feedback.message}</span>
         </div>
       )}
 
       {/* Schedules List */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="divide-y divide-slate-100 text-xs">
+      <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm overflow-hidden">
+        <div className="divide-y divide-slate-100 dark:divide-[#38232c] text-xs">
           {schedules.length === 0 ? (
             <div className="p-8 text-center text-slate-400">
               No scheduled report jobs configured. Click "New Scheduled Job" to automate.
             </div>
           ) : (
             schedules.map((s: any) => (
-              <div key={s.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+              <div key={s.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-[#291b24] transition-colors">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 text-sm">{s.name}</span>
+                    <span className="font-bold text-slate-900 dark:text-white text-sm">{s.name}</span>
                     <Badge variant="primary" size="sm">
                       {s.reportType}
                     </Badge>
@@ -173,7 +173,7 @@ export const ScheduledReportsPage: React.FC = () => {
                       {s.format}
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-4 text-slate-500 text-[11px]">
+                  <div className="flex items-center gap-4 text-slate-500 dark:text-[#a89aa1] text-[11px]">
                     <span className="flex items-center gap-1 font-mono">
                       <Clock className="w-3.5 h-3.5 text-slate-400" /> {s.cronExpr}
                     </span>
@@ -182,7 +182,7 @@ export const ScheduledReportsPage: React.FC = () => {
                     </span>
                   </div>
                   {s.lastRunAt && (
-                    <span className="text-[10px] text-emerald-600 block">
+                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block">
                       Last executed on: {new Date(s.lastRunAt).toLocaleString()}
                     </span>
                   )}
@@ -192,7 +192,7 @@ export const ScheduledReportsPage: React.FC = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    icon={<Play className="w-3.5 h-3.5 text-indigo-600" />}
+                    icon={<Play className="w-3.5 h-3.5 text-indigo-600 dark:text-[#f0abb9]" />}
                     onClick={() => runNowMutation.mutate(s.id)}
                   >
                     Run Now
@@ -222,7 +222,7 @@ export const ScheduledReportsPage: React.FC = () => {
         >
           <form onSubmit={handleCreate} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                 Schedule Job Name
               </label>
               <input
@@ -231,19 +231,19 @@ export const ScheduledReportsPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                   Report Type
                 </label>
                 <select
                   value={reportType}
                   onChange={(e) => setReportType(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 >
                   <option value="DAILY">Daily Report</option>
                   <option value="MONTHLY">Monthly Report</option>
@@ -252,13 +252,13 @@ export const ScheduledReportsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                   Attachment Format
                 </label>
                 <select
                   value={format}
                   onChange={(e) => setFormat(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 >
                   <option value="PDF">PDF Document (.pdf)</option>
                   <option value="EXCEL">Excel Spreadsheet (.xlsx)</option>
@@ -267,13 +267,13 @@ export const ScheduledReportsPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                 Execution Frequency
               </label>
               <select
                 value={scheduleFrequency}
                 onChange={(e) => setScheduleFrequency(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               >
                 <option value="DAILY_6PM">Every Working Day at 6:00 PM</option>
                 <option value="WEEKLY_MON">Weekly on Monday at 8:00 AM</option>
@@ -282,7 +282,7 @@ export const ScheduledReportsPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                 Recipient Emails (comma-separated)
               </label>
               <input
@@ -291,11 +291,11 @@ export const ScheduledReportsPage: React.FC = () => {
                 value={recipients}
                 onChange={(e) => setRecipients(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#38232c]">
               <Button variant="secondary" size="sm" type="button" onClick={() => setIsAddModalOpen(false)}>
                 Cancel
               </Button>

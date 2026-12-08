@@ -100,27 +100,27 @@ export const NotificationTemplatesPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-sky-50 text-sky-600 rounded-xl">
+          <div className="p-3 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-xl">
             <Bell className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Notification Center & Templates</h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Notification Center & Templates</h1>
+            <p className="text-xs text-slate-500 dark:text-[#a89aa1] mt-0.5">
               Manage automated guardian alert templates, placeholders, and multi-channel delivery audit logs
             </p>
           </div>
         </div>
 
         {/* Tab Toggle */}
-        <div className="flex items-center bg-slate-100 p-1 rounded-xl">
+        <div className="flex items-center bg-slate-100 dark:bg-[#140D11] p-1 rounded-xl border border-transparent dark:border-[#38232c]">
           <button
             onClick={() => setActiveTab('TEMPLATES')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
               activeTab === 'TEMPLATES'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-[#2a1b24] text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-[#a89aa1] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Message Templates
@@ -129,8 +129,8 @@ export const NotificationTemplatesPage: React.FC = () => {
             onClick={() => setActiveTab('LOGS')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
               activeTab === 'LOGS'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-[#2a1b24] text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-[#a89aa1] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Delivery Logs
@@ -143,14 +143,14 @@ export const NotificationTemplatesPage: React.FC = () => {
         <div
           className={`p-4 rounded-xl text-sm flex items-center gap-3 border shadow-sm transition-all ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-              : 'bg-rose-50 text-rose-900 border-rose-200'
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/50'
+              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800/50'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
           )}
           <span>{feedback.message}</span>
         </div>
@@ -162,28 +162,28 @@ export const NotificationTemplatesPage: React.FC = () => {
           {templates.map((tmpl: any) => (
             <div
               key={tmpl.id}
-              className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-sm font-bold text-slate-900">{tmpl.name}</h3>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{tmpl.name}</h3>
                   <Badge variant="primary" size="sm">
                     {tmpl.channels}
                   </Badge>
                 </div>
-                <div className="text-xs font-medium text-indigo-700 bg-indigo-50/60 p-2 rounded-lg mb-2">
+                <div className="text-xs font-medium text-indigo-700 dark:text-[#f0abb9] bg-indigo-50/60 dark:bg-[#400010]/40 p-2 rounded-lg mb-2">
                   <span className="font-bold">Subject:</span> {tmpl.subject}
                 </div>
-                <p className="text-xs text-slate-600 line-clamp-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <p className="text-xs text-slate-600 dark:text-[#d1c3cb] line-clamp-3 bg-slate-50 dark:bg-[#140D11] p-3 rounded-xl border border-slate-100 dark:border-[#38232c]">
                   {tmpl.bodyText}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#38232c] flex justify-end">
                 <Button
                   variant="outline"
                   size="sm"
-                  icon={<Edit className="w-3.5 h-3.5 text-indigo-600" />}
+                  icon={<Edit className="w-3.5 h-3.5 text-indigo-600 dark:text-[#f0abb9]" />}
                   onClick={() => openEditModal(tmpl)}
                 >
                   Edit Template
@@ -196,10 +196,10 @@ export const NotificationTemplatesPage: React.FC = () => {
 
       {/* TAB 2: DELIVERY LOGS */}
       {activeTab === 'LOGS' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-[#140D11] text-slate-600 dark:text-[#c7b9c1] font-semibold border-b border-slate-200 dark:border-[#38232c]">
                 <tr>
                   <th className="py-3 px-4">Recipient</th>
                   <th className="py-3 px-4">Channel</th>
@@ -210,7 +210,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#38232c] text-slate-700 dark:text-[#d1c3cb]">
                 {logs.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -219,17 +219,17 @@ export const NotificationTemplatesPage: React.FC = () => {
                   </tr>
                 ) : (
                   logs.map((log: any) => (
-                    <tr key={log.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-medium text-slate-900">{log.recipient}</td>
+                    <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-[#291b24] transition-colors">
+                      <td className="py-3 px-4 font-medium text-slate-900 dark:text-white">{log.recipient}</td>
                       <td className="py-3 px-4">
                         <Badge variant="neutral" size="sm">
                           {log.channel}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500 dark:text-[#a89aa1]">
                         {log.templateCode}
                       </td>
-                      <td className="py-3 px-4 max-w-xs truncate text-slate-500" title={log.content}>
+                      <td className="py-3 px-4 max-w-xs truncate text-slate-500 dark:text-[#a89aa1]" title={log.content}>
                         {log.content}
                       </td>
                       <td className="py-3 px-4">
@@ -244,7 +244,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                         <Button
                           variant="ghost"
                           size="sm"
-                          icon={<RotateCw className="w-3.5 h-3.5 text-slate-500" />}
+                          icon={<RotateCw className="w-3.5 h-3.5 text-slate-500 dark:text-[#a89aa1]" />}
                           onClick={() => retryMutation.mutate(log.id)}
                         >
                           Retry
@@ -269,32 +269,32 @@ export const NotificationTemplatesPage: React.FC = () => {
         >
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                 Email Subject Line
               </label>
               <input
                 type="text"
                 value={subjectInput}
                 onChange={(e) => setSubjectInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
                 Message Body
               </label>
               <textarea
                 rows={5}
                 value={bodyInput}
                 onChange={(e) => setBodyInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed"
               />
             </div>
 
             {/* Placeholder Chips */}
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-[#a89aa1] block mb-1">
                 Available Dynamic Placeholders (Click to Insert):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -303,7 +303,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                     key={p.tag}
                     type="button"
                     onClick={() => handleInsertTag(p.tag)}
-                    className="px-2 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-md text-[11px] font-mono transition-colors"
+                    className="px-2 py-1 bg-indigo-50 dark:bg-[#400010] text-indigo-700 dark:text-[#f0abb9] hover:bg-indigo-100 dark:hover:bg-[#800021] dark:hover:text-white rounded-md text-[11px] font-mono transition-colors"
                   >
                     + {p.tag}
                   </button>
@@ -312,9 +312,9 @@ export const NotificationTemplatesPage: React.FC = () => {
             </div>
 
             {/* Live Preview Box */}
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700">
-              <span className="font-bold text-slate-900 block mb-1">Live Sample Preview:</span>
-              <p className="italic text-slate-600">
+            <div className="p-3 bg-slate-50 dark:bg-[#140D11] border border-slate-200 dark:border-[#38232c] rounded-xl text-xs text-slate-700 dark:text-[#d1c3cb]">
+              <span className="font-bold text-slate-900 dark:text-white block mb-1">Live Sample Preview:</span>
+              <p className="italic text-slate-600 dark:text-[#c7b9c1]">
                 {bodyInput
                   .replace(/{studentName}/g, 'Aarav Sundaram')
                   .replace(/{registerNo}/g, 'BCA-2024-A-0001')
@@ -324,7 +324,7 @@ export const NotificationTemplatesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#38232c]">
               <Button variant="secondary" size="sm" onClick={() => setEditingTemplate(null)}>
                 Cancel
               </Button>
