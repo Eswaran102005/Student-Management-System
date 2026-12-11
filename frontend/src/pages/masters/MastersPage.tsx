@@ -8,6 +8,7 @@ import {
   Plus,
   Sparkles,
   Database,
+  Edit3,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useToast } from '../../contexts/ToastContext';
@@ -25,6 +26,14 @@ export const MastersPage: React.FC = () => {
   const toast = useToast();
   const [activeTab, setActiveTab] = useState<'years' | 'programmes' | 'batches' | 'semesters' | 'sections'>('years');
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Edit tracking state
+  const [editingYear, setEditingYear] = useState<any>(null);
+  const [editingProg, setEditingProg] = useState<any>(null);
+  const [editingBatch, setEditingBatch] = useState<any>(null);
+  const [editingSem, setEditingSem] = useState<any>(null);
+  const [editingSection, setEditingSection] = useState<any>(null);
 
   // Data states
   const [academicYears, setAcademicYears] = useState<any[]>([]);
@@ -75,79 +84,123 @@ export const MastersPage: React.FC = () => {
     }
   };
 
-  // Create Handlers
-  const handleCreateYear = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Toggle Active / Inactive helper
+  const handleToggleMasterActive = async (endpoint: string, record: any, label: string) => {
     try {
-      const res = await api.post('/masters/academic-years', yearForm);
+      const nextActive = record.isActive === false;
+      const res = await api.put(`/masters/${endpoint}/${record.id}`, { isActive: nextActive });
       if (res.data.success) {
-        setIsYearModalOpen(false);
-        setYearForm({ name: '', startDate: '', endDate: '' });
+        toast.success(`${label} ${nextActive ? 'Activated' : 'Deactivated'}`, `${record.name || record.code} updated.`);
         fetchAllMasters();
-        toast.success('Academic Year Added', 'New academic calendar cycle initialized.');
       }
     } catch (err: any) {
-      toast.error('Error', err.response?.data?.message || 'Failed to create academic year');
+      toast.error('Update Failed', err.response?.data?.message || `Failed to update ${label.toLowerCase()}`);
+    }
+  };
+
+  // Create / Update Handlers
+  const handleCreateYear = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      const res = editingYear
+        ? await api.put(`/masters/academic-years/${editingYear.id}`, yearForm)
+        : await api.post('/masters/academic-years', yearForm);
+      if (res.data.success) {
+        setIsYearModalOpen(false);
+        setEditingYear(null);
+        setYearForm({ name: '', startDate: '', endDate: '' });
+        fetchAllMasters();
+        toast.success(editingYear ? 'Academic Year Updated' : 'Academic Year Added', 'Academic calendar cycle saved.');
+      }
+    } catch (err: any) {
+      toast.error('Error', err.response?.data?.message || 'Failed to save academic year');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleCreateProg = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
-      const res = await api.post('/masters/programmes', progForm);
+      const res = editingProg
+        ? await api.put(`/masters/programmes/${editingProg.id}`, progForm)
+        : await api.post('/masters/programmes', progForm);
       if (res.data.success) {
         setIsProgModalOpen(false);
+        setEditingProg(null);
         setProgForm({ code: '', name: '', department: '' });
         fetchAllMasters();
-        toast.success('Programme Added', `Programme ${progForm.code} added to institutional directory.`);
+        toast.success(editingProg ? 'Programme Updated' : 'Programme Added', `Programme ${progForm.code} saved.`);
       }
     } catch (err: any) {
-      toast.error('Error', err.response?.data?.message || 'Failed to create programme');
+      toast.error('Error', err.response?.data?.message || 'Failed to save programme');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleCreateBatch = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
-      const res = await api.post('/masters/batches', batchForm);
+      const res = editingBatch
+        ? await api.put(`/masters/batches/${editingBatch.id}`, batchForm)
+        : await api.post('/masters/batches', batchForm);
       if (res.data.success) {
         setIsBatchModalOpen(false);
+        setEditingBatch(null);
         setBatchForm({ name: '', programmeId: '' });
         fetchAllMasters();
-        toast.success('Batch Added', `Batch cohort ${batchForm.name} configured.`);
+        toast.success(editingBatch ? 'Batch Updated' : 'Batch Added', `Batch cohort ${batchForm.name} saved.`);
       }
     } catch (err: any) {
-      toast.error('Error', err.response?.data?.message || 'Failed to create batch');
+      toast.error('Error', err.response?.data?.message || 'Failed to save batch');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleCreateSemester = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
-      const res = await api.post('/masters/semesters', semForm);
+      const res = editingSem
+        ? await api.put(`/masters/semesters/${editingSem.id}`, semForm)
+        : await api.post('/masters/semesters', semForm);
       if (res.data.success) {
         setIsSemModalOpen(false);
+        setEditingSem(null);
         setSemForm({ academicYearId: '', semesterNumber: 1, name: '', startDate: '', endDate: '' });
         fetchAllMasters();
-        toast.success('Semester Configured', `Semester ${semForm.name} mapped to academic calendar.`);
+        toast.success(editingSem ? 'Semester Updated' : 'Semester Configured', `Semester ${semForm.name} saved.`);
       }
     } catch (err: any) {
-      toast.error('Error', err.response?.data?.message || 'Failed to create semester');
+      toast.error('Error', err.response?.data?.message || 'Failed to save semester');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleCreateSection = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
-      const res = await api.post('/masters/sections', sectionForm);
+      const res = editingSection
+        ? await api.put(`/masters/sections/${editingSection.id}`, sectionForm)
+        : await api.post('/masters/sections', sectionForm);
       if (res.data.success) {
         setIsSectionModalOpen(false);
+        setEditingSection(null);
         setSectionForm({ batchId: '', name: '' });
         fetchAllMasters();
-        toast.success('Section Created', `Classroom section ${sectionForm.name} created.`);
+        toast.success(editingSection ? 'Section Updated' : 'Section Created', `Classroom section ${sectionForm.name} saved.`);
       }
     } catch (err: any) {
-      toast.error('Error', err.response?.data?.message || 'Failed to create section');
+      toast.error('Error', err.response?.data?.message || 'Failed to save section');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -177,7 +230,39 @@ export const MastersPage: React.FC = () => {
     {
       key: 'status',
       header: 'Status',
-      render: (y) => <StatusBadge status={y.status || 'ACTIVE'} size="sm" />,
+      render: (y) => <StatusBadge status={y.isActive === false ? 'INACTIVE' : 'ACTIVE'} size="sm" />,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      className: 'text-right',
+      render: (y) => (
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingYear(y);
+              setYearForm({
+                name: y.name,
+                startDate: new Date(y.startDate).toISOString().split('T')[0],
+                endDate: new Date(y.endDate).toISOString().split('T')[0],
+              });
+              setIsYearModalOpen(true);
+            }}
+            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            title="Edit Academic Year"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleToggleMasterActive('academic-years', y, 'Academic Year')}
+            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+          >
+            {y.isActive === false ? 'Activate' : 'Deactivate'}
+          </button>
+        </div>
+      ),
     },
   ];
 
@@ -203,6 +288,39 @@ export const MastersPage: React.FC = () => {
       key: 'department',
       header: 'Department / Faculty',
       render: (p) => <span className="text-xs text-[#81747A] dark:text-[#a89aa1]">{p.department || 'General'}</span>,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (p) => <StatusBadge status={p.isActive === false ? 'INACTIVE' : 'ACTIVE'} size="sm" />,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      className: 'text-right',
+      render: (p) => (
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingProg(p);
+              setProgForm({ code: p.code, name: p.name, department: p.department || '' });
+              setIsProgModalOpen(true);
+            }}
+            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            title="Edit Programme"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleToggleMasterActive('programmes', p, 'Programme')}
+            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+          >
+            {p.isActive === false ? 'Activate' : 'Deactivate'}
+          </button>
+        </div>
+      ),
     },
   ];
 
@@ -230,6 +348,39 @@ export const MastersPage: React.FC = () => {
         const count = sections.filter((s) => s.batchId === b.id).length;
         return <span className="font-mono font-bold text-xs">{count} sections</span>;
       },
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (b) => <StatusBadge status={b.isActive === false ? 'INACTIVE' : 'ACTIVE'} size="sm" />,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      className: 'text-right',
+      render: (b) => (
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingBatch(b);
+              setBatchForm({ name: b.name, programmeId: b.programmeId });
+              setIsBatchModalOpen(true);
+            }}
+            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            title="Edit Batch"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleToggleMasterActive('batches', b, 'Batch')}
+            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+          >
+            {b.isActive === false ? 'Activate' : 'Deactivate'}
+          </button>
+        </div>
+      ),
     },
   ];
 
@@ -264,6 +415,45 @@ export const MastersPage: React.FC = () => {
         </span>
       ),
     },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (s) => <StatusBadge status={s.isActive === false ? 'INACTIVE' : 'ACTIVE'} size="sm" />,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      className: 'text-right',
+      render: (s) => (
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingSem(s);
+              setSemForm({
+                academicYearId: s.academicYearId,
+                semesterNumber: s.semesterNumber,
+                name: s.name,
+                startDate: new Date(s.startDate).toISOString().split('T')[0],
+                endDate: new Date(s.endDate).toISOString().split('T')[0],
+              });
+              setIsSemModalOpen(true);
+            }}
+            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            title="Edit Semester"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleToggleMasterActive('semesters', s, 'Semester')}
+            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+          >
+            {s.isActive === false ? 'Activate' : 'Deactivate'}
+          </button>
+        </div>
+      ),
+    },
   ];
 
   // Columns for Sections Table
@@ -286,6 +476,39 @@ export const MastersPage: React.FC = () => {
         <span className="text-xs text-[#81747A] dark:text-[#a89aa1]">
           {s.batch?.programme?.code} • {s.batch?.name}
         </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (s) => <StatusBadge status={s.isActive === false ? 'INACTIVE' : 'ACTIVE'} size="sm" />,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      className: 'text-right',
+      render: (s) => (
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingSection(s);
+              setSectionForm({ batchId: s.batchId, name: s.name });
+              setIsSectionModalOpen(true);
+            }}
+            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            title="Edit Section"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleToggleMasterActive('sections', s, 'Section')}
+            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+          >
+            {s.isActive === false ? 'Activate' : 'Deactivate'}
+          </button>
+        </div>
       ),
     },
   ];
@@ -442,6 +665,7 @@ export const MastersPage: React.FC = () => {
           data={semesters}
           keyField="id"
           searchPlaceholder="Search semesters..."
+          searchField={(s) => `${s.name} ${s.academicYear?.name || ''}`}
         />
       )}
 
@@ -456,7 +680,14 @@ export const MastersPage: React.FC = () => {
       )}
 
       {/* Modal 1: Academic Year */}
-      <Modal isOpen={isYearModalOpen} onClose={() => setIsYearModalOpen(false)} title="Create Academic Year">
+      <Modal
+        isOpen={isYearModalOpen}
+        onClose={() => {
+          setIsYearModalOpen(false);
+          setEditingYear(null);
+        }}
+        title={editingYear ? 'Edit Academic Year' : 'Create Academic Year'}
+      >
         <form onSubmit={handleCreateYear} className="space-y-4">
           <FormField
             label="Academic Year Label"
@@ -487,13 +718,22 @@ export const MastersPage: React.FC = () => {
             >
               Cancel
             </button>
-            <LoadingButton type="submit">Create Academic Year</LoadingButton>
+            <LoadingButton type="submit" isLoading={isSubmitting}>
+              {editingYear ? 'Update Academic Year' : 'Create Academic Year'}
+            </LoadingButton>
           </div>
         </form>
       </Modal>
 
       {/* Modal 2: Programme */}
-      <Modal isOpen={isProgModalOpen} onClose={() => setIsProgModalOpen(false)} title="Add Degree Programme">
+      <Modal
+        isOpen={isProgModalOpen}
+        onClose={() => {
+          setIsProgModalOpen(false);
+          setEditingProg(null);
+        }}
+        title={editingProg ? 'Edit Degree Programme' : 'Add Degree Programme'}
+      >
         <form onSubmit={handleCreateProg} className="space-y-4">
           <FormField
             label="Programme Code"
@@ -523,13 +763,22 @@ export const MastersPage: React.FC = () => {
             >
               Cancel
             </button>
-            <LoadingButton type="submit">Save Programme</LoadingButton>
+            <LoadingButton type="submit" isLoading={isSubmitting}>
+              {editingProg ? 'Update Programme' : 'Save Programme'}
+            </LoadingButton>
           </div>
         </form>
       </Modal>
 
       {/* Modal 3: Batch */}
-      <Modal isOpen={isBatchModalOpen} onClose={() => setIsBatchModalOpen(false)} title="Configure Batch Cohort">
+      <Modal
+        isOpen={isBatchModalOpen}
+        onClose={() => {
+          setIsBatchModalOpen(false);
+          setEditingBatch(null);
+        }}
+        title={editingBatch ? 'Edit Batch Cohort' : 'Configure Batch Cohort'}
+      >
         <form onSubmit={handleCreateBatch} className="space-y-4">
           <SelectField
             label="Parent Degree Programme"
@@ -554,13 +803,22 @@ export const MastersPage: React.FC = () => {
             >
               Cancel
             </button>
-            <LoadingButton type="submit">Create Batch</LoadingButton>
+            <LoadingButton type="submit" isLoading={isSubmitting}>
+              {editingBatch ? 'Update Batch' : 'Create Batch'}
+            </LoadingButton>
           </div>
         </form>
       </Modal>
 
       {/* Modal 4: Semester */}
-      <Modal isOpen={isSemModalOpen} onClose={() => setIsSemModalOpen(false)} title="Configure Teaching Semester">
+      <Modal
+        isOpen={isSemModalOpen}
+        onClose={() => {
+          setIsSemModalOpen(false);
+          setEditingSem(null);
+        }}
+        title={editingSem ? 'Edit Teaching Semester' : 'Configure Teaching Semester'}
+      >
         <form onSubmit={handleCreateSemester} className="space-y-4">
           <SelectField
             label="Target Academic Year"
@@ -606,13 +864,22 @@ export const MastersPage: React.FC = () => {
             >
               Cancel
             </button>
-            <LoadingButton type="submit">Save Semester</LoadingButton>
+            <LoadingButton type="submit" isLoading={isSubmitting}>
+              {editingSem ? 'Update Semester' : 'Save Semester'}
+            </LoadingButton>
           </div>
         </form>
       </Modal>
 
       {/* Modal 5: Section */}
-      <Modal isOpen={isSectionModalOpen} onClose={() => setIsSectionModalOpen(false)} title="Add Classroom Section">
+      <Modal
+        isOpen={isSectionModalOpen}
+        onClose={() => {
+          setIsSectionModalOpen(false);
+          setEditingSection(null);
+        }}
+        title={editingSection ? 'Edit Classroom Section' : 'Add Classroom Section'}
+      >
         <form onSubmit={handleCreateSection} className="space-y-4">
           <SelectField
             label="Target Batch Cohort"
@@ -640,7 +907,9 @@ export const MastersPage: React.FC = () => {
             >
               Cancel
             </button>
-            <LoadingButton type="submit">Create Section</LoadingButton>
+            <LoadingButton type="submit" isLoading={isSubmitting}>
+              {editingSection ? 'Update Section' : 'Create Section'}
+            </LoadingButton>
           </div>
         </form>
       </Modal>

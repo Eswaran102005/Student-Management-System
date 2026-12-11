@@ -3,6 +3,17 @@ import { z } from 'zod';
 import { prisma } from '../prisma';
 import { attendanceRepository } from '../repositories';
 
+function toUtcDayStart(dateInput: string | Date): Date {
+  const d = new Date(dateInput);
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
+}
+
+function getTodayUtcStart(): Date {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
 // ----------------------------------------------------
 // 1. GET HOURS STATUS FOR DASHBOARD
 // ----------------------------------------------------
@@ -17,11 +28,11 @@ export async function getHoursStatus(req: Request, res: Response, next: NextFunc
       });
     }
 
-    const targetDate = new Date(String(date));
-    targetDate.setHours(0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const targetDate = toUtcDayStart(String(date));
+    const dayEnd = new Date(targetDate.getTime() + 24 * 60 * 60 * 1000);
+    const localDayStart = new Date(String(date));
+    localDayStart.setHours(0, 0, 0, 0);
+    const today = getTodayUtcStart();
 
     // Rule 1: Future dates are not selectable
     if (targetDate.getTime() > today.getTime()) {
@@ -33,15 +44,13 @@ export async function getHoursStatus(req: Request, res: Response, next: NextFunc
     }
 
     // Rule 2: Dates from a previous semester are not selectable
-    // Find active semester
     const activeSemester = await prisma.semester.findFirst({
       where: { isActive: true },
       orderBy: { startDate: 'desc' },
     });
 
     if (activeSemester) {
-      const semStart = new Date(activeSemester.startDate);
-      semStart.setHours(0, 0, 0, 0);
+      const semStart = toUtcDayStart(activeSemester.startDate);
       if (targetDate.getTime() < semStart.getTime()) {
         return res.status(400).json({
           success: false,
@@ -51,33 +60,24 @@ export async function getHoursStatus(req: Request, res: Response, next: NextFunc
       }
     }
 
-    // Rule 3: Check Non-Working Day and Holiday
-    const [nonWorking, holiday] = await Promise.all([
-      prisma.nonWorkingDay.findFirst({
-        where: {
-          date: {
-            gte: targetDate,
-            lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
-          },
-        },
-      }),
-      prisma.holiday.findFirst({
-        where: {
-          date: {
-            gte: targetDate,
-            lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
-          },
-        },
-      }),
+    // Rule 3: Check Non-Working Day, Holiday, and explicit DayOrderAllocation.isWorking === false
+    const dateMatchWhere = {
+      OR: [{ date: { gte: targetDate, lt: dayEnd } }, { date: localDayStart }],
+    };
+    const [nonWorking, holiday, allocation] = await Promise.all([
+      prisma.nonWorkingDay.findFirst({ where: dateMatchWhere }),
+      prisma.holiday.findFirst({ where: dateMatchWhere }),
+      prisma.dayOrderAllocation.findFirst({ where: dateMatchWhere }),
     ]);
 
-    if (nonWorking || holiday) {
+    if (nonWorking || holiday || (allocation && !allocation.isWorking)) {
       return res.json({
         success: true,
         data: {
           date: String(date),
           isNonWorkingDay: true,
-          nonWorkingReason: nonWorking?.reason || holiday?.name || 'Declared Holiday / Non-Working Day',
+          nonWorkingReason:
+            nonWorking?.reason || holiday?.name || allocation?.remark || 'Declared Holiday / Non-Working Day',
           dayOrder: null,
           hours: [],
         },
@@ -86,21 +86,12 @@ export async function getHoursStatus(req: Request, res: Response, next: NextFunc
 
     // Rule 2: Get Day Order for the selected date
     let dayOrder: number | null = null;
-    const allocation = await prisma.dayOrderAllocation.findFirst({
-      where: {
-        date: {
-          gte: targetDate,
-          lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
-        },
-      },
-    });
-
     if (allocation) {
       dayOrder = allocation.dayOrder;
     } else {
-      // Calculate dynamic Day Order (1..6) if not pre-allocated
-      const diffDays = Math.floor((targetDate.getTime() - (activeSemester ? new Date(activeSemester.startDate).getTime() : targetDate.getTime())) / (1000 * 60 * 60 * 24));
-      dayOrder = ((diffDays % 6) + 1);
+      const baseTime = activeSemester ? toUtcDayStart(activeSemester.startDate).getTime() : targetDate.getTime();
+      const diffDays = Math.max(0, Math.floor((targetDate.getTime() - baseTime) / (1000 * 60 * 60 * 24)));
+      dayOrder = (diffDays % 6) + 1;
     }
 
     // Get mapped hours for this course's configured calendar level (falling back to all configured hours)
@@ -224,15 +215,16 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
       });
     }
 
-    const targetDate = new Date(String(date));
-    targetDate.setHours(0, 0, 0, 0);
+    const targetDate = toUtcDayStart(String(date));
+    const dayEnd = new Date(targetDate.getTime() + 24 * 60 * 60 * 1000);
 
-    // Fetch active students for this placement
+    // Fetch active/enrolled students for this placement (excluding DISCONTINUED/INACTIVE)
     const students = await prisma.student.findMany({
       where: {
         programmeId: String(programmeId),
         batchId: String(batchId),
         sectionId: String(sectionId),
+        status: { in: ['ACTIVE', 'LONG_ABSENT'] },
       },
       orderBy: { registerNo: 'asc' },
     });
@@ -245,7 +237,7 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
         sectionId: String(sectionId),
         date: {
           gte: targetDate,
-          lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
+          lt: dayEnd,
         },
         hour: Number(hour),
       },
@@ -260,21 +252,34 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
       },
     });
 
-    // Check ML/OD entries for this date
-    const mlodEntries = await prisma.mLODEntry.findMany({
-      where: {
-        fromDate: { lte: targetDate },
-        toDate: { gte: targetDate },
-      },
-    });
-    const mlodMap = new Map(mlodEntries.map((m) => [m.studentId, m]));
+    const studentIds = students.map((s) => s.id);
+    const studentNameMap = new Map(students.map((s) => [s.id, { fullName: s.fullName, registerNo: s.registerNo }]));
+
+    // Check ML/OD entries strictly scoped to section students overlapping targetDate
+    const mlodEntries = studentIds.length > 0
+      ? await prisma.mLODEntry.findMany({
+          where: {
+            studentId: { in: studentIds },
+            fromDate: { lt: dayEnd },
+            toDate: { gte: targetDate },
+          },
+        })
+      : [];
+    const mlodMap = new Map<string, typeof mlodEntries[0]>();
+    for (const m of mlodEntries) {
+      if (!mlodMap.has(m.studentId) || m.session === 'FULL') {
+        mlodMap.set(m.studentId, m);
+      }
+    }
 
     // Check Long Absent entries
-    const longAbsents = await prisma.longAbsent.findMany({
-      where: {
-        studentId: { in: students.map((s) => s.id) },
-      },
-    });
+    const longAbsents = studentIds.length > 0
+      ? await prisma.longAbsent.findMany({
+          where: {
+            studentId: { in: studentIds },
+          },
+        })
+      : [];
     const longAbsentMap = new Map(longAbsents.map((la) => [la.studentId, la]));
 
     // Existing attendance details map
@@ -284,14 +289,14 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
       const mlod = mlodMap.get(s.id);
       const isLongAbsent = longAbsentMap.has(s.id) || s.status === 'LONG_ABSENT';
       const existingStatus = detailMap.get(s.id);
+      const defaultStatus = existingStatus || (isLongAbsent ? 'ABSENT' : 'PRESENT');
 
       return {
         id: s.id,
         registerNo: s.registerNo,
         fullName: s.fullName,
         studentStatus: s.status,
-        // If already marked, use saved status; otherwise default to PRESENT
-        status: existingStatus || 'PRESENT',
+        status: defaultStatus,
         isMarked: Boolean(existingStatus),
         hasMLOD: Boolean(mlod),
         mlodType: mlod?.type || null,
@@ -299,6 +304,12 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
         isLongAbsent,
       };
     });
+
+    const enrichedAudits = (header?.audits || []).map((a) => ({
+      ...a,
+      studentName: studentNameMap.get(a.studentId)?.fullName || null,
+      studentRegisterNo: studentNameMap.get(a.studentId)?.registerNo || null,
+    }));
 
     return res.json({
       success: true,
@@ -309,7 +320,7 @@ export async function getSessionStudents(req: Request, res: Response, next: Next
         isLocked: header?.isLocked || false,
         markedAt: header?.updatedAt || null,
         students: studentRows,
-        audits: header?.audits || [],
+        audits: enrichedAudits,
       },
     });
   } catch (err) {
@@ -345,13 +356,13 @@ export async function saveAttendance(req: Request, res: Response, next: NextFunc
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
 
-    const targetDate = new Date(data.date);
-    targetDate.setHours(0, 0, 0, 0);
+    const targetDate = toUtcDayStart(data.date);
+    const dayEnd = new Date(targetDate.getTime() + 24 * 60 * 60 * 1000);
+    const localDayStart = new Date(data.date);
+    localDayStart.setHours(0, 0, 0, 0);
+    const today = getTodayUtcStart();
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    // Rule: Future dates blocked
+    // Rule 1: Future dates blocked
     if (targetDate.getTime() > today.getTime()) {
       return res.status(400).json({
         success: false,
@@ -359,21 +370,60 @@ export async function saveAttendance(req: Request, res: Response, next: NextFunc
       });
     }
 
-    // Check Non-Working Day
-    const nonWorking = await prisma.nonWorkingDay.findFirst({
-      where: {
-        date: {
-          gte: targetDate,
-          lt: new Date(targetDate.getTime() + 24 * 60 * 60 * 1000),
-        },
-      },
+    // Rule 2: Previous semester dates blocked
+    const activeSemester = await prisma.semester.findFirst({
+      where: { isActive: true },
+      orderBy: { startDate: 'desc' },
     });
-    if (nonWorking) {
+    if (activeSemester && targetDate.getTime() < toUtcDayStart(activeSemester.startDate).getTime()) {
       return res.status(400).json({
         success: false,
-        message: `Cannot mark attendance on Non-Working Day: ${nonWorking.reason}`,
+        message: 'Dates from a previous semester are not selectable.',
       });
     }
+
+    // Rule 3: Check Non-Working Day, Holiday, and DayOrderAllocation
+    const saveDateMatchWhere = {
+      OR: [{ date: { gte: targetDate, lt: dayEnd } }, { date: localDayStart }],
+    };
+    const [nonWorking, holiday, allocation, validStudents] = await Promise.all([
+      prisma.nonWorkingDay.findFirst({ where: saveDateMatchWhere }),
+      prisma.holiday.findFirst({ where: saveDateMatchWhere }),
+      prisma.dayOrderAllocation.findFirst({ where: saveDateMatchWhere }),
+      prisma.student.findMany({
+        where: {
+          programmeId: data.programmeId,
+          batchId: data.batchId,
+          sectionId: data.sectionId,
+        },
+        select: { id: true },
+      }),
+    ]);
+
+    if (nonWorking || holiday || (allocation && !allocation.isWorking)) {
+      return res.status(400).json({
+        success: false,
+        message: `Cannot mark attendance on Non-Working Day: ${
+          nonWorking?.reason || holiday?.name || allocation?.remark || 'Declared Holiday'
+        }`,
+      });
+    }
+
+    const validStudentSet = new Set(validStudents.map((s) => s.id));
+    const dedupMap = new Map<string, 'PRESENT' | 'ABSENT'>();
+    for (const item of data.attendance) {
+      if (!validStudentSet.has(item.studentId)) {
+        return res.status(400).json({
+          success: false,
+          message: `Student ${item.studentId} does not belong to the selected Programme, Batch, and Section`,
+        });
+      }
+      dedupMap.set(item.studentId, item.status);
+    }
+    const cleanAttendance = Array.from(dedupMap.entries()).map(([studentId, status]) => ({
+      studentId,
+      status,
+    }));
 
     // Save or update attendance using Repository Layer with atomic concurrency and lock checks
     let result;
@@ -387,7 +437,7 @@ export async function saveAttendance(req: Request, res: Response, next: NextFunc
         dayOrder: data.dayOrder || 1,
         markedById: userId,
         reason: data.reason,
-        attendance: data.attendance,
+        attendance: cleanAttendance,
       });
     } catch (err: any) {
       if (err.message === 'ATTENDANCE_LOCKED') {
@@ -401,18 +451,18 @@ export async function saveAttendance(req: Request, res: Response, next: NextFunc
     }
 
     const { header, isUpdate, updatedCount, auditCount } = result;
-    const presentCount = data.attendance.filter((a) => a.status === 'PRESENT').length;
-    const absentCount = data.attendance.filter((a) => a.status === 'ABSENT').length;
+    const presentCount = cleanAttendance.filter((a) => a.status === 'PRESENT').length;
+    const absentCount = cleanAttendance.filter((a) => a.status === 'ABSENT').length;
 
     return res.json({
       success: true,
       message: isUpdate
         ? `Attendance modified: ${updatedCount} student(s) updated with audit trail.`
-        : `Attendance marked successfully for ${data.attendance.length} students.`,
+        : `Attendance marked successfully for ${cleanAttendance.length} students.`,
       data: {
         headerId: header.id,
         hour: data.hour,
-        total: data.attendance.length,
+        total: cleanAttendance.length,
         presentCount,
         absentCount,
         auditLogsCreated: auditCount,

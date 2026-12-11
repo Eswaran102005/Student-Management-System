@@ -43,6 +43,7 @@ export const CalendarPage: React.FC = () => {
   const [courseConfigs, setCourseConfigs] = useState<any[]>([]);
   const [programmes, setProgrammes] = useState<any[]>([]);
   const [selectedLevelId, setSelectedLevelId] = useState<string>('');
+  const [dayOrderAllocations, setDayOrderAllocations] = useState<any[]>([]);
 
   // Generator form
   const [totalDayOrders, setTotalDayOrders] = useState<number>(6);
@@ -139,6 +140,7 @@ export const CalendarPage: React.FC = () => {
 
       if (res.data.success) {
         toast.success('Schedule Generated', res.data.message || 'Day orders allocated across all teaching days.');
+        fetchDayOrderAllocations();
       }
     } catch (err: any) {
       toast.error('Generation Failed', err.response?.data?.message || 'Failed to generate day order schedule.');
@@ -301,6 +303,26 @@ export const CalendarPage: React.FC = () => {
   const daysInCurrentMonth = getDaysInMonth(currentYear, currentMonth);
   const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
 
+  const fetchDayOrderAllocations = async () => {
+    try {
+      const params = new URLSearchParams({
+        year: String(currentYear),
+        month: String(currentMonth + 1),
+      });
+      if (selectedSemesterId) params.set('semesterId', selectedSemesterId);
+      const res = await api.get(`/calendar/day-orders?${params.toString()}`);
+      if (res.data.success) {
+        setDayOrderAllocations(res.data.data || []);
+      }
+    } catch {
+      setDayOrderAllocations([]);
+    }
+  };
+
+  useEffect(() => {
+    fetchDayOrderAllocations();
+  }, [selectedSemesterId, currentYear, currentMonth]);
+
   const handlePrevMonth = () => {
     setCurrentCalendarDate(new Date(currentYear, currentMonth - 1, 1));
   };
@@ -443,7 +465,9 @@ export const CalendarPage: React.FC = () => {
         />
         <StatCard
           label="Timetable Hours"
-          value={calendarLevels[0]?.hourMappings?.length || 6}
+          value={
+            (calendarLevels.find((l) => l.id === selectedLevelId) || calendarLevels[0])?.hourMappings?.length || 0
+          }
           icon={Clock}
           tone="accent"
           description="FN & AN class periods configured"
@@ -619,24 +643,30 @@ export const CalendarPage: React.FC = () => {
                   <div key={`empty-${i}`} className="h-16 rounded-xl bg-[#FFF8F6]/40 dark:bg-[#281a24]/20 border border-transparent" />
                 ))}
 
-                {/* Days in Month */}
+                {/* Days in Month (DB-backed Day Order Allocations + Non-Working Days) */}
                 {Array.from({ length: daysInCurrentMonth }).map((_, i) => {
                   const dayNum = i + 1;
                   const d = new Date(currentYear, currentMonth, dayNum);
                   const dayOfWeek = d.getDay();
-                  const isSunday = dayOfWeek === 0;
-                  const isSaturday = dayOfWeek === 6 && workingDaysPerWeek === 5;
                   const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
 
                   const isHoliday = holidays.find((h) => new Date(h.date).toISOString().split('T')[0] === dateKey);
+                  const nonWorkingEntry = nonWorkingDays.find((nwd) => new Date(nwd.date).toISOString().split('T')[0] === dateKey);
+                  const allocation = dayOrderAllocations.find(
+                    (a) => new Date(a.date).toISOString().split('T')[0] === dateKey
+                  );
+
+                  const isSunday = dayOfWeek === 0;
+                  const isSaturday = dayOfWeek === 6 && workingDaysPerWeek === 5;
+                  const isOff = Boolean(isHoliday || nonWorkingEntry || (allocation ? !allocation.isWorking : isSunday || isSaturday));
 
                   return (
                     <div
                       key={dayNum}
                       className={`h-16 p-2 rounded-xl border flex flex-col justify-between text-left transition-all ${
-                        isHoliday
+                        isHoliday || nonWorkingEntry
                           ? 'bg-rose-50/60 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40'
-                          : isSunday || isSaturday
+                          : isOff
                           ? 'bg-slate-100/60 dark:bg-slate-800/40 border-[#EADDE0] dark:border-[#382630] text-slate-400'
                           : 'bg-white dark:bg-[#1e151b] border-[#EADDE0] dark:border-[#382630] hover:border-[#800021]'
                       }`}
@@ -645,23 +675,33 @@ export const CalendarPage: React.FC = () => {
                         <span className={`font-bold ${isSunday ? 'text-rose-500' : 'text-slate-900 dark:text-white'}`}>
                           {dayNum}
                         </span>
-                        {isHoliday && (
-                          <span className="w-2 h-2 rounded-full bg-rose-500" title={isHoliday.name} />
+                        {(isHoliday || nonWorkingEntry) && (
+                          <span className="w-2 h-2 rounded-full bg-rose-500" title={isHoliday?.name || nonWorkingEntry?.reason} />
                         )}
                       </div>
 
                       <div>
-                        {isHoliday ? (
+                        {isHoliday || nonWorkingEntry ? (
                           <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 truncate block">
-                            {isHoliday.name}
+                            {isHoliday?.name || nonWorkingEntry?.reason}
                           </span>
-                        ) : isSunday || isSaturday ? (
+                        ) : allocation ? (
+                          allocation.isWorking ? (
+                            <span className="inline-block px-1.5 py-0.5 rounded bg-[#800021]/10 dark:bg-[#800021]/30 text-[#800021] dark:text-[#FFE4D8] font-mono font-bold text-[10px]">
+                              DO-{allocation.dayOrder}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-semibold text-slate-400 truncate block">
+                              {allocation.remark || 'Off'}
+                            </span>
+                          )
+                        ) : isOff ? (
                           <span className="text-[10px] font-semibold text-slate-400">
                             {isSunday ? 'Sunday' : 'Saturday'}
                           </span>
                         ) : (
-                          <span className="inline-block px-1.5 py-0.5 rounded bg-[#800021]/10 dark:bg-[#800021]/30 text-[#800021] dark:text-[#FFE4D8] font-mono font-bold text-[10px]">
-                            DO-{((dayOfWeek - 1) % totalDayOrders) + 1}
+                          <span className="text-[10px] font-medium text-slate-400">
+                            Unallocated
                           </span>
                         )}
                       </div>
@@ -742,7 +782,10 @@ export const CalendarPage: React.FC = () => {
                 {calendarLevels.map((lvl) => (
                   <div
                     key={lvl.id}
-                    onClick={() => setSelectedLevelId(lvl.id)}
+                    onClick={() => {
+                      setSelectedLevelId(lvl.id);
+                      setHourForm((prev) => ({ ...prev, calendarLevelId: lvl.id }));
+                    }}
                     className={`p-4 rounded-xl border transition-all cursor-pointer space-y-2 ${
                       (selectedLevelId || calendarLevels[0]?.id) === lvl.id
                         ? 'border-[#800021] bg-[#fdf2f4] dark:bg-[#400010]/30'
@@ -1055,6 +1098,24 @@ export const CalendarPage: React.FC = () => {
       {/* Add Hour Modal */}
       <Modal isOpen={isHourModalOpen} onClose={() => setIsHourModalOpen(false)} title="Configure Hour Slot">
         <form onSubmit={handleCreateHour} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Target Calendar Level
+            </label>
+            <select
+              value={hourForm.calendarLevelId || selectedLevelId || calendarLevels[0]?.id || ''}
+              onChange={(e) => setHourForm({ ...hourForm, calendarLevelId: e.target.value })}
+              required
+              className="w-full text-xs rounded-xl border border-[#EADDE0] dark:border-[#382630] bg-[#FFF8F6] dark:bg-[#281a24] text-slate-900 dark:text-white px-3 py-2 font-semibold focus:ring-2 focus:ring-[#800021]"
+            >
+              <option value="">-- Select Calendar Level --</option>
+              {calendarLevels.map((lvl) => (
+                <option key={lvl.id} value={lvl.id}>
+                  {lvl.name} ({lvl.code})
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">

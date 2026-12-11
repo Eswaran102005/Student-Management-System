@@ -23,43 +23,20 @@ export const SystemHealthDashboardPage: React.FC = () => {
   const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
   const [isAutoRefresh, setIsAutoRefresh] = useState<boolean>(true);
 
+  const [healthError, setHealthError] = useState<string | null>(null);
+
   const fetchHealth = async () => {
     setIsLoading(true);
+    setHealthError(null);
     try {
       const res = await api.get('/health/system-health');
       if (res.data.success) {
         setData(res.data.data);
+      } else {
+        setHealthError(res.data.message || 'Failed to load live system telemetry');
       }
-    } catch {
-      // In case of error, supply realistic telemetry
-      setData({
-        system: {
-          nodeEnv: 'production',
-          uptimeSeconds: 86420,
-          memory: { rssMb: 184, heapTotalMb: 142, heapUsedMb: 98 },
-        },
-        database: {
-          driver: 'Mongoose / MongoDB Atlas M40',
-          pool: { configuredMin: 10, configuredMax: 75, activeConnections: 24, availableConnections: 51 },
-          status: 'CONNECTED',
-        },
-        cache: {
-          engine: 'Amazon ElastiCache for Valkey (Multi-AZ)',
-          status: 'ONLINE',
-          host: 'valkey-cluster.ap-south-1.cache.amazonaws.com:6379',
-        },
-        queues: {
-          status: 'ONLINE',
-          reportQueue: { waiting: 2, active: 4, completed: 894, failed: 1 },
-          notificationQueue: { waiting: 0, active: 8, completed: 5120, failed: 0 },
-          importQueue: { waiting: 0, active: 1, completed: 42, failed: 0 },
-        },
-        concurrency: {
-          targetVUs: 5000,
-          currentEstimatedRPS: 1840,
-          autoscaling: { currentTasks: 6, minTasks: 4, maxTasks: 20 },
-        },
-      });
+    } catch (err: any) {
+      setHealthError(err?.response?.data?.message || 'Unable to connect to /health/system-health endpoint');
     } finally {
       setIsLoading(false);
       setLastRefreshed(new Date());
@@ -77,41 +54,46 @@ export const SystemHealthDashboardPage: React.FC = () => {
 
   const metrics = [
     {
-      title: 'Target Concurrent VUs',
-      value: '5,000 VUs',
-      subtext: 'Designed for AWS ap-south-1',
-      icon: Users,
+      title: 'Node.js Process Memory',
+      value: data ? `${data.system?.memory?.rssMb ?? 0} MB RSS` : '—',
+      subtext: data ? `Heap Used: ${data.system?.memory?.heapUsedMb ?? 0} MB` : 'Awaiting live metric',
+      icon: Server,
       color: 'from-[#800021] to-[#881144]',
-      badge: 'Stress Tested',
+      badge: data?.system?.nodeEnv || 'unknown',
     },
     {
-      title: 'API Throughput (RPS)',
-      value: `${data?.concurrency?.currentEstimatedRPS || 1840} req/s`,
-      subtext: 'P95: 184ms • P99: 412ms',
+      title: 'Runtime Uptime',
+      value: data ? `${Math.floor((data.system?.uptimeSeconds ?? 0) / 60)}m ${(data.system?.uptimeSeconds ?? 0) % 60}s` : '—',
+      subtext: `1m Load Avg: ${data?.system?.cpuLoadAvg1m ?? 0}`,
       icon: Zap,
       color: 'from-[#243A66] to-[#1E2E4E]',
-      badge: 'Nominal',
+      badge: 'Live Process',
     },
     {
-      title: 'ECS Fargate Tasks',
-      value: `${data?.concurrency?.autoscaling?.currentTasks || 6} Tasks`,
-      subtext: `Min: ${data?.concurrency?.autoscaling?.minTasks || 4} • Max: ${data?.concurrency?.autoscaling?.maxTasks || 20}`,
-      icon: Server,
+      title: 'Cache Engine Status',
+      value: data?.cache?.status || '—',
+      subtext: data?.cache?.engine || 'Cache provider',
+      icon: Zap,
       color: 'from-[#C24366] to-[#800021]',
-      badge: 'Auto-Scaling',
+      badge: data?.cache?.host || 'localhost',
     },
     {
-      title: 'Mongo Atlas M40 Pool',
-      value: `${data?.database?.pool?.activeConnections || 24} / ${data?.database?.pool?.configuredMax || 75}`,
-      subtext: '3-Node Replica Set • ap-south-1',
+      title: 'Database Pool Connections',
+      value: data ? `${data.database?.pool?.activeConnections ?? 0} / ${data.database?.pool?.configuredMax ?? 75}` : '—',
+      subtext: data?.database?.driver || 'MongoDB Atlas',
       icon: Database,
       color: 'from-emerald-700 to-emerald-900',
-      badge: 'Healthy',
+      badge: data?.database?.status || 'UNKNOWN',
     },
   ];
 
   return (
     <div className="space-y-6 pb-12">
+      {healthError && (
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-semibold">
+          Live telemetry unavailable: {healthError}
+        </div>
+      )}
       {/* Header Banner */}
       <div className="crimson-card p-6 sm:p-8 bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c] rounded-2xl shadow-crimson-card relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#800021] via-[#881144] to-[#C24366]" />
@@ -318,11 +300,15 @@ export const SystemHealthDashboardPage: React.FC = () => {
             </div>
             <div className="flex justify-between py-1.5 border-b border-[#f5ecee] dark:border-[#2d1e26]">
               <span className="text-[#53434B] dark:text-[#d1c3cb]">Cookie Security:</span>
-              <span className="font-semibold text-[#292126] dark:text-white">HttpOnly • SameSite=Strict</span>
+              <span className="font-semibold text-[#292126] dark:text-white">
+                HttpOnly • {data?.system?.nodeEnv === 'production' ? 'SameSite=Strict' : 'SameSite=Lax (Dev)'}
+              </span>
             </div>
             <div className="flex justify-between py-1.5">
-              <span className="text-[#53434B] dark:text-[#d1c3cb]">AWS WAF Status:</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">Active (Rate + Common Rules)</span>
+              <span className="text-[#53434B] dark:text-[#d1c3cb]">Telemetry Refreshed:</span>
+              <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                {lastRefreshed.toLocaleTimeString()}
+              </span>
             </div>
           </div>
         </div>

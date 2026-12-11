@@ -16,10 +16,15 @@ import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 
+function getTodayLocal(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export const SubstituteAssignmentPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState('2026-10-20');
+  const [selectedDate, setSelectedDate] = useState(getTodayLocal);
   const [hour, setHour] = useState<number>(1);
   const [originalStaffId, setOriginalStaffId] = useState('');
   const [substituteStaffId, setSubstituteStaffId] = useState('');
@@ -30,12 +35,15 @@ export const SubstituteAssignmentPage: React.FC = () => {
   const { data: users = [] } = useQuery({
     queryKey: ['rbac-users'],
     queryFn: async () => {
-      const res = await api.get('/rbac/users');
-      return res.data.data;
+      const res = await api.get('/rbac/users', { params: { limit: 100 } });
+      const payload = res.data?.data;
+      return Array.isArray(payload) ? payload : payload?.users || [];
     },
   });
 
-  const facultyUsers = users.filter((u: any) => u.role?.name === 'Staff' || u.role?.name === 'Admin');
+  const facultyUsers = (Array.isArray(users) ? users : []).filter((u: any) =>
+    ['Staff', 'Faculty', 'HOD', 'Admin', 'Class Advisor'].includes(u.role?.name)
+  );
 
   // 2. Fetch Substitutes
   const { data: substitutes = [], isLoading } = useQuery({

@@ -5,9 +5,15 @@ import { prisma } from '../prisma';
 // ----------------------------------------------------
 // 1. HOLIDAYS
 // ----------------------------------------------------
+function toUtcMidnight(val: string | Date): Date {
+  const d = new Date(val);
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
+}
+
 const holidaySchema = z.object({
   name: z.string().min(1, 'Holiday name is required'),
-  date: z.string().transform((str) => new Date(str)),
+  date: z.string().transform((str) => toUtcMidnight(str)),
   description: z.string().optional(),
   isRestricted: z.boolean().default(false),
 });
@@ -122,6 +128,23 @@ export async function listHourMappings(req: Request, res: Response, next: NextFu
 export async function createHourMapping(req: Request, res: Response, next: NextFunction) {
   try {
     const data = hourMappingSchema.parse(req.body);
+    const level = await prisma.calendarLevel.findUnique({ where: { id: data.calendarLevelId } });
+    if (!level) {
+      return res.status(404).json({ success: false, message: 'Selected Calendar Level not found' });
+    }
+    if (data.endTime <= data.startTime) {
+      return res.status(400).json({ success: false, message: 'End Time must be after Start Time' });
+    }
+    const existingHour = await prisma.hourMapping.findFirst({
+      where: { calendarLevelId: data.calendarLevelId, hourNumber: data.hourNumber },
+    });
+    if (existingHour) {
+      return res.status(400).json({
+        success: false,
+        message: `Hour ${data.hourNumber} is already mapped for this Calendar Level`,
+      });
+    }
+
     const hour = await prisma.hourMapping.create({ data });
     return res.status(201).json({ success: true, message: 'Hour mapping created successfully', data: hour });
   } catch (err) {
@@ -162,6 +185,11 @@ export async function createSubActivity(req: Request, res: Response, next: NextF
       return res.status(400).json({ success: false, message: 'Activity ID and name are required' });
     }
 
+    const activity = await prisma.activity.findUnique({ where: { id: String(activityId) } });
+    if (!activity) {
+      return res.status(404).json({ success: false, message: 'Selected Activity not found' });
+    }
+
     const sub = await prisma.subActivity.create({ data: { activityId, name } });
     return res.status(201).json({ success: true, message: 'Sub-Activity created successfully', data: sub });
   } catch (err) {
@@ -190,10 +218,11 @@ export async function createNonWorkingDay(req: Request, res: Response, next: Nex
       return res.status(400).json({ success: false, message: 'Date and reason are required' });
     }
 
+    const normalizedDate = toUtcMidnight(date);
     const day = await prisma.nonWorkingDay.upsert({
-      where: { date: new Date(date) },
+      where: { date: normalizedDate },
       update: { reason },
-      create: { date: new Date(date), reason },
+      create: { date: normalizedDate, reason },
     });
     return res.status(201).json({ success: true, message: 'Non-working day mapped successfully', data: day });
   } catch (err) {
@@ -228,9 +257,9 @@ export async function generateDayOrders(req: Request, res: Response, next: NextF
       nonWorkingDays.map((d) => new Date(d.date).toISOString().split('T')[0])
     );
 
-    const start = new Date(semester.startDate);
-    const end = new Date(semester.endDate);
-    let current = new Date(start);
+    const start = toUtcMidnight(semester.startDate);
+    const end = toUtcMidnight(semester.endDate);
+    const current = new Date(start);
     let dayOrderPointer = 1;
     let allocatedCount = 0;
 
@@ -249,7 +278,7 @@ export async function generateDayOrders(req: Request, res: Response, next: NextF
 
     while (current <= end) {
       const dateStr = current.toISOString().split('T')[0];
-      const dayOfWeek = current.getDay(); // 0 is Sunday, 6 is Saturday
+      const dayOfWeek = current.getUTCDay(); // 0 is Sunday, 6 is Saturday
 
       const isWeekendOff =
         workingDaysPerWeek === 5 ? (dayOfWeek === 0 || dayOfWeek === 6) : dayOfWeek === 0;
@@ -277,7 +306,7 @@ export async function generateDayOrders(req: Request, res: Response, next: NextF
         });
       }
 
-      current.setDate(current.getDate() + 1);
+      current.setUTCDate(current.getUTCDate() + 1);
     }
 
     if (allocationsToCreate.length > 0) {
@@ -291,6 +320,34 @@ export async function generateDayOrders(req: Request, res: Response, next: NextF
       message: `Day Orders successfully generated for ${allocatedCount} working days across the semester schedule!`,
       data: { allocatedWorkingDays: allocatedCount },
     });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function listDayOrders(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { semesterId, year, month } = req.query;
+    const where: any = {};
+    if (semesterId) where.semesterId = String(semesterId);
+    if (year && month) {
+      const y = Number(year);
+      const m = Number(month); // 1-12
+      if (!isNaN(y) && !isNaN(m) && m >= 1 && m <= 12) {
+        where.date = {
+          gte: new Date(Date.UTC(y, m - 1, 1)),
+          lt: new Date(Date.UTC(y, m, 1)),
+        };
+      }
+    }
+
+    const allocations = await prisma.dayOrderAllocation.findMany({
+      where,
+      include: { semester: { select: { id: true, name: true } } },
+      orderBy: { date: 'asc' },
+    });
+
+    return res.json({ success: true, data: allocations });
   } catch (err) {
     next(err);
   }
@@ -360,7 +417,7 @@ export async function getDayOrderForDate(req: Request, res: Response, next: Next
     }
 
     // Fallback: If not explicitly allocated, derive weekday vs weekend
-    const dayOfWeek = queryDate.getDay();
+    const dayOfWeek = queryDate.getUTCDay();
     const isWeekend = dayOfWeek === 0;
 
     return res.json({

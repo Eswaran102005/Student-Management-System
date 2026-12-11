@@ -79,11 +79,23 @@ export async function getCorrectionRequests(req: Request, res: Response, next: N
           select: { id: true, fullName: true, email: true },
         });
 
+        const rawChanges = JSON.parse(r.proposedChanges) as Array<{ studentId: string; newStatus: string }>;
+        const detailMap = new Map((header?.details || []).map((d) => [d.studentId, d]));
+        const enrichedChanges = rawChanges.map((ch) => {
+          const detail = detailMap.get(ch.studentId);
+          return {
+            ...ch,
+            studentName: detail?.student?.fullName || null,
+            registerNo: detail?.student?.registerNo || null,
+            previousStatus: detail?.status || null,
+          };
+        });
+
         return {
           ...r,
           header,
           requester,
-          proposedChanges: JSON.parse(r.proposedChanges),
+          proposedChanges: enrichedChanges,
         };
       })
     );
@@ -210,7 +222,7 @@ export async function assignSubstitute(req: Request, res: Response, next: NextFu
   try {
     const data = assignSubstituteSchema.parse(req.body);
     const targetDate = new Date(data.date);
-    targetDate.setHours(0, 0, 0, 0);
+    targetDate.setUTCHours(0, 0, 0, 0);
 
     if (data.originalStaffId === data.substituteStaffId) {
       return res.status(400).json({
@@ -276,8 +288,11 @@ export async function getSubstitutes(req: Request, res: Response, next: NextFunc
     const where: any = {};
     if (date) {
       const d = new Date(String(date));
-      d.setHours(0, 0, 0, 0);
-      where.date = d;
+      d.setUTCHours(0, 0, 0, 0);
+      where.date = {
+        gte: d,
+        lt: new Date(d.getTime() + 24 * 60 * 60 * 1000),
+      };
     }
 
     const list = await prisma.substituteAssignment.findMany({
@@ -301,6 +316,12 @@ export async function getSubstitutes(req: Request, res: Response, next: NextFunc
 export async function deleteSubstitute(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
+    const existing = id && id !== 'undefined'
+      ? await prisma.substituteAssignment.findUnique({ where: { id } })
+      : null;
+    if (!existing) {
+      return res.status(404).json({ success: false, message: 'Substitute assignment not found' });
+    }
     await prisma.substituteAssignment.delete({ where: { id } });
     return res.json({ success: true, message: 'Substitute assignment removed' });
   } catch (err) {
@@ -417,28 +438,45 @@ export async function reviewLeaveRequest(req: Request, res: Response, next: Next
       return res.status(400).json({ success: false, message: 'Leave request already reviewed' });
     }
 
-    // If APPROVED, auto-create MLODEntry so there is zero double entry!
-    if (action === 'APPROVE') {
-      await prisma.mLODEntry.create({
+    const fromD = new Date(leave.fromDate);
+    fromD.setUTCHours(0, 0, 0, 0);
+    const toD = new Date(leave.toDate);
+    toD.setUTCHours(0, 0, 0, 0);
+
+    const updated = await prisma.$transaction(async (tx) => {
+      if (action === 'APPROVE') {
+        const overlap = await tx.mLODEntry.findFirst({
+          where: {
+            studentId: leave.studentId,
+            fromDate: { lte: toD },
+            toDate: { gte: fromD },
+          },
+        });
+        const conflict =
+          overlap && (overlap.session === 'FULL' || leave.session === 'FULL' || overlap.session === leave.session);
+        if (!conflict) {
+          await tx.mLODEntry.create({
+            data: {
+              studentId: leave.studentId,
+              type: leave.type,
+              noOfDays: leave.noOfDays,
+              fromDate: fromD,
+              toDate: toD,
+              session: leave.session,
+              reason: `Approved Online Leave: ${leave.reason}`,
+            },
+          });
+        }
+      }
+
+      return tx.leaveRequest.update({
+        where: { id },
         data: {
-          studentId: leave.studentId,
-          type: leave.type,
-          noOfDays: leave.noOfDays,
-          fromDate: leave.fromDate,
-          toDate: leave.toDate,
-          session: leave.session,
-          reason: `Approved Online Leave: ${leave.reason}`,
+          status: action === 'APPROVE' ? 'APPROVED' : 'REJECTED',
+          reviewedById: reviewerId,
+          remarks: remarks || null,
         },
       });
-    }
-
-    const updated = await prisma.leaveRequest.update({
-      where: { id },
-      data: {
-        status: action === 'APPROVE' ? 'APPROVED' : 'REJECTED',
-        reviewedById: reviewerId,
-        remarks: remarks || null,
-      },
     });
 
     return res.json({
@@ -453,10 +491,20 @@ export async function reviewLeaveRequest(req: Request, res: Response, next: Next
 
 export async function getStudentPortalData(req: Request, res: Response, next: NextFunction) {
   try {
-    const { studentId } = req.params;
+    let targetStudentId = req.params.studentId;
+    if (!targetStudentId || targetStudentId === 'me') {
+      targetStudentId = (req as any).userScope?.studentId || '';
+    }
+
+    if (!targetStudentId) {
+      return res.status(404).json({
+        success: false,
+        message: 'No linked student profile found for this account.',
+      });
+    }
 
     const student = await prisma.student.findUnique({
-      where: { id: studentId },
+      where: { id: targetStudentId },
       include: {
         programme: true,
         batch: true,

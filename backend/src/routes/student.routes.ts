@@ -18,5 +18,6 @@ router.get('/next-reg-no', requirePermission('STUDENT_REGISTRATION', 'view'), ge
 router.get('/preview-reg-no', requirePermission('STUDENT_REGISTRATION', 'view'), getNextRegNoPreview);
 router.post('/', requirePermission('STUDENT_REGISTRATION', 'create'), createStudent);
 router.put('/:id/status', requirePermission('STUDENT_REGISTRATION', 'edit'), updateStudentStatus);
+router.patch('/:id/status', requirePermission('STUDENT_REGISTRATION', 'edit'), updateStudentStatus);
 
 export default router;

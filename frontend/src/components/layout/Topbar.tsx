@@ -313,7 +313,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
                       Active Device Sessions
                     </button>
 
-                    {(user?.role === 'Admin' || user?.role === 'Principal') && (
+                    {(['Super Admin', 'Admin', 'Principal'].includes(user?.role || '')) && (
                       <button
                         onClick={() => {
                           setIsProfileMenuOpen(false);

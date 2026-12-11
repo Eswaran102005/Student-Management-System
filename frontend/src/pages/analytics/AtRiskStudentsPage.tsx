@@ -54,8 +54,11 @@ export const AtRiskStudentsPage: React.FC = () => {
   });
 
   const handleNotifyParent = (student: any) => {
-    setToastMessage(`Automated SMS/Email notification queued for ${student.fullName}'s guardian (${student.parentContactNo || 'parent contact'}).`);
-    setTimeout(() => setToastMessage(null), 4000);
+    setToastMessage(`Opening Messaging Hub to dispatch an official attendance warning for ${student.fullName}.`);
+    setTimeout(() => {
+      setToastMessage(null);
+      navigate('/messages');
+    }, 900);
   };
 
   const getRiskBadgeVariant = (level: string) => {

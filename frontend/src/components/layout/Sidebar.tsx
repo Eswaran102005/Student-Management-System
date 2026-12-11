@@ -25,6 +25,9 @@ import {
   LineChart,
   MessageSquare,
   UserCheck,
+  Bell,
+  GitPullRequest,
+  UserPlus,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useRealtimeMessages } from '../../hooks/useRealtimeMessages';
@@ -55,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed,
   onToggleCollapse,
 }) => {
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const location = useLocation();
   const { unreadCount: messagingUnreadCount } = useRealtimeMessages();
 
@@ -64,7 +67,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       title: 'Core Overview',
       items: [
-        { name: 'Dashboard', code: 'DASHBOARD', path: '/', icon: LayoutDashboard },
+        ...(user?.role === 'Student' || user?.role === 'Parent'
+          ? [{ name: 'Student Portal', code: 'STUDENT_PORTAL', path: '/portal', icon: GraduationCap }]
+          : [{ name: 'Dashboard', code: 'DASHBOARD', path: '/', icon: LayoutDashboard }]),
         { name: 'Messaging Hub', code: 'MESSAGING', path: '/messages', icon: MessageSquare },
       ],
     },
@@ -81,9 +86,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       title: 'Reports & Approvals',
       items: [
         { name: 'Attendance Reports', code: 'REPORTS', path: '/reports/daily', icon: FileBarChart },
+        { name: 'Scheduled Reports', code: 'SCHEDULED_REPORTS', path: '/schedules/reports', icon: Clock },
         { name: 'Smart Analytics', code: 'ANALYTICS', path: '/analytics', icon: LineChart },
         { name: 'Attendance Boost-up', code: 'BOOST_UP_REPORT', path: '/reports/boost-up', icon: TrendingUp },
         { name: 'Boost-up Approvals', code: 'BOOST_UP', path: '/approvals/boost-up', icon: ShieldCheck },
+        { name: 'Workflow Approvals', code: 'WORKFLOWS', path: '/approvals/workflows', icon: GitPullRequest },
       ],
     },
     {
@@ -91,6 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { name: 'Academic Calendar', code: 'CALENDAR', path: '/calendar', icon: Calendar },
         { name: 'Master Screens', code: 'MASTERS', path: '/masters', icon: Database },
+        { name: 'Substitute Staff', code: 'SUBSTITUTES', path: '/admin/substitutes', icon: UserPlus },
         { name: 'Bulk Import Wizard', code: 'BULK_OPERATIONS', path: '/bulk-operations', icon: UploadCloud },
       ],
     },
@@ -98,9 +106,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       title: 'Administration & System',
       items: [
         { name: 'User Management', code: 'USER_MANAGEMENT', path: '/admin/users', icon: UserCheck },
-        { name: 'Security & Enrolment', code: 'USER_RIGHTS', path: '/admin/security', icon: ShieldCheck },
+        { name: 'Security & Enrolment', code: 'USER_RIGHTS_SEC', path: '/admin/security', icon: ShieldCheck },
         { name: 'User Rights Matrix', code: 'USER_RIGHTS', path: '/admin/user-rights', icon: Sliders },
-        { name: 'System Telemetry', code: 'SYSTEM_HEALTH', path: '/admin/system-health', icon: HeartPulse },
+        { name: 'Notifications Center', code: 'NOTIFICATIONS', path: '/notifications', icon: Bell },
+        { name: 'System Telemetry', code: 'AUDIT_LOGS', path: '/admin/system-health', icon: HeartPulse },
         { name: 'Feature Settings', code: 'FEATURE_SETTINGS', path: '/admin/features', icon: Settings },
       ],
     },
@@ -116,33 +125,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  // RBAC Filtering
-  const allowedMenus = user?.allowedMenus || [];
-  const allowedCodes = new Set(allowedMenus.map((m) => m.code));
-
+  // RBAC Filtering backed by server-verified permissions
   const filterItem = (item: NavItem) => {
     if (item.code === 'MESSAGING') return true;
     if (user?.role === 'Admin' || user?.role === 'Super Admin') return true;
-    if (user?.role === 'Principal') {
-      // Principal has institutional oversight over User Management, Security, and System Health
-      if (item.code === 'USER_MANAGEMENT' || item.code === 'USER_RIGHTS' || item.code === 'SYSTEM_HEALTH' || item.code === 'FEATURE_SETTINGS') {
-        return true;
-      }
-      return true;
+
+    if (item.code === 'STUDENT_PORTAL') {
+      return user?.role === 'Student' || user?.role === 'Parent' || hasPermission('STUDENT_PORTAL', 'canView');
     }
-    if (user?.role === 'Staff' || user?.role === 'Faculty' || user?.role === 'HOD') {
-      return ['DASHBOARD', 'STUDENT_REGISTRATION', 'ATTENDANCE', 'ML_OD', 'LONG_ABSENT', 'REPORTS', 'BOOST_UP_REPORT', 'BULK_OPERATIONS', 'MESSAGING'].includes(
-        item.code
-      );
+    if (item.code === 'BOOST_UP') {
+      return hasPermission('BOOST_UP', 'canApprove');
     }
-    if (user?.role === 'Student') {
-      return ['DASHBOARD', 'PORTAL', 'MESSAGING'].includes(item.code);
+    if (item.code === 'BOOST_UP_REPORT' || item.code === 'SCHEDULED_REPORTS') {
+      return hasPermission('REPORTS', 'canView');
     }
-    if (allowedCodes.size > 0) {
-      if (item.code === 'BOOST_UP_REPORT') return allowedCodes.has('REPORTS');
-      return allowedCodes.has(item.code);
+    if (item.code === 'SUBSTITUTES') {
+      return hasPermission('MASTERS', 'canView');
     }
-    return true;
+    if (item.code === 'BULK_OPERATIONS') {
+      return hasPermission('STUDENT_REGISTRATION', 'canView') || hasPermission('BULK_OPERATIONS', 'canView');
+    }
+    if (item.code === 'USER_MANAGEMENT' || item.code === 'USER_RIGHTS_SEC') {
+      return hasPermission('USER_RIGHTS', 'canView');
+    }
+
+    return hasPermission(item.code, 'canView');
   };
 
   return (

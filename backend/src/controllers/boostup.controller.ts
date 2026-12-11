@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { prisma } from '../prisma';
 import { calculateAttendancePercentage } from './reports.controller';
+import NotificationService from '../services/notification.service';
 
 const boostUpRequestSchema = z.object({
   studentId: z.string().uuid('Valid Student ID is required'),
@@ -37,22 +38,32 @@ export async function createBoostUpRequest(req: Request, res: Response, next: Ne
       where: { id: validated.proformaId },
     });
 
-    if (!proforma) {
-      return res.status(404).json({ success: false, message: 'Proforma not found' });
+    if (!proforma || !proforma.isActive) {
+      return res.status(404).json({ success: false, message: 'Proforma not found or inactive' });
     }
 
-    // Check for existing pending request
+    if (['DISCONTINUED', 'INACTIVE'].includes(student.status)) {
+      return res.status(400).json({
+        success: false,
+        message: `Cannot request Boost Up for student with status '${student.status}'.`,
+      });
+    }
+
+    // Check for existing pending or already approved request
     const existingPending = await prisma.boostUpRequest.findFirst({
       where: {
         studentId: validated.studentId,
-        status: 'PENDING',
+        status: { in: ['PENDING', 'APPROVED'] },
       },
     });
 
     if (existingPending) {
       return res.status(400).json({
         success: false,
-        message: 'A pending Boost Up request already exists for this student. Await Principal review.',
+        message:
+          existingPending.status === 'APPROVED'
+            ? 'An approved Boost Up request already exists for this student.'
+            : 'A pending Boost Up request already exists for this student. Await Principal review.',
       });
     }
 
@@ -295,31 +306,69 @@ export async function approveBoostUpRequest(req: Request, res: Response, next: N
       });
     }
 
-    const updated = await prisma.boostUpRequest.update({
-      where: { id },
-      data: {
-        status: 'APPROVED',
-        approvedById: userId,
-        approvedAt: new Date(),
-        remarks: remarks || request.remarks,
-      },
-      include: {
-        student: {
-          select: {
-            id: true,
-            registerNo: true,
-            fullName: true,
+    const combinedRemarks = remarks
+      ? `${request.remarks || ''}${request.remarks ? ' | ' : ''}[Principal Approved]: ${remarks}`
+      : request.remarks;
+
+    const [updated] = await prisma.$transaction([
+      prisma.boostUpRequest.update({
+        where: { id },
+        data: {
+          status: 'APPROVED',
+          approvedById: userId,
+          approvedAt: new Date(),
+          remarks: combinedRemarks,
+        },
+        include: {
+          student: {
+            select: {
+              id: true,
+              registerNo: true,
+              fullName: true,
+              parentEmail: true,
+            },
+          },
+          proforma: true,
+          approvedBy: {
+            select: {
+              id: true,
+              fullName: true,
+            },
           },
         },
-        proforma: true,
-        approvedBy: {
-          select: {
-            id: true,
-            fullName: true,
-          },
+      }),
+      prisma.auditLog.create({
+        data: {
+          userId,
+          actorRole: (req as any).user?.roleName || 'Principal',
+          action: 'BOOST_UP_APPROVED',
+          module: 'BOOST_UP',
+          entityType: 'BoostUpRequest',
+          entityId: id,
+          oldValue: JSON.stringify({ status: request.status, remarks: request.remarks }),
+          newValue: JSON.stringify({ status: 'APPROVED', decision: 'APPROVED - Eligible', remarks }),
+          reason: remarks || 'Approved by Principal',
         },
-      },
-    });
+      }),
+    ]);
+
+    if (updated.student?.parentEmail) {
+      const targetUser = await prisma.user.findUnique({
+        where: { email: updated.student.parentEmail.toLowerCase() },
+        select: { id: true },
+      });
+      NotificationService.dispatch({
+        userId: targetUser?.id,
+        recipient: updated.student.parentEmail,
+        channel: 'IN_APP',
+        templateCode: 'BOOST_UP_APPROVED',
+        notificationType: 'ACADEMIC',
+        title: 'Attendance Boost-Up Approved',
+        message: `Boost-Up request (+${request.percentage}%) under ${request.proforma.code} was approved for ${updated.student.fullName}.`,
+        relatedEntityId: id,
+        relatedEntityType: 'BoostUpRequest',
+      }).catch(() => {});
+    }
 
     return res.json({
       success: true,
@@ -363,19 +412,54 @@ export async function rejectBoostUpRequest(req: Request, res: Response, next: Ne
       });
     }
 
-    const updated = await prisma.boostUpRequest.update({
-      where: { id },
-      data: {
-        status: 'REJECTED',
-        approvedById: userId,
-        approvedAt: new Date(),
-        remarks,
-      },
-      include: {
-        student: true,
-        proforma: true,
-      },
-    });
+    const combinedRemarks = `${request.remarks || ''}${request.remarks ? ' | ' : ''}[Principal Rejected]: ${remarks}`;
+
+    const [updated] = await prisma.$transaction([
+      prisma.boostUpRequest.update({
+        where: { id },
+        data: {
+          status: 'REJECTED',
+          approvedById: userId,
+          approvedAt: new Date(),
+          remarks: combinedRemarks,
+        },
+        include: {
+          student: true,
+          proforma: true,
+        },
+      }),
+      prisma.auditLog.create({
+        data: {
+          userId,
+          actorRole: (req as any).user?.roleName || 'Principal',
+          action: 'BOOST_UP_REJECTED',
+          module: 'BOOST_UP',
+          entityType: 'BoostUpRequest',
+          entityId: id,
+          oldValue: JSON.stringify({ status: request.status, remarks: request.remarks }),
+          newValue: JSON.stringify({ status: 'REJECTED', decision: 'CANCELLED - Not Eligible', remarks }),
+          reason: remarks,
+        },
+      }),
+    ]);
+
+    if (request.student.parentEmail) {
+      const targetUser = await prisma.user.findUnique({
+        where: { email: request.student.parentEmail.toLowerCase() },
+        select: { id: true },
+      });
+      NotificationService.dispatch({
+        userId: targetUser?.id,
+        recipient: request.student.parentEmail,
+        channel: 'IN_APP',
+        templateCode: 'BOOST_UP_REJECTED',
+        notificationType: 'ACADEMIC',
+        title: 'Attendance Boost-Up Cancelled',
+        message: `Boost-Up request for ${request.student.fullName} was not approved. Reason: ${remarks}`,
+        relatedEntityId: id,
+        relatedEntityType: 'BoostUpRequest',
+      }).catch(() => {});
+    }
 
     return res.json({
       success: true,
@@ -400,8 +484,8 @@ export async function deleteBoostUpRequest(req: Request, res: Response, next: Ne
       return res.status(404).json({ success: false, message: 'Request not found' });
     }
 
-    // Only owner of pending request or admin can delete
-    if (request.requestedById !== user.id && user.role !== 'Admin') {
+    // Only owner of pending request or admin/superadmin can delete
+    if (request.requestedById !== user.id && !['Admin', 'Super Admin'].includes(user.roleName)) {
       return res.status(403).json({
         success: false,
         message: 'Only the requesting staff or an Admin can delete this request',

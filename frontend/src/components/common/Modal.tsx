@@ -43,13 +43,18 @@ export const Modal: React.FC<ModalProps> = ({
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    >
       <div
         className="fixed inset-0 bg-slate-950/60 dark:bg-black/80 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
       <div
-        className={`relative w-full ${maxWidthClasses} bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#EADDE0] dark:border-[#38232c] p-6 z-10 animate-in fade-in zoom-in-95 duration-200 text-left`}
+        className={`relative my-auto w-full ${maxWidthClasses} bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#EADDE0] dark:border-[#38232c] p-6 z-10 text-left`}
       >
         <div className="flex items-start justify-between mb-5">
           <div>

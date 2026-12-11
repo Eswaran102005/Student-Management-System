@@ -24,13 +24,15 @@ import {
   UserPlus,
 } from 'lucide-react';
 import api from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 
 export const AdminSecurityDashboardPage: React.FC = () => {
+  const { user: currentUser } = useAuth();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const initialTab = searchParams.get('tab');
-  const validTabs = ['metrics', 'students', 'invitations', 'audit', 'sessions'] as const;
-  const [activeTab, setActiveTab] = useState<'metrics' | 'students' | 'invitations' | 'audit' | 'sessions'>(
+  const validTabs = ['metrics', 'students', 'invitations', 'audit'] as const;
+  const [activeTab, setActiveTab] = useState<'metrics' | 'students' | 'invitations' | 'audit'>(
     validTabs.includes(initialTab as any) ? (initialTab as any) : 'metrics'
   );
 
@@ -52,6 +54,16 @@ export const AdminSecurityDashboardPage: React.FC = () => {
 
   // Audit search filter
   const [auditSearch, setAuditSearch] = useState('');
+
+  // Fetch database-driven departments for invite dropdown
+  const { data: departmentsList = [] } = useQuery({
+    queryKey: ['security-departments'],
+    queryFn: async () => {
+      const res = await api.get('/masters/departments');
+      return (res.data?.data || []) as string[];
+    },
+    enabled: isInviteOpen,
+  });
 
   // 1. Fetch Security Metrics
   const { data: metricsData, isLoading: isMetricsLoading, refetch: refetchMetrics } = useQuery({
@@ -187,8 +199,8 @@ export const AdminSecurityDashboardPage: React.FC = () => {
         <div
           className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
             message.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-              : 'bg-rose-50 text-rose-800 border border-rose-200'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+              : 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
           }`}
         >
           {message.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
@@ -524,13 +536,13 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white"
                 >
                   <option value="Faculty">Faculty</option>
                   <option value="Staff">Staff</option>
                   <option value="HOD">HOD (Head of Department)</option>
                   <option value="Principal">Principal</option>
-                  <option value="Admin">Administrator</option>
+                  {currentUser?.role === 'Super Admin' && <option value="Admin">Administrator</option>}
                   <option value="Exam Cell">Exam Cell</option>
                   <option value="Accountant">Accountant</option>
                   <option value="Class Advisor">Class Advisor</option>
@@ -539,13 +551,18 @@ export const AdminSecurityDashboardPage: React.FC = () => {
 
               <div>
                 <label className="block font-bold mb-1">Department</label>
-                <input
-                  type="text"
+                <select
                   value={inviteDept}
                   onChange={(e) => setInviteDept(e.target.value)}
-                  placeholder="e.g. Computer Science"
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11]"
-                />
+                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white"
+                >
+                  <option value="">-- Select Department --</option>
+                  {departmentsList.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

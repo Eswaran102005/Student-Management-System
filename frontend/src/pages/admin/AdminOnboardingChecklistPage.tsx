@@ -35,18 +35,22 @@ export const AdminOnboardingChecklistPage: React.FC = () => {
     queryKey: ['onboarding-checklist-stats'],
     queryFn: async () => {
       try {
-        const [progRes, calRes, stuRes] = await Promise.all([
+        const [progRes, calRes, stuRes, rolesRes, featRes] = await Promise.all([
           api.get('/masters/programmes'),
           api.get('/calendar/levels'),
-          api.get('/students?limit=1'),
+          api.get('/students?limit=1').catch(() => null),
+          api.get('/rbac/roles').catch(() => null),
+          api.get('/settings/features').catch(() => null),
         ]);
         return {
           programmes: progRes.data.data?.length || 0,
           calendars: calRes.data.data?.length || 0,
-          studentsTotal: stuRes.data.data?.total || 0,
+          studentsTotal: stuRes?.data?.data?.pagination?.total ?? stuRes?.data?.data?.total ?? 0,
+          rolesTotal: rolesRes?.data?.data?.length || 0,
+          featuresTotal: featRes?.data?.data?.length || 0,
         };
       } catch {
-        return { programmes: 0, calendars: 0, studentsTotal: 0 };
+        return { programmes: 0, calendars: 0, studentsTotal: 0, rolesTotal: 0, featuresTotal: 0 };
       }
     },
   });
@@ -101,8 +105,8 @@ export const AdminOnboardingChecklistPage: React.FC = () => {
       desc: 'Assign roles to staff, set up menu permissions and custom rights.',
       path: '/admin/user-rights',
       icon: <ShieldCheck className="w-5 h-5 text-blue-600" />,
-      isComplete: true,
-      countLabel: 'Admin, Principal & Staff Roles active',
+      isComplete: (stats?.rolesTotal || 0) > 0,
+      countLabel: stats ? `${stats.rolesTotal} Institutional roles configured` : undefined,
     },
     {
       id: 'step-7',
@@ -110,7 +114,8 @@ export const AdminOnboardingChecklistPage: React.FC = () => {
       desc: 'Enable or disable differentiator features (QR, Biometric, Smart Analytics, Lock Hours).',
       path: '/admin/features',
       icon: <Settings className="w-5 h-5 text-slate-600" />,
-      isComplete: true,
+      isComplete: (stats?.featuresTotal || 0) > 0,
+      countLabel: stats ? `${stats.featuresTotal} Feature switches registered` : undefined,
     },
   ];
 

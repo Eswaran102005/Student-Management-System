@@ -15,42 +15,54 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import api from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 
+function getTodayLocalYmd(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export const StudentPortalPage: React.FC = () => {
+  const { user, hasPermission } = useAuth();
   const queryClient = useQueryClient();
+  const canBrowseDirectory =
+    user?.role === 'Admin' || user?.role === 'Super Admin' || hasPermission('STUDENT_REGISTRATION', 'canView');
+
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [leaveType, setLeaveType] = useState<'ML' | 'OD'>('ML');
   const [noOfDays, setNoOfDays] = useState<number>(1.0);
-  const [fromDate, setFromDate] = useState('2026-10-25');
-  const [toDate, setToDate] = useState('2026-10-25');
+  const [fromDate, setFromDate] = useState(getTodayLocalYmd);
+  const [toDate, setToDate] = useState(getTodayLocalYmd);
   const [session, setSession] = useState<'FULL' | 'FN' | 'AN'>('FULL');
   const [reason, setReason] = useState('');
-  const [docUrl, setDocUrl] = useState('https://storage.example.com/student_uploads/medical_cert.pdf');
+  const [docUrl, setDocUrl] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // 1. Fetch First Active Student for demonstration in Student Portal
+  // 1. For Staff/Admin preview, load directory; for Student/Parent resolve own profile via /workflows/portal/me
   const { data: studentsList = [] } = useQuery({
     queryKey: ['portal-students-list'],
     queryFn: async () => {
       const res = await api.get('/students');
-      return res.data.data.students;
+      return res.data?.data?.students || [];
     },
+    enabled: canBrowseDirectory,
   });
 
-  const activeStudent = studentsList[0];
+  const activeStudent = canBrowseDirectory ? studentsList[0] : null;
+  const portalTarget = canBrowseDirectory ? activeStudent?.id : 'me';
 
-  // 2. Fetch Portal Data
+  // 2. Fetch Portal Data directly scoped to logged-in Student (or selected directory preview)
   const { data: portalData, isLoading } = useQuery({
-    queryKey: ['student-portal-data', activeStudent?.id],
+    queryKey: ['student-portal-data', portalTarget],
     queryFn: async () => {
-      if (!activeStudent?.id) return null;
-      const res = await api.get(`/workflows/portal/${activeStudent.id}`);
+      if (!portalTarget) return null;
+      const res = await api.get(`/workflows/portal/${portalTarget}`);
       return res.data.data;
     },
-    enabled: Boolean(activeStudent?.id),
+    enabled: Boolean(portalTarget),
   });
 
   // Apply Leave Mutation
@@ -76,12 +88,12 @@ export const StudentPortalPage: React.FC = () => {
   });
 
   const student = portalData?.student || activeStudent;
-  const metrics = portalData?.metrics || { percentage: 86.4, totalHours: 120, presentHours: 104, mlodHours: 6, absentHours: 10 };
+  const metrics = portalData?.metrics || { percentage: 0, totalHours: 0, presentHours: 0, mlodHours: 0, absentHours: 0 };
   const leaveRequests = portalData?.leaveRequests || [];
 
   const handleDaysChange = (days: number) => {
     setNoOfDays(days);
-    if (days >= 2) {
+    if (days >= 2 || days === 1) {
       setSession('FULL');
     } else if (days === 0.5) {
       setSession('FN');

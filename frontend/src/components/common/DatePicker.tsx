@@ -10,6 +10,13 @@ export interface DatePickerProps {
   max?: string;
 }
 
+function formatLocalYmd(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export const DatePicker: React.FC<DatePickerProps> = ({
   value,
   onChange,
@@ -18,7 +25,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   min,
   max,
 }) => {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = formatLocalYmd(new Date());
 
   const handleSetToday = () => {
     onChange(todayStr);
@@ -27,7 +34,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   const handleSetYesterday = () => {
     const d = new Date();
     d.setDate(d.getDate() - 1);
-    onChange(d.toISOString().split('T')[0]);
+    onChange(formatLocalYmd(d));
   };
 
   return (

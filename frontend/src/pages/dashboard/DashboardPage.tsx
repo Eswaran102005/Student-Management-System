@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -106,6 +106,9 @@ interface StudentAttendanceRow {
 
 interface AuditLogEntry {
   id: string;
+  studentId?: string;
+  studentName?: string | null;
+  studentRegisterNo?: string | null;
   previousStatus: string;
   newStatus: string;
   reason?: string;
@@ -113,13 +116,18 @@ interface AuditLogEntry {
   changedBy: { id: string; fullName: string; role: { name: string } };
 }
 
+function getLocalDateString(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export const DashboardPage: React.FC = () => {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const toast = useToast();
   const location = useLocation();
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = getLocalDateString();
 
   // Opening Animation State (triggered strictly on login or replay, never on module navigation)
   const [isOpening, setIsOpening] = useState<boolean>(() => {
@@ -375,27 +383,57 @@ export const DashboardPage: React.FC = () => {
       ? Math.round((presentAvg / totalStudentsEnrolled) * 100)
       : 0;
 
-  // Chart Data: 7-day Weekly Trend
-  const weeklyTrendData = useMemo(() => {
-    return [
-      { day: 'Mon', attendance: 92, present: 28, absent: 2 },
-      { day: 'Tue', attendance: 88, present: 26, absent: 4 },
-      { day: 'Wed', attendance: 94, present: 29, absent: 1 },
-      { day: 'Thu', attendance: 90, present: 27, absent: 3 },
-      { day: 'Fri', attendance: 93, present: 28, absent: 2 },
-      { day: 'Sat', attendance: 85, present: 25, absent: 5 },
-      { day: 'Today', attendance: attendancePercentage, present: presentAvg, absent: absentAvg },
-    ];
-  }, [attendancePercentage, presentAvg, absentAvg]);
+  const canViewAnalytics =
+    user?.role === 'Admin' || user?.role === 'Super Admin' || hasPermission('ANALYTICS', 'canView');
 
-  // Chart Data: Programme Distribution
-  const programmeComparisonData = [
-    { name: 'BCA (A)', rate: 92 },
-    { name: 'BCA (B)', rate: 89 },
-    { name: 'B.Sc CS', rate: 95 },
-    { name: 'B.Com', rate: 84 },
-    { name: 'BBA', rate: 87 },
-  ];
+  const { data: liveTrendResp } = useQuery({
+    queryKey: ['dashboard-live-trend'],
+    queryFn: async () => {
+      const res = await api.get('/analytics/trend', { params: { days: 7 } });
+      return (res.data?.data?.trend || []) as Array<{ label: string; attendance: number; present?: number; absent?: number }>;
+    },
+    enabled: canViewAnalytics,
+  });
+
+  const { data: liveHeatmapResp } = useQuery({
+    queryKey: ['dashboard-live-programmes'],
+    queryFn: async () => {
+      const res = await api.get('/analytics/heatmap');
+      return (res.data?.data?.programmes || []) as Array<{ name: string; rate: number }>;
+    },
+    enabled: canViewAnalytics,
+  });
+
+  // Chart Data: Weekly Trend (from analytics API when authorized, else live loaded hour metrics)
+  const weeklyTrendData = useMemo(() => {
+    if (liveTrendResp && liveTrendResp.length > 0) {
+      return liveTrendResp.map((pt) => ({
+        day: pt.label,
+        attendance: pt.attendance ?? 0,
+        present: pt.present ?? presentAvg,
+        absent: pt.absent ?? absentAvg,
+      }));
+    }
+    return hoursList
+      .filter((h) => h.isMarked)
+      .map((h) => ({
+        day: `H${h.hourNumber}`,
+        attendance: h.totalStudents > 0 ? Math.round((h.presentCount / h.totalStudents) * 100) : 0,
+        present: h.presentCount,
+        absent: h.absentCount,
+      }));
+  }, [liveTrendResp, hoursList, presentAvg, absentAvg]);
+
+  // Chart Data: Programme Distribution from analytics DB records
+  const programmeComparisonData = useMemo(() => {
+    if (liveHeatmapResp && liveHeatmapResp.length > 0) {
+      return liveHeatmapResp;
+    }
+    return hoursList.map((h) => ({
+      name: `H${h.hourNumber}`,
+      rate: h.isMarked && h.totalStudents > 0 ? Math.round((h.presentCount / h.totalStudents) * 100) : 0,
+    }));
+  }, [liveHeatmapResp, hoursList]);
 
   // Drawer Filtered Students
   const drawerStudents = useMemo(() => {
@@ -644,7 +682,7 @@ export const DashboardPage: React.FC = () => {
                 </p>
               </div>
               <span className="text-[11px] font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fbe6e9] dark:bg-[#400010] px-2.5 py-1 rounded-full border border-[#f0abb9] dark:border-[#800021]">
-                6 Hourly Slots
+                {hoursList.length || 6} Hourly Slots
               </span>
             </div>
 
@@ -725,10 +763,10 @@ export const DashboardPage: React.FC = () => {
                             : hourNum === 3
                             ? '11:15 - 12:15'
                             : hourNum === 4
-                            ? '01:15 - 02:15'
+                            ? '12:15 - 13:15'
                             : hourNum === 5
-                            ? '02:15 - 03:15'
-                            : '03:30 - 04:30'}
+                            ? '14:00 - 15:00'
+                            : '15:00 - 16:00'}
                         </span>
                       </div>
                       <div className="flex items-center justify-between pt-2 border-t border-[#EADDE0]/60 dark:border-[#38232c]">
@@ -915,8 +953,8 @@ export const DashboardPage: React.FC = () => {
               Administrative Shortcuts
             </h3>
             <div className="space-y-2 text-xs">
-              <a
-                href="/leaves/mlod"
+              <Link
+                to="/leaves/mlod"
                 className="w-full p-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] hover:bg-[#FFE4D8]/40 dark:hover:bg-[#271a21] hover:border-[#800021] dark:hover:border-[#f0abb9] transition-all flex items-center justify-between text-[#292126] dark:text-white font-bold"
               >
                 <div className="flex items-center gap-2.5">
@@ -924,10 +962,10 @@ export const DashboardPage: React.FC = () => {
                   <span>Submit ML / OD Application</span>
                 </div>
                 <ChevronRight className="w-3.5 h-3.5 text-[#81747A]" />
-              </a>
+              </Link>
 
-              <a
-                href="/reports/daily"
+              <Link
+                to="/reports/daily"
                 className="w-full p-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] hover:bg-[#FFE4D8]/40 dark:hover:bg-[#271a21] hover:border-[#800021] dark:hover:border-[#f0abb9] transition-all flex items-center justify-between text-[#292126] dark:text-white font-bold"
               >
                 <div className="flex items-center gap-2.5">
@@ -935,10 +973,10 @@ export const DashboardPage: React.FC = () => {
                   <span>Daily PDF & Excel Reports</span>
                 </div>
                 <ChevronRight className="w-3.5 h-3.5 text-[#81747A]" />
-              </a>
+              </Link>
 
-              <a
-                href="/students/registration"
+              <Link
+                to="/students/registration"
                 className="w-full p-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] hover:bg-[#FFE4D8]/40 dark:hover:bg-[#271a21] hover:border-[#800021] dark:hover:border-[#f0abb9] transition-all flex items-center justify-between text-[#292126] dark:text-white font-bold"
               >
                 <div className="flex items-center gap-2.5">
@@ -946,7 +984,7 @@ export const DashboardPage: React.FC = () => {
                   <span>Register New Student</span>
                 </div>
                 <ChevronRight className="w-3.5 h-3.5 text-[#81747A]" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -1058,7 +1096,13 @@ export const DashboardPage: React.FC = () => {
                               <span className="font-bold text-[#292126] dark:text-white">
                                 {a.changedBy?.fullName || 'Faculty'}
                               </span>{' '}
-                              changed status from{' '}
+                              changed{' '}
+                              {a.studentName && (
+                                <span className="font-semibold text-[#292126] dark:text-white">
+                                  {a.studentName}{a.studentRegisterNo ? ` (${a.studentRegisterNo})` : ''}
+                                </span>
+                              )}{' '}
+                              status from{' '}
                               <span className="font-semibold">{a.previousStatus}</span> to{' '}
                               <span className="font-bold text-[#800021]">{a.newStatus}</span>
                               {a.reason && (

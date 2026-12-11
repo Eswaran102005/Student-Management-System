@@ -1,7 +1,8 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import ProtectedRoute from './components/layout/ProtectedRoute';
@@ -51,8 +52,20 @@ const queryClient = new QueryClient({
   },
 });
 
+const RoleHomeElement: React.FC = () => {
+  const { user, hasPermission } = useAuth();
+  if (user?.role === 'Student' || (user?.role === 'Parent')) {
+    return <Navigate to="/portal" replace />;
+  }
+  if (!hasPermission('ATTENDANCE', 'canView') && !hasPermission('DASHBOARD', 'canView') && hasPermission('STUDENT_PORTAL', 'canView')) {
+    return <Navigate to="/portal" replace />;
+  }
+  return <DashboardPage />;
+};
+
 export const App: React.FC = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <LanguageProvider>
@@ -70,38 +83,67 @@ export const App: React.FC = () => {
                   {/* Protected Application Routes inside AppShell */}
                   <Route element={<ProtectedRoute />}>
                     <Route element={<AppShell />}>
-                      <Route path="/" element={<DashboardPage />} />
-                      <Route path="/attendance" element={<DashboardPage />} />
-                      <Route path="/admin/users" element={<UserManagementPage />} />
-                      <Route path="/admin/user-rights" element={<UserRightsPage />} />
-                      <Route path="/admin/security" element={<AdminSecurityDashboardPage />} />
+                      <Route path="/" element={<RoleHomeElement />} />
                       <Route path="/settings/sessions" element={<SessionManagementPage />} />
-                      <Route path="/admin/onboarding" element={<AdminOnboardingChecklistPage />} />
-                      <Route path="/masters" element={<MastersPage />} />
-                      <Route path="/calendar" element={<CalendarPage />} />
-                      <Route path="/students/registration" element={<StudentRegistrationPage />} />
-                      <Route path="/bulk-operations" element={<BulkImportWizardPage />} />
-                      <Route path="/leaves/mlod" element={<MLODPage />} />
-                      <Route path="/leaves/long-absent" element={<LongAbsentPage />} />
-                      <Route path="/reports/daily" element={<ReportsPage />} />
-                      <Route path="/reports/monthly" element={<ReportsPage />} />
-                      <Route path="/reports/semester" element={<ReportsPage />} />
-                      <Route path="/reports/boost-up" element={<ReportsPage />} />
-                      <Route path="/reports" element={<ReportsPage />} />
-                      <Route path="/approvals/boost-up" element={<BoostUpApprovalPage />} />
-                      <Route path="/admin/feature-settings" element={<FeatureSettingsPage />} />
-                      <Route path="/admin/features" element={<FeatureSettingsPage />} />
-                      <Route path="/admin/system-health" element={<SystemHealthDashboardPage />} />
-                      <Route path="/system-health" element={<SystemHealthDashboardPage />} />
-                      <Route path="/analytics" element={<AnalyticsDashboardPage />} />
-                      <Route path="/analytics/at-risk" element={<AtRiskStudentsPage />} />
-                      <Route path="/students/profile-360/:id" element={<StudentProfile360Page />} />
-                      <Route path="/notifications" element={<NotificationTemplatesPage />} />
-                      <Route path="/schedules/reports" element={<ScheduledReportsPage />} />
-                      <Route path="/approvals/workflows" element={<WorkflowApprovalsPage />} />
-                      <Route path="/admin/substitutes" element={<SubstituteAssignmentPage />} />
-                      <Route path="/portal" element={<StudentPortalPage />} />
                       <Route path="/messages" element={<MessagingCenterPage />} />
+                      <Route path="/portal" element={<StudentPortalPage />} />
+                      <Route path="/students/profile-360/:id" element={<StudentProfile360Page />} />
+
+                      <Route element={<ProtectedRoute moduleCode="ATTENDANCE" />}>
+                        <Route path="/attendance" element={<DashboardPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="STUDENT_REGISTRATION" />}>
+                        <Route path="/students/registration" element={<StudentRegistrationPage />} />
+                        <Route path="/bulk-operations" element={<BulkImportWizardPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="ML_OD" />}>
+                        <Route path="/leaves/mlod" element={<MLODPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="LONG_ABSENT" />}>
+                        <Route path="/leaves/long-absent" element={<LongAbsentPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="REPORTS" />}>
+                        <Route path="/reports/daily" element={<ReportsPage />} />
+                        <Route path="/reports/monthly" element={<ReportsPage />} />
+                        <Route path="/reports/semester" element={<ReportsPage />} />
+                        <Route path="/reports/boost-up" element={<ReportsPage />} />
+                        <Route path="/reports" element={<ReportsPage />} />
+                        <Route path="/schedules/reports" element={<ScheduledReportsPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="BOOST_UP" requiredAction="canApprove" />}>
+                        <Route path="/approvals/boost-up" element={<BoostUpApprovalPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="WORKFLOWS" />}>
+                        <Route path="/approvals/workflows" element={<WorkflowApprovalsPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="CALENDAR" />}>
+                        <Route path="/calendar" element={<CalendarPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="MASTERS" />}>
+                        <Route path="/masters" element={<MastersPage />} />
+                        <Route path="/admin/substitutes" element={<SubstituteAssignmentPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="ANALYTICS" />}>
+                        <Route path="/analytics" element={<AnalyticsDashboardPage />} />
+                        <Route path="/analytics/at-risk" element={<AtRiskStudentsPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="NOTIFICATIONS" />}>
+                        <Route path="/notifications" element={<NotificationTemplatesPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="USER_RIGHTS" />}>
+                        <Route path="/admin/users" element={<UserManagementPage />} />
+                        <Route path="/admin/user-rights" element={<UserRightsPage />} />
+                        <Route path="/admin/security" element={<AdminSecurityDashboardPage />} />
+                        <Route path="/admin/onboarding" element={<AdminOnboardingChecklistPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="FEATURE_SETTINGS" />}>
+                        <Route path="/admin/feature-settings" element={<FeatureSettingsPage />} />
+                        <Route path="/admin/features" element={<FeatureSettingsPage />} />
+                      </Route>
+                      <Route element={<ProtectedRoute moduleCode="AUDIT_LOGS" />}>
+                        <Route path="/admin/system-health" element={<SystemHealthDashboardPage />} />
+                        <Route path="/system-health" element={<SystemHealthDashboardPage />} />
+                      </Route>
 
                       {/* Fallback for other routes */}
                       <Route
@@ -125,6 +167,7 @@ export const App: React.FC = () => {
         </LanguageProvider>
       </ThemeProvider>
     </QueryClientProvider>
+    </MotionConfig>
   );
 };
 

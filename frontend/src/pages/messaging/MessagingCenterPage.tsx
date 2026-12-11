@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
+import { useToast } from '../../contexts/ToastContext';
 import { useRealtimeMessages } from '../../hooks/useRealtimeMessages';
 import { EnvelopeSealAnimation } from '../../components/feedback/EnvelopeSealAnimation';
 
@@ -66,10 +67,11 @@ interface AuthorizedRecipient {
 
 interface Attachment {
   id: string;
-  fileName: string;
+  fileName?: string;
+  originalName?: string;
   fileSize: number;
   mimeType: string;
-  createdAt: string;
+  createdAt?: string;
 }
 
 interface MessageDetail {
@@ -120,6 +122,7 @@ interface InboxItem {
 
 export const MessagingCenterPage: React.FC = () => {
   const { user } = useAuth();
+  const toast = useToast();
   const { unreadCount, isConnected, refreshUnreadCount } = useRealtimeMessages();
 
   const [activeTab, setActiveTab] = useState<'INBOX' | 'COMPOSE' | 'SENT' | 'ANNOUNCEMENTS'>('INBOX');
@@ -295,21 +298,70 @@ export const MessagingCenterPage: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  // Open Message Detail & auto-mark read
+  // Open Message Detail & fetch full conversation thread / auto-mark read
   const handleOpenMessage = async (inboxItem: InboxItem) => {
     setSelectedInboxId(inboxItem.id);
     setSelectedMessage(inboxItem.message);
 
-    if (!inboxItem.isRead) {
-      try {
-        await api.patch(`/messages/${inboxItem.id}/read`);
+    try {
+      const detailRes = await api.get(`/messages/${inboxItem.message.id}`);
+      if (detailRes.data?.success && detailRes.data.data) {
+        setSelectedMessage(detailRes.data.data);
+      }
+      if (!inboxItem.isRead) {
         setInboxMessages((prev) =>
           prev.map((item) => (item.id === inboxItem.id ? { ...item, isRead: true } : item))
         );
         refreshUnreadCount();
-      } catch {
-        // Continue displaying message even if read status fails
       }
+    } catch {
+      if (!inboxItem.isRead) {
+        try {
+          await api.patch(`/messages/${inboxItem.id}/read`);
+          setInboxMessages((prev) =>
+            prev.map((item) => (item.id === inboxItem.id ? { ...item, isRead: true } : item))
+          );
+          refreshUnreadCount();
+        } catch {
+          // Continue displaying basic preview
+        }
+      }
+    }
+  };
+
+  const handleOpenSentMessage = async (sentItem: any) => {
+    const msgId = sentItem.messageId || sentItem.id;
+    setSelectedInboxId(null);
+    setSelectedMessage({
+      ...sentItem,
+      id: msgId,
+      content: sentItem.content || sentItem.contentPreview || '',
+      attachments: sentItem.attachments || [],
+    });
+    try {
+      const detailRes = await api.get(`/messages/${msgId}`);
+      if (detailRes.data?.success && detailRes.data.data) {
+        setSelectedMessage(detailRes.data.data);
+      }
+    } catch {
+      // Keep summary data if fetch fails
+    }
+  };
+
+  const handleDownloadAttachment = async (att: Attachment) => {
+    try {
+      const res = await api.get(`/messages/attachments/${att.id}/download`, { responseType: 'blob' });
+      const blob = new Blob([res.data], { type: att.mimeType || 'application/octet-stream' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', att.originalName || att.fileName || 'attachment');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch {
+      toast.error('Download Failed', 'Unable to download attachment.');
     }
   };
 
@@ -370,7 +422,7 @@ export const MessagingCenterPage: React.FC = () => {
       setShowSealAnimation(true);
     } catch (err: any) {
       setIsSubmitting(false);
-      alert(err.response?.data?.message || 'Failed to dispatch message');
+      toast.error('Send Failed', err.response?.data?.message || 'Failed to dispatch message');
     }
   };
 
@@ -379,12 +431,18 @@ export const MessagingCenterPage: React.FC = () => {
     e.preventDefault();
     if (!subject.trim() || !content.trim()) return;
 
+    const effectiveDept = announcementDept || user?.department || '';
+    if (announcementScope === 'DEPARTMENT' && !effectiveDept) {
+      toast.warning('Department Required', 'Please select a target department for this broadcast.');
+      return;
+    }
+
     setIsSubmitting(true);
     setSealAnimationRecipient(
       announcementScope === 'ALL'
         ? 'Campus-Wide Broadcast'
         : announcementScope === 'DEPARTMENT'
-        ? `Department Broadcast (${announcementDept || 'Assigned'})`
+        ? `Department Broadcast (${effectiveDept})`
         : 'Class Broadcast'
     );
 
@@ -395,14 +453,14 @@ export const MessagingCenterPage: React.FC = () => {
         category,
         priority,
         targetScope: announcementScope,
-        targetDepartment: announcementScope === 'DEPARTMENT' ? announcementDept : undefined,
+        targetDepartment: announcementScope === 'DEPARTMENT' ? effectiveDept : undefined,
         attachment: attachedFile || undefined,
       });
 
       setShowSealAnimation(true);
     } catch (err: any) {
       setIsSubmitting(false);
-      alert(err.response?.data?.message || 'Failed to dispatch announcement');
+      toast.error('Broadcast Failed', err.response?.data?.message || 'Failed to dispatch announcement');
     }
   };
 
@@ -445,7 +503,7 @@ export const MessagingCenterPage: React.FC = () => {
         setReplyContent('');
       }
     } catch (err: any) {
-      alert(err.response?.data?.message || 'Failed to post reply');
+      toast.error('Reply Failed', err.response?.data?.message || 'Failed to post reply');
     } finally {
       setIsReplying(false);
     }
@@ -1063,17 +1121,15 @@ export const MessagingCenterPage: React.FC = () => {
             </div>
           ) : (
             <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#38232c] overflow-hidden divide-y divide-[#EADDE0] dark:divide-[#2e1d27] shadow-xs">
-              {sentMessages.map((msg) => {
-                const totalRecipients = msg.recipients?.length || 0;
-                const readCount = msg.recipients?.filter((r) => r.isRead).length || 0;
+              {sentMessages.map((msg: any) => {
+                const sentId = msg.messageId || msg.id;
+                const totalRecipients = msg.recipientCount ?? msg.recipients?.length ?? 0;
+                const readCount = msg.readCount ?? msg.recipients?.filter((r: any) => r.isRead).length ?? 0;
 
                 return (
                   <div
-                    key={msg.id}
-                    onClick={() => {
-                      setSelectedMessage(msg);
-                      setSelectedInboxId(null);
-                    }}
+                    key={sentId}
+                    onClick={() => handleOpenSentMessage(msg)}
                     className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FFF8F6] dark:hover:bg-[#261821] transition-colors cursor-pointer"
                   >
                     <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -1089,7 +1145,9 @@ export const MessagingCenterPage: React.FC = () => {
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                           <span className="text-xs font-black text-[#292126] dark:text-white truncate">
                             {msg.isAnnouncement
-                              ? `Broadcast Scope: ${msg.targetScope}`
+                              ? `Broadcast Scope: ${msg.targetScope || 'INSTITUTIONAL'}`
+                              : msg.primaryRecipient
+                              ? `To: ${msg.primaryRecipient}`
                               : totalRecipients === 1
                               ? `To: ${msg.recipients?.[0]?.recipient?.fullName || 'Recipient'}`
                               : `To: ${totalRecipients} Recipients`}
@@ -1102,7 +1160,7 @@ export const MessagingCenterPage: React.FC = () => {
                           {msg.subject}
                         </p>
                         <p className="text-xs text-[#81747A] dark:text-[#c2b5bc] line-clamp-1 mt-0.5">
-                          {msg.content}
+                          {msg.content || msg.contentPreview}
                         </p>
 
                         <div className="flex items-center gap-3 mt-2 text-[11px] text-[#81747A] dark:text-[#a89aa1]">
@@ -1122,9 +1180,9 @@ export const MessagingCenterPage: React.FC = () => {
                     <div className="shrink-0 self-end sm:self-center">
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedMessage(msg);
-                          setSelectedInboxId(null);
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenSentMessage(msg);
                         }}
                         className="px-3 py-1.5 rounded-xl bg-[#800021] text-white text-xs font-bold hover:bg-[#66001a] transition-colors flex items-center gap-1 cursor-pointer"
                       >
@@ -1448,18 +1506,17 @@ export const MessagingCenterPage: React.FC = () => {
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {selectedMessage.attachments.map((att) => (
-                        <a
+                        <button
                           key={att.id}
-                          href={`/api/v1/messages/attachments/${att.id}/download`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-between p-3 rounded-xl bg-[#FFF8F6] dark:bg-[#160f13] border border-[#EADDE0] dark:border-[#38232c] hover:border-[#800021] transition-all group"
+                          type="button"
+                          onClick={() => handleDownloadAttachment(att)}
+                          className="flex items-center justify-between p-3 rounded-xl bg-[#FFF8F6] dark:bg-[#160f13] border border-[#EADDE0] dark:border-[#38232c] hover:border-[#800021] transition-all group text-left cursor-pointer w-full"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <FileText className="w-4 h-4 text-[#800021] dark:text-[#f0abb9] shrink-0" />
                             <div className="truncate">
                               <p className="text-xs font-bold text-[#292126] dark:text-white truncate">
-                                {att.fileName}
+                                {att.originalName || att.fileName}
                               </p>
                               <p className="text-[10px] text-[#81747A]">
                                 {(att.fileSize / 1024).toFixed(1)} KB
@@ -1467,7 +1524,7 @@ export const MessagingCenterPage: React.FC = () => {
                             </div>
                           </div>
                           <Download className="w-4 h-4 text-[#81747A] group-hover:text-[#800021] shrink-0" />
-                        </a>
+                        </button>
                       ))}
                     </div>
                   </div>

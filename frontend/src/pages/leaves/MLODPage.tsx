@@ -17,6 +17,7 @@ import {
   Stethoscope,
   Briefcase,
   History,
+  Trash2,
 } from 'lucide-react';
 import { api } from '../../services/api';
 import { useToast } from '../../contexts/ToastContext';
@@ -106,6 +107,20 @@ export const MLODPage: React.FC = () => {
       session: newSession,
     }));
   };
+
+  const deleteMutation = useMutation({
+    mutationFn: async (entryId: string) => {
+      const res = await api.delete(`/leaves/mlod/${entryId}`);
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success('Entry Deleted', 'ML/OD record has been removed.');
+      queryClient.invalidateQueries({ queryKey: ['student-mlod-history', selectedStudent?.id] });
+    },
+    onError: (err: any) => {
+      toast.error('Delete Failed', err.response?.data?.message || 'Unable to delete ML/OD entry.');
+    },
+  });
 
   // Submit ML/OD
   const saveMutation = useMutation({
@@ -342,7 +357,7 @@ export const MLODPage: React.FC = () => {
                   <select
                     value={formData.session}
                     onChange={(e) => setFormData((p) => ({ ...p, session: e.target.value as any }))}
-                    disabled={formData.noOfDays >= 2}
+                    disabled={formData.noOfDays >= 1}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-bold disabled:opacity-50"
                   >
                     {formData.noOfDays === 0.5 ? (
@@ -351,11 +366,7 @@ export const MLODPage: React.FC = () => {
                         <option value="AN">Afternoon (AN: Hours 4–6)</option>
                       </>
                     ) : (
-                      <>
-                        <option value="FULL">Full Day (All 6 Hours)</option>
-                        <option value="FN">Forenoon (FN: Hours 1–3)</option>
-                        <option value="AN">Afternoon (AN: Hours 4–6)</option>
-                      </>
+                      <option value="FULL">Full Day (All Hours)</option>
                     )}
                   </select>
                 </div>
@@ -454,9 +465,21 @@ export const MLODPage: React.FC = () => {
                           </p>
                         )}
                       </div>
-                      <span className="text-[11px] font-mono text-[#81747A]">
-                        {new Date(h.fromDate).toLocaleDateString()}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[11px] font-mono text-[#81747A]">
+                          {new Date(h.fromDate).toLocaleDateString()}
+                          {h.toDate && h.toDate !== h.fromDate ? ` – ${new Date(h.toDate).toLocaleDateString()}` : ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => deleteMutation.mutate(h.id)}
+                          disabled={deleteMutation.isPending}
+                          className="p-1 text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 cursor-pointer"
+                          title="Delete ML/OD entry"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>

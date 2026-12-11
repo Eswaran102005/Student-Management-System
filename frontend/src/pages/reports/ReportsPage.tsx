@@ -50,12 +50,16 @@ export const ReportsPage: React.FC = () => {
     else if (tab === 'boost_up') navigate('/reports/boost-up');
   };
 
+  const now = new Date();
+  const todayLocal = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const currentMonthLocal = todayLocal.slice(0, 7);
+
   // Cascading Selection state
   const [selectedProgramme, setSelectedProgramme] = useState<string>('');
   const [selectedBatch, setSelectedBatch] = useState<string>('');
   const [selectedSection, setSelectedSection] = useState<string>('');
-  const [selectedDate, setSelectedDate] = useState<string>('2026-10-14');
-  const [selectedMonth, setSelectedMonth] = useState<string>('2026-10');
+  const [selectedDate, setSelectedDate] = useState<string>(todayLocal);
+  const [selectedMonth, setSelectedMonth] = useState<string>(currentMonthLocal);
   const [selectedSemester, setSelectedSemester] = useState<string>('');
   const [selectedProforma, setSelectedProforma] = useState<string>('');
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -286,19 +290,19 @@ export const ReportsPage: React.FC = () => {
             <button
               onClick={() => handleExport('excel')}
               disabled={!isConfigured || isExporting}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               title="Export formatted Excel spreadsheet"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+              <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>{isExporting ? 'Exporting...' : 'Export Excel'}</span>
             </button>
             <button
               onClick={() => handleExport('pdf')}
               disabled={!isConfigured || isExporting}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800 rounded-xl transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               title="Export formatted PDF document"
             >
-              <FileText className="w-4 h-4 text-rose-600" />
+              <FileText className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               <span>{isExporting ? 'Exporting...' : 'Export PDF'}</span>
             </button>
           </div>
@@ -663,8 +667,8 @@ export const ReportsPage: React.FC = () => {
                               <span
                                 className={`font-mono font-bold px-2 py-0.5 rounded-lg text-xs ${
                                   student.dailyPercentage >= 75
-                                    ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60'
-                                    : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60'
+                                    ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60'
+                                    : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60'
                                 }`}
                               >
                                 {student.dailyPercentage}%
@@ -758,10 +762,10 @@ export const ReportsPage: React.FC = () => {
                             <span
                               className={`font-mono font-bold px-2 py-0.5 rounded-lg ${
                                 student.percentage >= 75
-                                  ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60'
+                                  ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60'
                                   : student.percentage >= 65
-                                  ? 'text-amber-700 bg-amber-50 dark:bg-amber-950/60'
-                                  : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60'
+                                  ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60'
+                                  : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60'
                               }`}
                             >
                               {student.percentage}%
@@ -851,10 +855,10 @@ export const ReportsPage: React.FC = () => {
                             <span
                               className={`px-2 py-0.5 rounded-lg ${
                                 student.percentage >= 75
-                                  ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60'
+                                  ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60'
                                   : student.percentage >= 65
-                                  ? 'text-amber-700 bg-amber-50 dark:bg-amber-950/60'
-                                  : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60'
+                                  ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60'
+                                  : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60'
                               }`}
                             >
                               {student.percentage}%

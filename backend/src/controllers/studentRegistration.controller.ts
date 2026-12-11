@@ -208,6 +208,23 @@ export async function submitStudentRegistration(req: Request, res: Response, nex
       ? data.applicationId.trim().toUpperCase()
       : `APP-${normalizedRegNo || Date.now()}`;
 
+    // Validate academic hierarchy before consuming verification ticket or storing
+    const [prog, batch, section] = await Promise.all([
+      prisma.programme.findUnique({ where: { id: data.programmeId } }),
+      prisma.batch.findUnique({ where: { id: data.batchId } }),
+      prisma.section.findUnique({ where: { id: data.sectionId } }),
+    ]);
+
+    if (!prog || !prog.isActive) {
+      return res.status(400).json({ success: false, message: 'Selected Programme does not exist or is inactive.' });
+    }
+    if (!batch || !batch.isActive || batch.programmeId !== data.programmeId) {
+      return res.status(400).json({ success: false, message: 'Selected Batch is invalid or does not belong to the selected Programme.' });
+    }
+    if (!section || !section.isActive || section.batchId !== data.batchId) {
+      return res.status(400).json({ success: false, message: 'Selected Section is invalid or does not belong to the selected Batch.' });
+    }
+
     // Enforce and consume single-use verification ticket
     const isValidTicket = await OtpService.consumeTicket(
       normalizedEmail,

@@ -37,6 +37,22 @@
     --accent-glow: rgba(240, 171, 185, 0.12);
   }
 
+  .high-contrast {
+    --bg-page: #000000;
+    --surface-card: #0a0a0a;
+    --surface-hover: #1a1a1a;
+    --surface-blush: #26000c;
+    --border-subtle: #ffffff;
+    --border-hover: #ffd1dc;
+    --text-primary: #ffffff;
+    --text-secondary: #f3f4f6;
+    --text-muted: #d1d5db;
+    --brand-burgundy: #ff85a2;
+    --brand-wine: #ff9eb5;
+    --brand-slate: #93c5fd;
+    --accent-glow: rgba(255, 255, 255, 0.16);
+  }
+
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
@@ -133,18 +149,20 @@ html.theme-transition *::after {
   border-color: #38232c;
 }
 
-/* Backward-compatibility cards */
-.glass-card, .stitch-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  box-shadow: 0 4px 20px -2px rgba(128, 0, 33, 0.05);
-}
+@layer components {
+  /* Backward-compatibility cards */
+  .glass-card, .stitch-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px -2px rgba(128, 0, 33, 0.05);
+  }
 
-.dark .glass-card, .dark .stitch-card {
-  background: #1e151b;
-  border-color: #38232c;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  .dark .glass-card, .dark .stitch-card {
+    background: #1e151b;
+    border-color: #38232c;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  }
 }
 
 /* Liquid Morph Animation for Present/Absent */

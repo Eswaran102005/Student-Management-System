@@ -1,6 +1,6 @@
 import { prisma } from '../../prisma';
 import { IMasterRepository } from '../interfaces/IMasterRepository';
-import { getCache, setCache } from '../../config/redis';
+import { getCache, setCache, invalidateCache } from '../../config/redis';
 
 export class MasterRepository implements IMasterRepository {
   private TTL = 600; // 10 minutes cache for cascading master dropdowns
@@ -106,6 +106,34 @@ export class MasterRepository implements IMasterRepository {
 
     await setCache(cacheKey, data, this.TTL);
     return data;
+  }
+
+  async invalidateProgrammeCache() {
+    await Promise.all([
+      invalidateCache('masters:programmes:true'),
+      invalidateCache('masters:programmes:false'),
+    ]);
+  }
+
+  async invalidateBatchCache(programmeId: string) {
+    await Promise.all([
+      invalidateCache(`masters:batches:${programmeId}:true`),
+      invalidateCache(`masters:batches:${programmeId}:false`),
+    ]);
+  }
+
+  async invalidateSectionCache(batchId: string) {
+    await Promise.all([
+      invalidateCache(`masters:sections:${batchId}:true`),
+      invalidateCache(`masters:sections:${batchId}:false`),
+    ]);
+  }
+
+  async invalidateSemesterCache() {
+    await Promise.all([
+      invalidateCache('masters:academic_years'),
+      invalidateCache('masters:active_semester'),
+    ]);
   }
 }
 

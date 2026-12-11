@@ -8,12 +8,13 @@ import {
 } from '../controllers/reports.controller';
 import { authenticateToken } from '../middlewares/auth';
 import { requirePermission } from '../middlewares/rbac';
+import { resolveUserScope, enforceDepartmentScope } from '../middlewares/scopeAuth';
 
 const router = Router();
 
-router.use(authenticateToken);
+router.use(authenticateToken, resolveUserScope, enforceDepartmentScope);
 
-// Reports with RBAC guards
+// Reports with RBAC & department isolation guards
 router.get('/daily', requirePermission('REPORTS', 'view'), getDailyReport);
 router.get('/monthly', requirePermission('REPORTS', 'view'), getMonthlyReport);
 router.get('/semester', requirePermission('REPORTS', 'view'), getSemesterReport);

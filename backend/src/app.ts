@@ -89,6 +89,8 @@ export const createApp = (): Express => {
   });
 
   // 9. REST API Routes (/api/v1 and /api aliases) with general rate limiting
+  app.use('/api', generalApiLimiter);
+
   const ensureDatabaseReady: express.RequestHandler = async (_req, _res, next) => {
     try {
       await waitForDatabaseReady();

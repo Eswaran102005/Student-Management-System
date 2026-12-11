@@ -119,8 +119,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    const refreshToken = localStorage.getItem('eduattend_refresh_token');
     try {
-      await api.post('/auth/logout');
+      await api.post('/auth/logout', refreshToken ? { refreshToken } : undefined);
     } catch {
       // Ignored
     }
@@ -132,7 +133,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const hasPermission = (moduleCode: string, action: keyof UserPermission = 'canView'): boolean => {
     if (!user) return false;
-    if (user.role === 'Admin') return true;
+    if (user.role === 'Admin' || user.role === 'Super Admin') return true;
     const mod = user.permissions[moduleCode];
     if (!mod) return false;
     return !!mod[action];

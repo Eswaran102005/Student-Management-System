@@ -226,7 +226,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     // 2. Check for Multi-Factor Authentication (MFA / 2FA)
     if (user.twoFactorEnabled && user.twoFactorSecret) {
       const mfaChallengeToken = jwt.sign(
-        { userId: user.id, purpose: 'mfa_login' },
+        { userId: user.id, purpose: 'mfa_login', jti: crypto.randomBytes(16).toString('hex') },
         config.jwt.accessSecret,
         { expiresIn: '5m' }
       );
@@ -260,7 +260,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     );
 
     const refreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id, jti: crypto.randomBytes(16).toString('hex') },
       config.jwt.refreshSecret,
       { expiresIn: config.jwt.refreshExpiresIn as any }
     );
@@ -351,8 +351,35 @@ export async function verifyMfaLogin(req: Request, res: Response, next: NextFunc
       });
     }
 
+    const lockoutKey = `login_lockout:${user.email}`;
+    const attemptsKey = `login_attempts:${user.email}`;
+    const lockoutUntil = await getCache<number>(lockoutKey);
+    if (lockoutUntil && Date.now() < lockoutUntil) {
+      const remainingMinutes = Math.max(1, Math.ceil((lockoutUntil - Date.now()) / 60000));
+      return res.status(429).json({
+        success: false,
+        message: `Account is temporarily locked due to consecutive failed verification attempts. Please try again in ${remainingMinutes} minute(s).`,
+      });
+    }
+
+    if (decoded.jti) {
+      const usedChallenge = await getCache<boolean>(`mfa_used:${decoded.jti}`);
+      if (usedChallenge) {
+        return res.status(401).json({
+          success: false,
+          message: 'MFA challenge has already been used. Please login again.',
+        });
+      }
+    }
+
     const isValid = MfaService.verifyToken(token, user.twoFactorSecret);
     if (!isValid) {
+      const currentAttempts = ((await getCache<number>(attemptsKey)) || 0) + 1;
+      await setCache(attemptsKey, currentAttempts, 900);
+      if (currentAttempts >= 5) {
+        await setCache(lockoutKey, Date.now() + 15 * 60 * 1000, 900);
+      }
+
       await prisma.loginHistory.create({
         data: {
           userId: user.id,
@@ -365,6 +392,12 @@ export async function verifyMfaLogin(req: Request, res: Response, next: NextFunc
         success: false,
         message: 'Invalid 6-digit verification code. Please check your authenticator app.',
       });
+    }
+
+    await invalidateCache(attemptsKey);
+    await invalidateCache(lockoutKey);
+    if (decoded.jti) {
+      await setCache(`mfa_used:${decoded.jti}`, true, 300);
     }
 
     // Record successful login
@@ -385,7 +418,7 @@ export async function verifyMfaLogin(req: Request, res: Response, next: NextFunc
     );
 
     const refreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id, jti: crypto.randomBytes(16).toString('hex') },
       config.jwt.refreshSecret,
       { expiresIn: config.jwt.refreshExpiresIn as any }
     );
@@ -468,7 +501,7 @@ export async function forgotPassword(req: Request, res: Response, next: NextFunc
 
     return res.json({
       success: true,
-      message: 'Password reset link sent to your email address.',
+      message: 'If an account exists with that email, a password reset link has been dispatched.',
       data: {
         previewUrl: emailResult.previewUrl,
         resetToken: process.env.NODE_ENV === 'test' ? rawToken : undefined,
@@ -496,6 +529,13 @@ export async function resetPassword(req: Request, res: Response, next: NextFunct
       });
     }
 
+    if (!resetRecord.user || ['SUSPENDED', 'DEACTIVATED'].includes(resetRecord.user.status)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Account is suspended or deactivated and cannot reset password.',
+      });
+    }
+
     const newHash = await hashPassword(newPassword);
 
     await prisma.user.update({
@@ -508,10 +548,11 @@ export async function resetPassword(req: Request, res: Response, next: NextFunct
       where: { id: resetRecord.id },
     });
 
-    // Revoke all existing sessions for this user on password reset
+    // Revoke all existing sessions & permission cache for this user on password reset
     await prisma.userSession.deleteMany({
       where: { userId: resetRecord.userId },
     });
+    await invalidateCache(`user:perm:${resetRecord.userId}`);
 
     return res.json({
       success: true,
@@ -547,11 +588,25 @@ export async function changePassword(req: Request, res: Response, next: NextFunc
       });
     }
 
+    if (oldPassword === newPassword) {
+      return res.status(400).json({
+        success: false,
+        message: 'New password must be different from your current password.',
+      });
+    }
+
     const newHash = await hashPassword(newPassword);
     await prisma.user.update({
       where: { id: userId },
       data: { passwordHash: newHash },
     });
+
+    const currentRefreshToken = req.body?.refreshToken || req.cookies?.eduattend_refresh_token;
+    const currentHashed = currentRefreshToken ? hashToken(currentRefreshToken) : null;
+    await prisma.userSession.deleteMany({
+      where: currentHashed ? { userId, token: { not: currentHashed } } : { userId },
+    });
+    await invalidateCache(`user:perm:${userId}`);
 
     return res.json({
       success: true,
@@ -598,7 +653,7 @@ export async function me(req: Request, res: Response, next: NextFunction) {
 
     for (const p of sortedPermissions) {
       if (p.module && p.module.isActive) {
-        if (p.canView || user.role.name === 'Admin') {
+        if (p.canView || ['Admin', 'Super Admin'].includes(user.role.name)) {
           allowedMenus.push({
             name: p.module.name,
             code: p.module.code,
@@ -618,6 +673,8 @@ export async function me(req: Request, res: Response, next: NextFunction) {
         roleId: user.roleId,
         role: user.role.name,
         contactNo: user.contactNo,
+        department: user.department,
+        designation: user.designation,
         twoFactorEnabled: user.twoFactorEnabled,
         permissions: permissionsMap,
         allowedMenus,
@@ -672,9 +729,9 @@ export async function refreshToken(req: Request, res: Response, next: NextFuncti
       });
     }
 
-    if (session.expiresAt < new Date()) {
-      await prisma.userSession.delete({ where: { id: session.id } });
-      return res.status(403).json({ success: false, message: 'Refresh token expired' });
+    if (session.isRevoked || session.expiresAt < new Date()) {
+      await prisma.userSession.delete({ where: { id: session.id } }).catch(() => {});
+      return res.status(403).json({ success: false, message: 'Refresh token expired or revoked' });
     }
 
     const user = session.user;
@@ -690,7 +747,7 @@ export async function refreshToken(req: Request, res: Response, next: NextFuncti
     );
 
     const newRefreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id, jti: crypto.randomBytes(16).toString('hex') },
       config.jwt.refreshSecret,
       { expiresIn: config.jwt.refreshExpiresIn as any }
     );
@@ -700,6 +757,7 @@ export async function refreshToken(req: Request, res: Response, next: NextFuncti
       where: { id: session.id },
       data: {
         token: hashToken(newRefreshToken),
+        lastActiveAt: new Date(),
         expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       },
     });
@@ -723,15 +781,37 @@ export async function refreshToken(req: Request, res: Response, next: NextFuncti
  */
 export async function logout(req: Request, res: Response, next: NextFunction) {
   try {
+    let userId: string | undefined = (req as any).user?.id;
     const token = req.body?.refreshToken || req.cookies?.eduattend_refresh_token;
     if (token) {
       const hashed = hashToken(token);
+      const session = await prisma.userSession.findUnique({
+        where: { token: hashed },
+        select: { userId: true },
+      }).catch(() => null);
+      if (session?.userId) userId = userId || session.userId;
       await prisma.userSession.deleteMany({
         where: { token: hashed },
       }).catch(() => {});
     }
 
-    const userId = (req as any).user?.id;
+    if (!userId) {
+      const authHeader = req.headers['authorization'];
+      const accessToken =
+        (authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null) ||
+        req.cookies?.eduattend_access_token;
+      if (accessToken) {
+        try {
+          const decoded = jwt.verify(accessToken, config.jwt.accessSecret, { ignoreExpiration: true }) as {
+            userId?: string;
+          };
+          if (decoded?.userId) userId = decoded.userId;
+        } catch {
+          // Ignore malformed access token on logout
+        }
+      }
+    }
+
     if (userId) {
       // Invalidate permission cache
       await invalidateCache(`user:perm:${userId}`);

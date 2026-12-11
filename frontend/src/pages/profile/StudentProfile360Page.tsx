@@ -330,10 +330,21 @@ export const StudentProfile360Page: React.FC = () => {
         <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-[#38232c] pb-2">Faculty Notes</h3>
           <div className="space-y-3">
-            <div className="p-3 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-xl text-xs text-amber-900 dark:text-amber-200">
-              <span className="font-semibold block mb-0.5">Condonation Notice</span>
-              Parent was contacted regarding continuous absences during October festival session.
-            </div>
+            {notes.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-[#a89aa1] py-2">
+                No faculty notes recorded for this student yet.
+              </p>
+            ) : (
+              notes.map((n: any, idx: number) => (
+                <div
+                  key={n.id || idx}
+                  className="p-3 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-xl text-xs text-amber-900 dark:text-amber-200"
+                >
+                  <span className="font-semibold block mb-0.5">{n.category || n.title || 'Faculty Remark'}</span>
+                  {n.note || n.content || n.description}
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>

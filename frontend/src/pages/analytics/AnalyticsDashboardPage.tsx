@@ -137,10 +137,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900 dark:text-white">
-              {kpiData?.overallPercentage || 88.5}%
-            </span>
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center">
-              <ArrowUpRight className="w-3.5 h-3.5" /> +2.1%
+              {kpiData?.overallPercentage ?? 0}%
             </span>
           </div>
           <p className="text-[11px] text-[#53434B] dark:text-[#a89aa1] mt-1">Across all academic programmes</p>
@@ -338,17 +335,17 @@ export const AnalyticsDashboardPage: React.FC = () => {
               </div>
             ))}
 
-            {/* Rows for sections */}
-            {['BCA - Section A', 'B.Sc CS - Section A'].map((sectionName) => (
+            {/* Rows for actual sections returned by /analytics/heatmap */}
+            {Array.from(new Set((heatmapData?.heatmap || []).map((c: any) => c.section))).map((sectionName: any) => (
               <React.Fragment key={sectionName}>
                 <div className="font-semibold text-slate-800 dark:text-slate-200 p-2.5 flex items-center bg-slate-50/70 dark:bg-[#140D11]/70 rounded-lg">
                   {sectionName}
                 </div>
                 {[1, 2, 3, 4, 5, 6].map((hourNum) => {
                   const cell = heatmapData?.heatmap?.find(
-                    (c: any) => c.section.includes(sectionName.split(' ')[0]) && c.hourNumber === hourNum
+                    (c: any) => c.section === sectionName && c.hourNumber === hourNum
                   );
-                  const pct = cell?.percentage || (hourNum > 4 ? 74 : 88);
+                  const pct = cell?.percentage ?? 0;
 
                   return (
                     <div

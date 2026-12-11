@@ -21,8 +21,8 @@ const router = Router();
 router.post('/login', authLimiter, login);
 router.post('/mfa/verify-login', authLimiter, verifyMfaLogin);
 router.post('/forgot-password', authLimiter, forgotPassword);
-router.post('/reset-password', resetPassword);
-router.post('/refresh', refreshToken);
+router.post('/reset-password', authLimiter, resetPassword);
+router.post('/refresh', authLimiter, refreshToken);
 router.post('/logout', logout);
 
 // Protected authenticated routes

@@ -10,7 +10,6 @@ export const ForgotPasswordPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -18,15 +17,11 @@ export const ForgotPasswordPage: React.FC = () => {
     setIsLoading(true);
     setError('');
     setSuccessMessage('');
-    setPreviewUrl(null);
 
     try {
       const res = await api.post('/auth/forgot-password', { email });
       if (res.data.success) {
         setSuccessMessage(res.data.message);
-        if (res.data.data?.previewUrl) {
-          setPreviewUrl(res.data.data.previewUrl);
-        }
       }
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to request reset link.');
@@ -88,18 +83,6 @@ export const ForgotPasswordPage: React.FC = () => {
                 <span>Reset Link Dispatched</span>
               </div>
               <p className="text-xs text-emerald-700 dark:text-emerald-400">{successMessage}</p>
-              {previewUrl && (
-                <div className="pt-2">
-                  <a
-                    href={previewUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] underline hover:opacity-80"
-                  >
-                    View Simulated Email Preview
-                  </a>
-                </div>
-              )}
               <Link to="/login" className="block pt-2">
                 <LoadingButton variant="outline" size="sm" className="w-full">
                   Return to Login

@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../prisma';
+import { invalidateCache } from '../config/redis';
 
 export async function getSecurityDashboardMetrics(req: Request, res: Response, next: NextFunction) {
   try {
@@ -132,10 +133,19 @@ export async function manageUserAccountSecurity(req: Request, res: Response, nex
 
     const targetUser = await prisma.user.findUnique({
       where: { id: userId },
+      include: { role: true },
     });
 
     if (!targetUser) {
       return res.status(404).json({ success: false, message: 'Target user not found' });
+    }
+
+    if (userId === adminId) {
+      return res.status(400).json({ success: false, message: 'Action rejected: You cannot modify your own account security state.' });
+    }
+
+    if (targetUser.role?.name === 'Super Admin' && adminRole !== 'Super Admin') {
+      return res.status(403).json({ success: false, message: 'Forbidden: Only Super Administrators can modify Super Admin accounts.' });
     }
 
     if (action === 'SUSPEND') {
@@ -161,6 +171,8 @@ export async function manageUserAccountSecurity(req: Request, res: Response, nex
     } else {
       return res.status(400).json({ success: false, message: 'Invalid action' });
     }
+
+    await invalidateCache(`user:perm:${userId}`);
 
     await prisma.auditLog.create({
       data: {

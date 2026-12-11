@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
 import {
   UserMinus,
   Search,
@@ -22,7 +21,6 @@ import { PageHeader } from '../../components/common/PageHeader';
 import { StatCard } from '../../components/common/StatCard';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { DataTable, ColumnDef } from '../../components/data-display/DataTable';
-import { pageTransition } from '../../design-system/animations';
 
 interface StudentSearchResult {
   id: string;
@@ -65,8 +63,17 @@ export const LongAbsentPage: React.FC = () => {
     },
   });
 
-  const totalLongAbsentCount = longAbsentStudentsData?.total || longAbsentStudentsData?.students?.length || 0;
+  const totalLongAbsentCount = longAbsentStudentsData?.pagination?.total ?? longAbsentStudentsData?.students?.length ?? 0;
   const longAbsentList: StudentSearchResult[] = longAbsentStudentsData?.students || [];
+
+  const { data: activeStudentsCountData } = useQuery({
+    queryKey: ['students-active-summary-count'],
+    queryFn: async () => {
+      const res = await api.get('/students', { params: { status: 'ACTIVE', limit: 1 } });
+      return res.data?.data?.pagination?.total ?? 0;
+    },
+  });
+  const totalActiveCount: number = activeStudentsCountData ?? 0;
 
   // 2. Live Student Search Query
   const { data: searchResults, isFetching: isSearching } = useQuery({
@@ -112,6 +119,22 @@ export const LongAbsentPage: React.FC = () => {
     },
     onError: (err: any) => {
       toast.error('Submission Failed', err.response?.data?.message || 'Failed to record Long Absent entry.');
+    },
+  });
+
+  const reactivateMutation = useMutation({
+    mutationFn: async (studentId: string) => {
+      const res = await api.put(`/students/${studentId}/status`, { status: 'ACTIVE' });
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success('Student Reactivated', 'Student status restored to ACTIVE.');
+      queryClient.invalidateQueries({ queryKey: ['students-long-absent-list'] });
+      queryClient.invalidateQueries({ queryKey: ['students-active-summary-count'] });
+      setSelectedStudent((prev) => (prev ? { ...prev, status: 'ACTIVE' } : null));
+    },
+    onError: (err: any) => {
+      toast.error('Reactivation Failed', err.response?.data?.message || 'Unable to reactivate student.');
     },
   });
 
@@ -207,24 +230,27 @@ export const LongAbsentPage: React.FC = () => {
       id: 'actions',
       header: 'Actions',
       cell: (row: StudentSearchResult) => (
-        <button
-          onClick={() => setSelectedStudent(row)}
-          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#800021]/10 text-[#800021] dark:text-[#FFE4D8] dark:bg-[#800021]/30 hover:bg-[#800021] hover:text-white transition-colors"
-        >
-          View File
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setSelectedStudent(row)}
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#800021]/10 text-[#800021] dark:text-[#FFE4D8] dark:bg-[#800021]/30 hover:bg-[#800021] hover:text-white transition-colors cursor-pointer"
+          >
+            View File
+          </button>
+          <button
+            onClick={() => reactivateMutation.mutate(row.id)}
+            disabled={reactivateMutation.isPending}
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-600 hover:text-white transition-colors cursor-pointer"
+          >
+            Reactivate
+          </button>
+        </div>
       ),
     },
   ];
 
   return (
-    <motion.div
-      variants={pageTransition}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      className="space-y-6"
-    >
+    <div className="space-y-6">
       {/* 1. PAGE HEADER */}
       <PageHeader
         breadcrumbs={[
@@ -242,29 +268,29 @@ export const LongAbsentPage: React.FC = () => {
           label="Flagged Long Absent"
           value={totalLongAbsentCount}
           icon={UserMinus}
-          tone="warning"
+          tone="amber"
           trend={{ value: 0, label: 'requires academic committee review', direction: 'neutral' }}
         />
         <StatCard
           label="Active Class Enrolled"
-          value="760+"
+          value={totalActiveCount}
           icon={UserCheck}
-          tone="success"
-          trend={{ value: 98.4, label: 'overall roster active rate', direction: 'up' }}
+          tone="emerald"
+          description="Currently active enrolled students"
         />
         <StatCard
-          label="Parent Notifications"
-          value="Automated"
+          label="In-App Notifications"
+          value="Enabled"
           icon={Phone}
-          tone="accent"
-          description="Instant SMS & Email dispatch on status toggle"
+          tone="wine"
+          description="Dispatched on Long Absent flagging"
         />
         <StatCard
-          label="Regulations Gate"
-          value="≥ 10 Days"
+          label="Date Validation"
+          value="Enforced"
           icon={ShieldAlert}
-          tone="primary"
-          description="Statutory continuous absenteeism threshold"
+          tone="burgundy"
+          description="Blocks future dates, ML/OD & present overlaps"
         />
       </div>
 
@@ -522,7 +548,7 @@ export const LongAbsentPage: React.FC = () => {
           </div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

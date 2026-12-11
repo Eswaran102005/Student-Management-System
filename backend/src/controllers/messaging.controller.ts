@@ -116,6 +116,34 @@ export async function getAuthorizedRecipients(req: Request, res: Response, next:
   }
 }
 
+async function saveValidatedInlineAttachment(rawAtt: any) {
+  const fileData = String(rawAtt.base64 || '');
+  const fileName = String(rawAtt.fileName || 'attachment.bin');
+  const mimeType = String(rawAtt.mimeType || 'application/octet-stream').toLowerCase();
+
+  if (!ALLOWED_MIME_TYPES.includes(mimeType)) {
+    throw new Error('Unsupported file type. Allowed formats: PDF, Images, Word, Excel, Plain Text, CSV.');
+  }
+
+  const base64Content = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
+  const fileBuffer = Buffer.from(base64Content, 'base64');
+  if (fileBuffer.length > 10 * 1024 * 1024) {
+    throw new Error('File size exceeds maximum institutional limit of 10 MB.');
+  }
+
+  const ext = path.extname(fileName) || '.bin';
+  const safeStoredName = `${crypto.randomUUID()}${ext}`;
+  const storedPath = path.join(ATTACHMENT_DIR, safeStoredName);
+  await fs.promises.writeFile(storedPath, fileBuffer);
+
+  return {
+    originalName: path.basename(fileName),
+    storedPath,
+    fileSize: fileBuffer.length,
+    mimeType,
+  };
+}
+
 // ----------------------------------------------------
 // 2. SEND MESSAGE
 // ----------------------------------------------------
@@ -131,24 +159,7 @@ export async function sendMessage(req: Request, res: Response, next: NextFunctio
     }
 
     if (rawBody.attachment && !rawBody.attachments && rawBody.attachment.base64) {
-      const fileData = rawBody.attachment.base64;
-      const fileName = rawBody.attachment.fileName || 'attachment.bin';
-      const mimeType = rawBody.attachment.mimeType || 'application/octet-stream';
-      const base64Content = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
-      const fileBuffer = Buffer.from(base64Content, 'base64');
-      const ext = path.extname(fileName) || '.bin';
-      const safeStoredName = `${crypto.randomUUID()}${ext}`;
-      const storedPath = path.join(ATTACHMENT_DIR, safeStoredName);
-      await fs.promises.writeFile(storedPath, fileBuffer);
-
-      rawBody.attachments = [
-        {
-          originalName: path.basename(fileName),
-          storedPath,
-          fileSize: fileBuffer.length,
-          mimeType,
-        },
-      ];
+      rawBody.attachments = [await saveValidatedInlineAttachment(rawBody.attachment)];
     }
 
     const data = sendMessageSchema.parse(rawBody);
@@ -209,24 +220,7 @@ export async function replyMessage(req: Request, res: Response, next: NextFuncti
 
     const rawBody = { ...req.body };
     if (rawBody.attachment && !rawBody.attachments && rawBody.attachment.base64) {
-      const fileData = rawBody.attachment.base64;
-      const fileName = rawBody.attachment.fileName || 'attachment.bin';
-      const mimeType = rawBody.attachment.mimeType || 'application/octet-stream';
-      const base64Content = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
-      const fileBuffer = Buffer.from(base64Content, 'base64');
-      const ext = path.extname(fileName) || '.bin';
-      const safeStoredName = `${crypto.randomUUID()}${ext}`;
-      const storedPath = path.join(ATTACHMENT_DIR, safeStoredName);
-      await fs.promises.writeFile(storedPath, fileBuffer);
-
-      rawBody.attachments = [
-        {
-          originalName: path.basename(fileName),
-          storedPath,
-          fileSize: fileBuffer.length,
-          mimeType,
-        },
-      ];
+      rawBody.attachments = [await saveValidatedInlineAttachment(rawBody.attachment)];
     }
 
     const data = replyMessageSchema.parse(rawBody);
@@ -264,24 +258,7 @@ export async function sendAnnouncement(req: Request, res: Response, next: NextFu
 
     const rawBody = { ...req.body };
     if (rawBody.attachment && !rawBody.attachments && rawBody.attachment.base64) {
-      const fileData = rawBody.attachment.base64;
-      const fileName = rawBody.attachment.fileName || 'attachment.bin';
-      const mimeType = rawBody.attachment.mimeType || 'application/octet-stream';
-      const base64Content = fileData.includes(';base64,') ? fileData.split(';base64,')[1] : fileData;
-      const fileBuffer = Buffer.from(base64Content, 'base64');
-      const ext = path.extname(fileName) || '.bin';
-      const safeStoredName = `${crypto.randomUUID()}${ext}`;
-      const storedPath = path.join(ATTACHMENT_DIR, safeStoredName);
-      await fs.promises.writeFile(storedPath, fileBuffer);
-
-      rawBody.attachments = [
-        {
-          originalName: path.basename(fileName),
-          storedPath,
-          fileSize: fileBuffer.length,
-          mimeType,
-        },
-      ];
+      rawBody.attachments = [await saveValidatedInlineAttachment(rawBody.attachment)];
     }
 
     const data = sendAnnouncementSchema.parse(rawBody);
@@ -343,7 +320,12 @@ export async function getInbox(req: Request, res: Response, next: NextFunction) 
     const userId = (req as any).user?.id;
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
 
-    const { page, limit, category, priority, isRead, isArchived, search } = req.query;
+    const { page, limit, category, priority, isRead, isArchived, filter, search } = req.query;
+
+    const filterStr = filter ? String(filter).toUpperCase() : undefined;
+    const effectiveIsArchived = filterStr === 'ARCHIVED' ? true : typeof isArchived !== 'undefined' ? String(isArchived) === 'true' : false;
+    const effectiveIsRead = filterStr === 'UNREAD' ? false : typeof isRead !== 'undefined' ? String(isRead) === 'true' : undefined;
+    const effectiveIsAnnouncement = filterStr === 'ANNOUNCEMENTS' ? true : undefined;
 
     const result = await MessagingService.getInbox({
       userId,
@@ -351,8 +333,9 @@ export async function getInbox(req: Request, res: Response, next: NextFunction) 
       limit: limit ? parseInt(String(limit), 10) : undefined,
       category: category ? String(category) : undefined,
       priority: priority ? String(priority) : undefined,
-      isRead: typeof isRead !== 'undefined' ? String(isRead) === 'true' : undefined,
-      isArchived: typeof isArchived !== 'undefined' ? String(isArchived) === 'true' : false,
+      isRead: effectiveIsRead,
+      isArchived: effectiveIsArchived,
+      isAnnouncement: effectiveIsAnnouncement,
       search: search ? String(search) : undefined,
     });
 

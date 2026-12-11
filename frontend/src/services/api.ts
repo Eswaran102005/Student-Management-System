@@ -16,27 +16,60 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Response interceptor to handle token refresh
+let refreshPromise: Promise<string | null> | null = null;
+
+// Response interceptor to handle Refresh Token Rotation safely
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const originalRequest = error.config || {};
+    const requestUrl = String(originalRequest.url || '');
+    const isAuthRoute =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/refresh') ||
+      requestUrl.includes('/auth/mfa/verify-login');
+
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
       originalRequest._retry = true;
-      const refreshToken = localStorage.getItem('eduattend_refresh_token');
-      if (refreshToken) {
-        try {
-          const res = await axios.post('/api/v1/auth/refresh', { refreshToken });
-          if (res.data.success && res.data.data.accessToken) {
-            localStorage.setItem('eduattend_access_token', res.data.data.accessToken);
-            originalRequest.headers.Authorization = `Bearer ${res.data.data.accessToken}`;
-            return api(originalRequest);
-          }
-        } catch (refreshErr) {
-          localStorage.removeItem('eduattend_access_token');
-          localStorage.removeItem('eduattend_refresh_token');
-          window.location.href = '/login';
+      const storedRefreshToken = localStorage.getItem('eduattend_refresh_token');
+      if (!storedRefreshToken) {
+        localStorage.removeItem('eduattend_access_token');
+        return Promise.reject(error);
+      }
+
+      try {
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post('/api/v1/auth/refresh', { refreshToken: storedRefreshToken })
+            .then((res) => {
+              if (res.data?.success && res.data?.data?.accessToken) {
+                localStorage.setItem('eduattend_access_token', res.data.data.accessToken);
+                if (res.data.data.refreshToken) {
+                  localStorage.setItem('eduattend_refresh_token', res.data.data.refreshToken);
+                }
+                return res.data.data.accessToken as string;
+              }
+              return null;
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
         }
+
+        const newAccessToken = await refreshPromise;
+        if (newAccessToken) {
+          originalRequest.headers = originalRequest.headers || {};
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+          return api(originalRequest);
+        }
+      } catch {
+        // Refresh failed or token reused; clear local credentials
+      }
+
+      localStorage.removeItem('eduattend_access_token');
+      localStorage.removeItem('eduattend_refresh_token');
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
       }
     }
     return Promise.reject(error);

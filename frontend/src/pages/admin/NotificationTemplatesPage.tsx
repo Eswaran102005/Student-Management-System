@@ -233,7 +233,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                         {log.content}
                       </td>
                       <td className="py-3 px-4">
-                        <Badge variant={log.status === 'SENT' ? 'success' : 'danger'} size="sm">
+                        <Badge variant={log.status === 'SENT' || log.status === 'DELIVERED' ? 'success' : 'danger'} size="sm">
                           {log.status}
                         </Badge>
                       </td>

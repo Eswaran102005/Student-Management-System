@@ -66,6 +66,19 @@ describe('Phase 12: Workflows, Proxy Staff & Student Portal Integration Tests', 
       await prisma.attendanceHeader.delete({ where: { id: prevHeader.id } });
     }
 
+    // Clean up any leftover substitute assignments for 2026-10-20
+    const subDate = new Date('2026-10-20');
+    subDate.setUTCHours(0, 0, 0, 0);
+    await prisma.substituteAssignment.deleteMany({
+      where: {
+        date: {
+          gte: subDate,
+          lt: new Date(subDate.getTime() + 24 * 60 * 60 * 1000),
+        },
+        hour: 3,
+      },
+    });
+
     // Create a marked attendance header
     attendanceHeader = await prisma.attendanceHeader.create({
       data: {
@@ -90,6 +103,17 @@ describe('Phase 12: Workflows, Proxy Staff & Student Portal Integration Tests', 
   }, 30000);
 
   afterAll(async () => {
+    const subDate = new Date('2026-10-20');
+    subDate.setUTCHours(0, 0, 0, 0);
+    await prisma.substituteAssignment.deleteMany({
+      where: {
+        date: {
+          gte: subDate,
+          lt: new Date(subDate.getTime() + 24 * 60 * 60 * 1000),
+        },
+        hour: 3,
+      },
+    });
     if (correctionRequestId) {
       await prisma.correctionRequest.deleteMany({ where: { id: correctionRequestId } });
     }

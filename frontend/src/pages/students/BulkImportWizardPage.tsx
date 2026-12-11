@@ -92,6 +92,47 @@ export const BulkImportWizardPage: React.FC = () => {
   });
 
   // Parse CSV text to object rows
+  const parseCsvLine = (line: string): string[] => {
+    const result: string[] = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const char = line[i];
+      if (char === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ',' && !inQuotes) {
+        result.push(current.trim());
+        current = '';
+      } else {
+        current += char;
+      }
+    }
+    result.push(current.trim());
+    return result;
+  };
+
+  const handleDownloadTemplate = async () => {
+    try {
+      const res = await api.get('/bulk/students/template', { responseType: 'blob' });
+      const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'student_import_template.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch {
+      setFeedback({ type: 'error', message: 'Failed to download CSV template. Please verify permissions.' });
+    }
+  };
+
   const handleParseAndPreview = () => {
     if (!selectedProgramme || !selectedBatch || !selectedSection) {
       setFeedback({ type: 'error', message: 'Please select Programme, Batch, and Section before continuing' });
@@ -99,39 +140,19 @@ export const BulkImportWizardPage: React.FC = () => {
     }
 
     if (!csvRawText.trim()) {
-      // If empty, offer realistic sample data
-      const sampleRows = [
-        {
-          fullName: 'Meera Vijayakumar',
-          gender: 'Female',
-          contactNo: '+91 9443322110',
-          parentEmail: 'parent.meera@example.com',
-          parentContactNo: '+91 9443322100',
-          applicationId: `APP-2024-${Date.now().toString().slice(-4)}-1`,
-        },
-        {
-          fullName: 'Karthik Subramanian',
-          gender: 'Male',
-          contactNo: '+91 9443322111',
-          parentEmail: 'parent.karthik@example.com',
-          parentContactNo: '+91 9443322101',
-          applicationId: `APP-2024-${Date.now().toString().slice(-4)}-2`,
-        },
-        {
-          fullName: 'J', // Invalid: too short
-          gender: 'Invalid',
-          contactNo: '',
-          applicationId: `APP-INVALID-${Date.now()}`,
-        },
-      ];
-      previewMutation.mutate(sampleRows);
+      setFeedback({ type: 'error', message: 'Please paste CSV data with headers before validating.' });
       return;
     }
 
-    const lines = csvRawText.trim().split('\n');
-    const headers = lines[0].split(',').map((h) => h.trim());
+    const lines = csvRawText.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+    if (lines.length < 2) {
+      setFeedback({ type: 'error', message: 'CSV must contain a header row and at least one student row.' });
+      return;
+    }
+
+    const headers = parseCsvLine(lines[0]);
     const parsedRows = lines.slice(1).map((line) => {
-      const values = line.split(',').map((v) => v.trim());
+      const values = parseCsvLine(line);
       const row: any = {};
       headers.forEach((h, i) => {
         row[h] = values[i] || '';
@@ -259,18 +280,18 @@ export const BulkImportWizardPage: React.FC = () => {
                 Official CSV format with headers: fullName, gender, contactNo, parentEmail, applicationId
               </span>
             </div>
-            <a
-              href="/api/v1/bulk/students/template"
-              download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c] hover:bg-[#FFF0F3] dark:hover:bg-[#291b24] text-[#292126] dark:text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
+            <button
+              type="button"
+              onClick={handleDownloadTemplate}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c] hover:bg-[#FFF0F3] dark:hover:bg-[#291b24] text-[#292126] dark:text-white rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" /> Download CSV Template
-            </a>
+            </button>
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-[#53434B] dark:text-[#d1c3cb] mb-1">
-              Paste CSV Data (or leave empty to test with sample intake batch)
+              Paste CSV Data (with header row)
             </label>
             <textarea
               rows={6}

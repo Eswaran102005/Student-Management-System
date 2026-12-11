@@ -256,13 +256,19 @@ export class MessagingService {
         allowedRoles = ['Admin', 'Principal', 'Student', 'Faculty', 'Staff'];
         if (opts.roleFilter && allowedRoles.includes(opts.roleFilter)) {
           where.role = { name: opts.roleFilter };
-        } else {
-          where.role = { name: { in: allowedRoles } };
-        }
-        if (opts.roleFilter === 'Student' || opts.roleFilter === 'Faculty' || opts.roleFilter === 'Staff') {
-          if (caller.department) {
+          if (['Student', 'Faculty', 'Staff'].includes(opts.roleFilter) && caller.department) {
             where.department = { equals: caller.department, mode: 'insensitive' };
           }
+        } else if (caller.department) {
+          where.OR = [
+            { role: { name: { in: ['Admin', 'Principal'] } } },
+            {
+              role: { name: { in: ['Student', 'Faculty', 'Staff'] } },
+              department: { equals: caller.department, mode: 'insensitive' },
+            },
+          ];
+        } else {
+          where.role = { name: { in: allowedRoles } };
         }
         break;
 
@@ -271,11 +277,19 @@ export class MessagingService {
         allowedRoles = ['Admin', 'Principal', 'Student'];
         if (opts.roleFilter && allowedRoles.includes(opts.roleFilter)) {
           where.role = { name: opts.roleFilter };
+          if (opts.roleFilter === 'Student' && caller.department) {
+            where.department = { equals: caller.department, mode: 'insensitive' };
+          }
+        } else if (caller.department) {
+          where.OR = [
+            { role: { name: { in: ['Admin', 'Principal'] } } },
+            {
+              role: { name: 'Student' },
+              department: { equals: caller.department, mode: 'insensitive' },
+            },
+          ];
         } else {
           where.role = { name: { in: allowedRoles } };
-        }
-        if (opts.roleFilter === 'Student' && caller.department) {
-          where.department = { equals: caller.department, mode: 'insensitive' };
         }
         break;
 
@@ -697,6 +711,7 @@ export class MessagingService {
     priority?: string;
     isRead?: boolean;
     isArchived?: boolean;
+    isAnnouncement?: boolean;
     search?: string;
   }) {
     const pageNum = Math.max(1, opts.page || 1);
@@ -713,6 +728,9 @@ export class MessagingService {
     }
 
     const messageWhere: any = {};
+    if (typeof opts.isAnnouncement === 'boolean') {
+      messageWhere.isAnnouncement = opts.isAnnouncement;
+    }
     if (opts.category && opts.category !== 'ALL') {
       messageWhere.category = opts.category;
     }
@@ -917,6 +935,15 @@ export class MessagingService {
       });
     }
 
+    const replies = await prisma.internalMessage.findMany({
+      where: { parentMessageId: message.id },
+      include: {
+        sender: { select: { id: true, fullName: true, email: true, department: true } },
+        attachments: { select: { id: true, originalName: true, fileSize: true, mimeType: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
     return {
       id: message.id,
       subject: message.subject,
@@ -948,6 +975,17 @@ export class MessagingService {
         originalName: a.originalName,
         fileSize: a.fileSize,
         mimeType: a.mimeType,
+      })),
+      replies: replies.map((rep) => ({
+        id: rep.id,
+        content: rep.content,
+        createdAt: rep.createdAt,
+        sender: {
+          id: rep.sender.id,
+          fullName: rep.sender.fullName,
+          role: { name: rep.senderRole },
+        },
+        attachments: rep.attachments,
       })),
       userState: {
         isSender,

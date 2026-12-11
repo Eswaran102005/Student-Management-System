@@ -40,8 +40,8 @@ export async function authenticateToken(req: Request, res: Response, next: NextF
     token = req.cookies.eduattend_access_token;
   }
 
-  // Fallback to query param (useful for EventSource / SSE connections)
-  if (!token && req.query?.token && typeof req.query.token === 'string') {
+  // Fallback to query param strictly for EventSource / SSE /stream connections
+  if (!token && req.path.endsWith('/stream') && req.query?.token && typeof req.query.token === 'string') {
     token = req.query.token;
   }
 

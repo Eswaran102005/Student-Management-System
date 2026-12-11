@@ -30,7 +30,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeInOut' }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#800021] via-[#6d0722] to-[#243A66] text-white"
+          className="fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center bg-gradient-to-br from-[#800021] via-[#6d0722] to-[#243A66] text-white"
         >
           {/* Ambient Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-[#881144]/40 blur-3xl pointer-events-none -top-10 -left-10" />

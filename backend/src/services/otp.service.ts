@@ -156,10 +156,16 @@ export class OtpService {
     // Validate hash
     if (record.otpHash !== submittedHash) {
       const newAttempts = record.attempts + 1;
+      const exhausted = newAttempts >= record.maxAttempts;
       await prisma.emailVerificationOtp.update({
         where: { id: record.id },
-        data: { attempts: newAttempts },
+        data: exhausted
+          ? { attempts: newAttempts, expiresAt: new Date(Date.now() - 1000) }
+          : { attempts: newAttempts },
       });
+      if (exhausted) {
+        throw new Error('Maximum verification attempts exceeded. Code invalidated. Please request a new code.');
+      }
       const remaining = record.maxAttempts - newAttempts;
       throw new Error(`Incorrect verification code. ${remaining} attempt(s) remaining.`);
     }

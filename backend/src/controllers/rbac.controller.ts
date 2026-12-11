@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
-import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { prisma } from '../prisma';
+import { hashPassword } from '../utils/password';
+import { invalidateCache } from '../config/redis';
 
 // ---------------------------------------------
 // MODULES
@@ -213,6 +214,13 @@ export async function updateRolePermissions(req: Request, res: Response, next: N
       });
     }
 
+    // Invalidate permission cache for all users holding this role
+    const roleUsers = await prisma.user.findMany({
+      where: { roleId },
+      select: { id: true },
+    });
+    await Promise.all(roleUsers.map((u) => invalidateCache(`user:perm:${u.id}`)));
+
     return res.json({ success: true, message: 'Role permissions updated successfully' });
   } catch (err) {
     next(err);
@@ -225,7 +233,11 @@ export async function updateRolePermissions(req: Request, res: Response, next: N
 const createUserSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
   email: z.string().email(),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
+    .regex(/[0-9]/, 'Password must contain at least one number'),
   roleId: z.string().min(1, 'Role is required'),
   contactNo: z.string().optional(),
   status: z.enum(['ACTIVE', 'INACTIVE', 'SUSPENDED']).default('ACTIVE'),
@@ -285,14 +297,26 @@ export async function listUsers(req: Request, res: Response, next: NextFunction)
 
 export async function createUser(req: Request, res: Response, next: NextFunction) {
   try {
+    const callerRole = (req as any).user?.roleName;
     const { fullName, email, password, roleId, contactNo, status } = createUserSchema.parse(req.body);
+
+    const targetRole = await prisma.role.findUnique({ where: { id: roleId } });
+    if (!targetRole) {
+      return res.status(400).json({ success: false, message: 'Selected role does not exist' });
+    }
+    if (['Super Admin', 'Admin'].includes(targetRole.name) && callerRole !== 'Super Admin') {
+      return res.status(403).json({
+        success: false,
+        message: `Forbidden: Only Super Administrators can create ${targetRole.name} accounts.`,
+      });
+    }
 
     const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
     if (existing) {
       return res.status(400).json({ success: false, message: 'User with this email already exists' });
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await hashPassword(password);
     const user = await prisma.user.create({
       data: {
         fullName,
@@ -324,15 +348,60 @@ export async function createUser(req: Request, res: Response, next: NextFunction
 export async function updateUser(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
+    const callerId = (req as any).user?.id;
+    const callerRole = (req as any).user?.roleName;
     const { fullName, contactNo, roleId, status, password } = req.body;
+
+    const targetUser = await prisma.user.findUnique({
+      where: { id },
+      include: { role: true },
+    });
+    if (!targetUser) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+    if (targetUser.role?.name === 'Super Admin' && callerRole !== 'Super Admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Forbidden: Only Super Administrators can modify Super Admin accounts.',
+      });
+    }
 
     const data: any = {};
     if (fullName) data.fullName = fullName;
     if (contactNo !== undefined) data.contactNo = contactNo;
-    if (roleId) data.roleId = roleId;
-    if (status) data.status = status;
-    if (password && password.length >= 6) {
-      data.passwordHash = await bcrypt.hash(password, 10);
+
+    if (roleId && roleId !== targetUser.roleId) {
+      if (id === callerId) {
+        return res.status(400).json({ success: false, message: 'You cannot change your own role.' });
+      }
+      const newRole = await prisma.role.findUnique({ where: { id: roleId } });
+      if (!newRole) {
+        return res.status(400).json({ success: false, message: 'Invalid role selected.' });
+      }
+      if (['Super Admin', 'Admin'].includes(newRole.name) && callerRole !== 'Super Admin') {
+        return res.status(403).json({
+          success: false,
+          message: `Forbidden: Only Super Administrators can assign the ${newRole.name} role.`,
+        });
+      }
+      data.roleId = roleId;
+    }
+
+    if (status) {
+      if (id === callerId && status !== 'ACTIVE') {
+        return res.status(400).json({ success: false, message: 'You cannot deactivate your own account.' });
+      }
+      data.status = status;
+    }
+
+    if (password) {
+      if (password.length < 8 || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Password must be at least 8 characters with an uppercase letter and a number.',
+        });
+      }
+      data.passwordHash = await hashPassword(password);
     }
 
     const updated = await prisma.user.update({
@@ -340,6 +409,11 @@ export async function updateUser(req: Request, res: Response, next: NextFunction
       data,
       include: { role: true },
     });
+
+    await invalidateCache(`user:perm:${id}`);
+    if ((status && status !== 'ACTIVE') || data.passwordHash || data.roleId) {
+      await prisma.userSession.deleteMany({ where: { userId: id } });
+    }
 
     return res.json({
       success: true,

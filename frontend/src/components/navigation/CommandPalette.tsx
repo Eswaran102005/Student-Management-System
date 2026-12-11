@@ -46,28 +46,34 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
 
-  const commands: CommandItem[] = [
-    { id: 'dash', name: 'Dashboard Overview', category: 'Navigation', path: '/', icon: LayoutDashboard },
-    { id: 'att', name: 'Attendance Marking', category: 'Navigation', path: '/attendance', icon: CheckSquare },
-    { id: 'stud', name: 'Student Directory & Registration', category: 'Navigation', path: '/students/registration', icon: Users },
-    { id: 'mlod', name: 'ML / OD Application', category: 'Navigation', path: '/leaves/mlod', icon: Clock },
-    { id: 'long-abs', name: 'Long Absent Tracker', category: 'Navigation', path: '/leaves/long-absent', icon: UserMinus },
-    { id: 'rep', name: 'Attendance Reports Engine', category: 'Navigation', path: '/reports/daily', icon: FileBarChart },
-    { id: 'boost', name: 'Boost-Up Approvals', category: 'Navigation', path: '/approvals/boost-up', icon: TrendingUp },
-    { id: 'cal', name: 'Academic Calendar & Day Orders', category: 'Navigation', path: '/calendar', icon: Calendar },
-    { id: 'mast', name: 'Master Screens (Programmes, Batches)', category: 'Administration', path: '/masters', icon: Database, roleRestriction: ['Admin'] },
-    { id: 'urights', name: 'User Rights & Permission Matrix', category: 'Administration', path: '/admin/user-rights', icon: Sliders, roleRestriction: ['Admin'] },
-    { id: 'health', name: 'System Health & Cloud Architecture', category: 'Administration', path: '/admin/system-health', icon: HeartPulse, roleRestriction: ['Admin', 'Principal'] },
-    { id: 'analytics', name: 'Smart Analytics & Early Warning', category: 'Navigation', path: '/analytics', icon: LineChart },
-    { id: 'notif', name: 'Notification Templates', category: 'Administration', path: '/notifications', icon: Bell, roleRestriction: ['Admin'] },
-    { id: 'bulk', name: 'Bulk Student Excel Importer', category: 'Actions', path: '/bulk-operations', icon: UploadCloud, roleRestriction: ['Admin', 'Staff'] },
-    { id: 'portal', name: 'Student Attendance Portal', category: 'Navigation', path: '/portal', icon: GraduationCap },
+  const commands: (CommandItem & { moduleCode?: string; requiredAction?: 'canView' | 'canApprove' })[] = [
+    { id: 'dash', name: 'Dashboard Overview', category: 'Navigation', path: '/', icon: LayoutDashboard, moduleCode: 'DASHBOARD' },
+    { id: 'att', name: 'Attendance Marking', category: 'Navigation', path: '/attendance', icon: CheckSquare, moduleCode: 'ATTENDANCE' },
+    { id: 'stud', name: 'Student Directory & Registration', category: 'Navigation', path: '/students/registration', icon: Users, moduleCode: 'STUDENT_REGISTRATION' },
+    { id: 'mlod', name: 'ML / OD Application', category: 'Navigation', path: '/leaves/mlod', icon: Clock, moduleCode: 'ML_OD' },
+    { id: 'long-abs', name: 'Long Absent Tracker', category: 'Navigation', path: '/leaves/long-absent', icon: UserMinus, moduleCode: 'LONG_ABSENT' },
+    { id: 'rep', name: 'Attendance Reports Engine', category: 'Navigation', path: '/reports/daily', icon: FileBarChart, moduleCode: 'REPORTS' },
+    { id: 'boost', name: 'Boost-Up Approvals', category: 'Navigation', path: '/approvals/boost-up', icon: TrendingUp, moduleCode: 'BOOST_UP', requiredAction: 'canApprove' },
+    { id: 'cal', name: 'Academic Calendar & Day Orders', category: 'Navigation', path: '/calendar', icon: Calendar, moduleCode: 'CALENDAR' },
+    { id: 'mast', name: 'Master Screens (Programmes, Batches)', category: 'Administration', path: '/masters', icon: Database, moduleCode: 'MASTERS' },
+    { id: 'urights', name: 'User Rights & Permission Matrix', category: 'Administration', path: '/admin/user-rights', icon: Sliders, moduleCode: 'USER_RIGHTS' },
+    { id: 'health', name: 'System Health & Cloud Architecture', category: 'Administration', path: '/admin/system-health', icon: HeartPulse, moduleCode: 'AUDIT_LOGS' },
+    { id: 'analytics', name: 'Smart Analytics & Early Warning', category: 'Navigation', path: '/analytics', icon: LineChart, moduleCode: 'ANALYTICS' },
+    { id: 'notif', name: 'Notification Templates', category: 'Administration', path: '/notifications', icon: Bell, moduleCode: 'NOTIFICATIONS' },
+    { id: 'bulk', name: 'Bulk Student Excel Importer', category: 'Actions', path: '/bulk-operations', icon: UploadCloud, moduleCode: 'STUDENT_REGISTRATION' },
+    { id: 'portal', name: 'Student Attendance Portal', category: 'Navigation', path: '/portal', icon: GraduationCap, moduleCode: 'STUDENT_PORTAL' },
+    { id: 'msg', name: 'Messaging Hub', category: 'Navigation', path: '/messages', icon: Sparkles },
   ];
 
-  // Filter commands by user role and search query
+  // Filter commands by server-backed permissions and search query
   const filteredCommands = commands.filter((c) => {
+    if (c.moduleCode && user && !['Admin', 'Super Admin'].includes(user.role)) {
+      if (!hasPermission(c.moduleCode, c.requiredAction || 'canView')) {
+        return false;
+      }
+    }
     if (c.roleRestriction && user && !c.roleRestriction.includes(user.role)) {
       return false;
     }

@@ -70,11 +70,13 @@ export function useRealtimeMessages() {
             refreshUnreadCount();
             break;
 
-          case 'unread_count':
-            if (typeof data.payload?.unreadCount === 'number') {
-              setUnreadCount(data.payload.unreadCount);
+          case 'unread_count': {
+            const nextUnread = data.payload?.unreadCount ?? (data as any).data?.count;
+            if (typeof nextUnread === 'number') {
+              setUnreadCount(nextUnread);
             }
             break;
+          }
 
           case 'message_read':
             queryClient.invalidateQueries({ queryKey: ['messages-inbox'] });

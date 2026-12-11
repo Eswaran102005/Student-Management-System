@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { prisma } from '../prisma';
 import { hashToken } from '../utils/crypto';
 import { hashPassword } from '../utils/password';
+import { invalidateCache } from '../config/redis';
 import {
   sendStaffInvitationEmail,
   sendPasswordResetEmail,
@@ -164,7 +165,7 @@ export async function listUsers(req: Request, res: Response, next: NextFunction)
       }),
       prisma.user.count(),
       prisma.user.count({ where: { status: 'ACTIVE' } }),
-      prisma.user.count({ where: { status: { in: ['SUSPENDED', 'DEACTIVATED'] } } }),
+      prisma.user.count({ where: { status: { in: ['SUSPENDED', 'DEACTIVATED', 'INACTIVE'] } } }),
       prisma.user.count({ where: { status: 'INVITATION_PENDING' } }),
     ]);
 
@@ -416,6 +417,7 @@ export async function createUserOrInvite(req: Request, res: Response, next: Next
             fullName: body.fullName,
             gender: body.gender || 'Not Specified',
             contactNo: body.contactNo,
+            parentEmail: normalizedEmail,
             institutionName: 'Apex University',
             courseName: body.department || 'Undergraduate Programme',
             status: 'ACTIVE',
@@ -525,6 +527,7 @@ export async function updateUserStatus(req: Request, res: Response, next: NextFu
     if (status === 'SUSPENDED' || status === 'DEACTIVATED') {
       await prisma.userSession.deleteMany({ where: { userId: id } });
     }
+    await invalidateCache(`user:perm:${id}`);
 
     // Audit Logging
     await prisma.auditLog.create({
@@ -578,13 +581,20 @@ export async function updateUserDetails(req: Request, res: Response, next: NextF
       return res.status(404).json({ success: false, message: 'Target user not found.' });
     }
 
-    // Escalation guard: Cannot change role to Super Admin unless caller is Super Admin
+    // Escalation guard: Non-superadmins cannot alter Super Admin or grant Super Admin/Admin
+    if (targetUser.role?.name === 'Super Admin' && callerRole !== 'Super Admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Forbidden: Only Super Administrators can alter Super Admin accounts.',
+      });
+    }
+
     let newRoleId = undefined;
     if (body.roleName && body.roleName !== targetUser.role?.name) {
-      if (body.roleName === 'Super Admin' && callerRole !== 'Super Admin') {
+      if (['Super Admin', 'Admin'].includes(body.roleName) && callerRole !== 'Super Admin') {
         return res.status(403).json({
           success: false,
-          message: 'Forbidden: Only Super Administrators can grant the Super Admin role.',
+          message: `Forbidden: Only Super Administrators can grant the ${body.roleName} role.`,
         });
       }
       if (id === callerId) {
@@ -609,6 +619,8 @@ export async function updateUserDetails(req: Request, res: Response, next: NextF
       },
       include: { role: true },
     });
+
+    await invalidateCache(`user:perm:${id}`);
 
     // Record audit event
     await prisma.auditLog.create({

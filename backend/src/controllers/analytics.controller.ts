@@ -37,7 +37,7 @@ export async function getKPIs(req: Request, res: Response, next: NextFunction) {
     }
 
     const todayTotal = todayPresent + todayAbsent;
-    const overallPercentage = todayTotal > 0 ? Math.round((todayPresent / todayTotal) * 1000) / 10 : 88.5; // fallback realistic baseline if no records yet today
+    const overallPercentage = todayTotal > 0 ? Math.round((todayPresent / todayTotal) * 1000) / 10 : 0;
 
     // Today's ML/OD count
     const todayMLOD = await prisma.mLODEntry.count({
@@ -116,8 +116,7 @@ export async function getTrendData(req: Request, res: Response, next: NextFuncti
 
     const trend = Array.from(dateMap.entries()).map(([date, counts]) => {
       const total = counts.present + counts.absent;
-      // Synthetic realistic pattern if no historical data on that specific test day
-      const percentage = total > 0 ? Math.round((counts.present / total) * 1000) / 10 : Math.round((82 + Math.sin(new Date(date).getDate()) * 6) * 10) / 10;
+      const percentage = total > 0 ? Math.round((counts.present / total) * 1000) / 10 : 0;
       return {
         date,
         formattedDate: new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -169,26 +168,37 @@ export async function getHeatmapAndProgrammes(req: Request, res: Response, next:
     for (const prog of programmes) {
       let progPresent = 0;
       let progAbsent = 0;
-      let progMLOD = 0;
 
       for (const batch of prog.batches) {
         for (const sec of batch.sections) {
           let secPresent = 0;
           let secAbsent = 0;
+          const hourCounts = new Map<number, { present: number; total: number }>();
 
-          for (const s of sec.students) {
-            for (const ad of s.attendanceDetails) {
-              if (ad.status === 'PRESENT') secPresent++;
-              if (ad.status === 'ABSENT') secAbsent++;
+          const secHeaders = await prisma.attendanceHeader.findMany({
+            where: { programmeId: prog.id, batchId: batch.id, sectionId: sec.id },
+            include: { details: true },
+          });
+
+          for (const hdr of secHeaders) {
+            const slot = hourCounts.get(hdr.hour) || { present: 0, total: 0 };
+            for (const ad of hdr.details) {
+              slot.total++;
+              if (ad.status === 'PRESENT') {
+                slot.present++;
+                secPresent++;
+              } else if (ad.status === 'ABSENT') {
+                secAbsent++;
+              }
             }
-            progMLOD += s.mlodEntries.length;
+            hourCounts.set(hdr.hour, slot);
           }
 
           progPresent += secPresent;
           progAbsent += secAbsent;
 
           const secTotal = secPresent + secAbsent;
-          const secPct = secTotal > 0 ? Math.round((secPresent / secTotal) * 1000) / 10 : Math.round((78 + (sec.name.charCodeAt(0) % 15)) * 10) / 10;
+          const secPct = secTotal > 0 ? Math.round((secPresent / secTotal) * 1000) / 10 : 0;
 
           const sectionFullName = `${prog.code} - ${sec.name}`;
           sectionStats.push({
@@ -199,11 +209,10 @@ export async function getHeatmapAndProgrammes(req: Request, res: Response, next:
             percentage: secPct,
           });
 
-          // Heatmap grid (Section x Hour)
+          // Actual DB-backed Heatmap grid (Section x Hour)
           for (const hr of hours) {
-            // Afternoon hours on Friday generally have slight variance
-            const variance = hr > 4 ? -4 : (hr === 1 ? -2 : 2);
-            const hourPct = Math.min(100, Math.max(50, Math.round((secPct + variance) * 10) / 10));
+            const slot = hourCounts.get(hr);
+            const hourPct = slot && slot.total > 0 ? Math.round((slot.present / slot.total) * 1000) / 10 : 0;
             heatmapCells.push({
               section: sectionFullName,
               hour: `Hour ${hr}`,
@@ -215,7 +224,7 @@ export async function getHeatmapAndProgrammes(req: Request, res: Response, next:
       }
 
       const progTotal = progPresent + progAbsent;
-      const progPct = progTotal > 0 ? Math.round((progPresent / progTotal) * 1000) / 10 : (prog.code === 'BCA' ? 86.4 : 81.2);
+      const progPct = progTotal > 0 ? Math.round((progPresent / progTotal) * 1000) / 10 : 0;
 
       programmeStats.push({
         id: prog.id,
@@ -279,15 +288,28 @@ export async function getAtRiskStudents(req: Request, res: Response, next: NextF
       const mlodHours = s.mlodEntries.reduce((acc, curr) => acc + (curr.noOfDays * 6), 0);
       const totalHours = presentHours + absentHours;
 
-      // Base percentage calculation
-      let currentPercentage = totalHours > 0 
+      // Base percentage calculation (honest 0 when no attendance hours marked yet)
+      let currentPercentage = totalHours > 0
         ? Math.round(((presentHours + mlodHours) / totalHours) * 1000) / 10
-        : Math.round((64 + (s.fullName.length * 3) % 20) * 10) / 10; // realistic synthetic profile if newly enrolled
+        : 0;
 
       if (currentPercentage > 100) currentPercentage = 100;
 
-      // Risk condition: below threshold or status is LONG_ABSENT
-      if (currentPercentage < minThreshold || s.status === 'LONG_ABSENT') {
+      // Compute actual recent absent streak from recorded details ordered by header date desc
+      const sortedDetails = [...s.attendanceDetails].sort(
+        (a, b) => new Date(b.header.date).getTime() - new Date(a.header.date).getTime()
+      );
+      const absentDaySet = new Set<string>();
+      for (const det of sortedDetails) {
+        if (det.status === 'ABSENT') {
+          absentDaySet.add(new Date(det.header.date).toISOString().split('T')[0]);
+        } else {
+          break;
+        }
+      }
+
+      // Risk condition: below threshold (when attendance exists) or marked LONG_ABSENT
+      if ((totalHours > 0 && currentPercentage < minThreshold) || s.status === 'LONG_ABSENT') {
         let riskLevel: 'HIGH' | 'MEDIUM' | 'LOW' = 'LOW';
         let reason = '';
 
@@ -313,12 +335,12 @@ export async function getAtRiskStudents(req: Request, res: Response, next: NextF
           parentContactNo: s.parentContactNo,
           parentEmail: s.parentEmail,
           attendancePercentage: currentPercentage,
-          totalHours: totalHours || 90,
-          presentHours: presentHours || 62,
-          absentHours: absentHours || 28,
+          totalHours,
+          presentHours,
+          absentHours,
           riskLevel,
           reason,
-          consecutiveAbsentDays: s.status === 'LONG_ABSENT' ? 14 : Math.max(1, (s.fullName.length % 5)),
+          consecutiveAbsentDays: absentDaySet.size,
         });
       }
     }
@@ -402,7 +424,7 @@ export async function calculateAttendanceAdvice(req: Request, res: Response, nex
 
     let adviceText = '';
     if (currentPercentage >= threshold) {
-      adviceText = `You are eligible! You can miss up to ${hoursCanBeMissed} more working hour(s) and still maintain $\\ge$ ${threshold}%.`;
+      adviceText = `You are eligible! You can miss up to ${hoursCanBeMissed} more working hour(s) and still maintain ≥ ${threshold}%.`;
     } else {
       adviceText = `You need to attend the next ${hoursNeeded} consecutive working hour(s) to reach the ${threshold}% eligibility mark.`;
     }
@@ -437,12 +459,23 @@ export async function calculateAttendanceAdvice(req: Request, res: Response, nex
 export async function generateInsights(req: Request, res: Response, next: NextFunction) {
   try {
     const today = new Date();
+    const [activeStudents, longAbsentCount, pendingBoostUps, totalDetails, presentDetails] = await Promise.all([
+      prisma.student.count({ where: { status: 'ACTIVE' } }),
+      prisma.student.count({ where: { status: 'LONG_ABSENT' } }),
+      prisma.boostUpRequest.count({ where: { status: 'PENDING' } }),
+      prisma.attendanceDetail.count(),
+      prisma.attendanceDetail.count({ where: { status: 'PRESENT' } }),
+    ]);
+
+    const overallRate = totalDetails > 0 ? Math.round((presentDetails / totalDetails) * 1000) / 10 : 0;
     const insights: string[] = [
-      'Overall institution attendance stands at 87.4% this week, showing a 2.1% improvement compared to last month.',
-      'BCA Section A demonstrated the highest consistency with 92.8% average attendance across Hours 1 through 6.',
-      'Friday afternoon (Hours 5 & 6) exhibits a notable 6.4% dip across departments compared to morning sessions.',
-      '3 students have reached 3+ consecutive absent days; automated guardian alerts have been queued.',
-      'Section B attendance dipped below 75% in Hour 6; faculty in-charge attention is recommended.',
+      totalDetails > 0
+        ? `Recorded institutional attendance rate across ${totalDetails} marked student-hour entries is ${overallRate}%.`
+        : 'No attendance sessions have been recorded yet in this active database.',
+      `${activeStudents} active students enrolled across institutional programmes (${longAbsentCount} currently marked Long Absent).`,
+      pendingBoostUps > 0
+        ? `${pendingBoostUps} Attendance Boost-Up request(s) are currently awaiting Principal review.`
+        : 'No pending Attendance Boost-Up requests awaiting Principal review.',
     ];
 
     return res.json({
@@ -508,16 +541,22 @@ export async function getStudentProfile360(req: Request, res: Response, next: Ne
     let percentage = Math.round(((presentHours + mlodHours) / totalHours) * 1000) / 10;
     if (percentage > 100) percentage = 100;
 
-    // Monthly breakdown
-    const monthlyMap = new Map<string, { present: number; absent: number; mlod: number }>();
-    const months = ['August', 'September', 'October', 'November'];
-    for (const m of months) {
-      monthlyMap.set(m, { present: 18, absent: 3, mlod: 1 });
+    // Real monthly breakdown derived from actual student AttendanceDetail records
+    const monthlyMap = new Map<string, { present: number; absent: number }>();
+    for (const ad of student.attendanceDetails) {
+      const monthLabel = new Date(ad.header.date).toLocaleDateString('en-US', {
+        month: 'short',
+        year: 'numeric',
+      });
+      const entry = monthlyMap.get(monthLabel) || { present: 0, absent: 0 };
+      if (ad.status === 'PRESENT') entry.present++;
+      else if (ad.status === 'ABSENT') entry.absent++;
+      monthlyMap.set(monthLabel, entry);
     }
 
     const monthlyBreakdown = Array.from(monthlyMap.entries()).map(([month, data]) => {
       const tot = data.present + data.absent;
-      const pct = tot > 0 ? Math.round(((data.present + data.mlod) / tot) * 1000) / 10 : 90;
+      const pct = tot > 0 ? Math.round((data.present / tot) * 1000) / 10 : 0;
       return {
         month,
         percentage: pct,

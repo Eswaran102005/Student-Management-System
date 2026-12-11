@@ -17,6 +17,7 @@ import {
   createWorkingDaySplit,
   listCourseCalendarConfigs,
   upsertCourseCalendarConfig,
+  listDayOrders,
 } from '../controllers/calendar.controller';
 import { authenticateToken } from '../middlewares/auth';
 import { requirePermission } from '../middlewares/rbac';
@@ -57,7 +58,8 @@ router.post('/working-day-splits', requirePermission('CALENDAR', 'create'), crea
 router.get('/course-configs', requirePermission('CALENDAR', 'view'), listCourseCalendarConfigs);
 router.post('/course-configs', requirePermission('CALENDAR', 'create'), upsertCourseCalendarConfig);
 
-// Day Order Generator
+// Day Order Generator & Allocations
+router.get('/day-orders', requirePermission('CALENDAR', 'view'), listDayOrders);
 router.post('/generate-day-orders', requirePermission('CALENDAR', 'create'), generateDayOrders);
 
 export default router;

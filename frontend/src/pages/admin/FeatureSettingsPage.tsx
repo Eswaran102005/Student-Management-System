@@ -111,7 +111,14 @@ export const FeatureSettingsPage: React.FC = () => {
       {/* Feature Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {settings.map((feature: any) => {
-          const config = feature.configJson ? JSON.parse(feature.configJson) : null;
+          let config: any = null;
+          if (feature.configJson) {
+            try {
+              config = JSON.parse(feature.configJson);
+            } catch {
+              config = { raw: feature.configJson };
+            }
+          }
 
           return (
             <div

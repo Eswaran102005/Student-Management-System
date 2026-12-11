@@ -2,6 +2,17 @@ import PDFDocument from 'pdfkit';
 import ExcelJS from 'exceljs';
 import { Response } from 'express';
 
+function toExcelColumn(colIndex: number): string {
+  let dividend = Math.max(1, colIndex);
+  let colName = '';
+  while (dividend > 0) {
+    const modulo = (dividend - 1) % 26;
+    colName = String.fromCharCode(65 + modulo) + colName;
+    dividend = Math.floor((dividend - modulo) / 26);
+  }
+  return colName;
+}
+
 // ----------------------------------------------------
 // EXCEL EXPORTER
 // ----------------------------------------------------
@@ -17,9 +28,10 @@ export async function exportToExcel(
   workbook.created = new Date();
 
   const worksheet = workbook.addWorksheet(title.slice(0, 30));
+  const lastCol = toExcelColumn(Math.max(columns.length, 4));
 
   // Institution Header Rows
-  worksheet.mergeCells('A1', `${String.fromCharCode(64 + Math.max(columns.length, 4))}1`);
+  worksheet.mergeCells('A1', `${lastCol}1`);
   const titleCell = worksheet.getCell('A1');
   titleCell.value = 'APEX INSTITUTE OF TECHNOLOGY & SCIENCE';
   titleCell.font = { name: 'Arial', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
@@ -27,7 +39,7 @@ export async function exportToExcel(
   titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
   worksheet.getRow(1).height = 30;
 
-  worksheet.mergeCells('A2', `${String.fromCharCode(64 + Math.max(columns.length, 4))}2`);
+  worksheet.mergeCells('A2', `${lastCol}2`);
   const subTitleCell = worksheet.getCell('A2');
   subTitleCell.value = `${title} • Generated on ${new Date().toLocaleDateString()}`;
   subTitleCell.font = { name: 'Arial', size: 10, italic: true };

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import {
@@ -210,7 +211,7 @@ export const StudentRegistrationPage: React.FC = () => {
   // Update status mutation
   const statusMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const res = await api.patch(`/students/${id}/status`, { status });
+      const res = await api.put(`/students/${id}/status`, { status });
       return res.data;
     },
     onSuccess: (data) => {
@@ -310,13 +311,13 @@ export const StudentRegistrationPage: React.FC = () => {
             <option value="LONG_ABSENT">Long Absent</option>
             <option value="DISCONTINUED">Discontinued</option>
           </select>
-          <a
-            href={`/students/profile-360/${s.id}`}
+          <Link
+            to={`/students/profile-360/${s.id}`}
             className="p-1 text-[#81747A] hover:text-[#800021] dark:hover:text-[#f0abb9] transition-colors"
             title="View Student 360"
           >
             <ExternalLink className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
       ),
     },
@@ -388,6 +389,37 @@ export const StudentRegistrationPage: React.FC = () => {
                   {filterCascade?.programmes?.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.code}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={filterBatch}
+                  disabled={!filterProg}
+                  onChange={(e) => {
+                    setFilterBatch(e.target.value);
+                    setFilterSec('');
+                  }}
+                  className="py-2 px-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#140D11] text-xs font-bold text-[#292126] dark:text-white disabled:opacity-50"
+                >
+                  <option value="">All Batches</option>
+                  {filterCascade?.batches?.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={filterSec}
+                  disabled={!filterBatch}
+                  onChange={(e) => setFilterSec(e.target.value)}
+                  className="py-2 px-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#140D11] text-xs font-bold text-[#292126] dark:text-white disabled:opacity-50"
+                >
+                  <option value="">All Sections</option>
+                  {filterCascade?.sections?.map((sec) => (
+                    <option key={sec.id} value={sec.id}>
+                      Section {sec.name}
                     </option>
                   ))}
                 </select>

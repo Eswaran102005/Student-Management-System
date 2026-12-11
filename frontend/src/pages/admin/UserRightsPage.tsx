@@ -353,6 +353,14 @@ export const UserRightsPage: React.FC = () => {
               <Plus className="w-3.5 h-3.5" />
               <span>Add Role</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setIsAddModuleOpen(true)}
+              className="px-3.5 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-xs font-bold text-[#81747A] dark:text-[#c7b9c1] hover:text-[#800021] dark:hover:text-[#f0abb9] hover:border-[#800021] flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Add Module</span>
+            </button>
           </div>
         }
       />

@@ -6,16 +6,33 @@ import { hashPassword } from '../utils/password';
 // ----------------------------------------------------
 // SEQUENTIAL REGISTER NUMBER GENERATOR
 // ----------------------------------------------------
-export async function generateSequentialRegNo(programmeId: string, batchId: string, sectionId: string) {
+export async function validateAcademicHierarchy(programmeId: string, batchId: string, sectionId: string) {
   const [programme, batch, section] = await Promise.all([
     prisma.programme.findUnique({ where: { id: programmeId } }),
     prisma.batch.findUnique({ where: { id: batchId } }),
     prisma.section.findUnique({ where: { id: sectionId } }),
   ]);
 
-  if (!programme || !batch || !section) {
-    throw new Error('Invalid Programme, Batch, or Section');
+  if (!programme || !programme.isActive) {
+    throw Object.assign(new Error('Selected Programme does not exist or is inactive'), { status: 400 });
   }
+  if (!batch || !batch.isActive || batch.programmeId !== programmeId) {
+    throw Object.assign(new Error('Selected Batch is inactive or does not belong to the selected Programme'), { status: 400 });
+  }
+  if (!section || !section.isActive || section.batchId !== batchId) {
+    throw Object.assign(new Error('Selected Section is inactive or does not belong to the selected Batch'), { status: 400 });
+  }
+
+  return { programme, batch, section };
+}
+
+export async function generateSequentialRegNoBatch(
+  programmeId: string,
+  batchId: string,
+  sectionId: string,
+  count: number = 1
+): Promise<string[]> {
+  const { programme, batch, section } = await validateAcademicHierarchy(programmeId, batchId, sectionId);
 
   // Extract clean code identifiers
   const progCode = programme.code.replace(/[^A-Za-z0-9]/g, '');
@@ -26,28 +43,36 @@ export async function generateSequentialRegNo(programmeId: string, batchId: stri
 
   const prefix = `${progCode}-${batchYear}-${secCode}`;
 
-  // Find highest existing registration number with this prefix
-  const lastStudent = await prisma.student.findFirst({
+  // Numeric max scan avoids lexicographic wraparound beyond 9999
+  const existingStudents = await prisma.student.findMany({
     where: {
       programmeId,
       batchId,
       sectionId,
-      registerNo: { startsWith: prefix },
+      registerNo: { startsWith: `${prefix}-` },
     },
-    orderBy: { registerNo: 'desc' },
+    select: { registerNo: true },
   });
 
-  let nextSeq = 1;
-  if (lastStudent && lastStudent.registerNo) {
-    const parts = lastStudent.registerNo.split('-');
-    const lastNum = parseInt(parts[parts.length - 1], 10);
-    if (!isNaN(lastNum)) {
-      nextSeq = lastNum + 1;
+  let maxSeq = 0;
+  for (const s of existingStudents) {
+    const tail = s.registerNo.slice(prefix.length + 1);
+    if (/^\d+$/.test(tail)) {
+      const parsed = parseInt(tail, 10);
+      if (parsed > maxSeq) maxSeq = parsed;
     }
   }
 
-  const formattedSeq = String(nextSeq).padStart(4, '0');
-  return `${prefix}-${formattedSeq}`;
+  const results: string[] = [];
+  for (let i = 1; i <= count; i++) {
+    results.push(`${prefix}-${String(maxSeq + i).padStart(4, '0')}`);
+  }
+  return results;
+}
+
+export async function generateSequentialRegNo(programmeId: string, batchId: string, sectionId: string) {
+  const [regNo] = await generateSequentialRegNoBatch(programmeId, batchId, sectionId, 1);
+  return regNo;
 }
 
 export async function getNextRegNoPreview(req: Request, res: Response, next: NextFunction) {
@@ -100,6 +125,9 @@ export async function createStudent(req: Request, res: Response, next: NextFunct
   try {
     const data = studentSchema.parse(req.body);
 
+    // Validate parent-child academic hierarchy even if manual registerNo is supplied
+    await validateAcademicHierarchy(data.programmeId, data.batchId, data.sectionId);
+
     // Check duplicate Application ID
     const existingApp = await prisma.student.findUnique({
       where: { applicationId: data.applicationId },
@@ -109,8 +137,8 @@ export async function createStudent(req: Request, res: Response, next: NextFunct
     }
 
     // Auto-generate Register Number if not provided
-    let regNo = data.registerNo;
-    if (!regNo || regNo.trim() === '') {
+    let regNo = data.registerNo?.trim();
+    if (!regNo) {
       regNo = await generateSequentialRegNo(data.programmeId, data.batchId, data.sectionId);
     }
 
@@ -300,6 +328,24 @@ export async function updateStudentStatus(req: Request, res: Response, next: Nex
       where: { id },
       data: { status },
     });
+
+    // Synchronize linked student portal login account status when present
+    if (student.parentEmail) {
+      const targetUserStatus = status === 'ACTIVE' ? 'ACTIVE' : 'SUSPENDED';
+      const linkedUser = await prisma.user.findUnique({
+        where: { email: student.parentEmail.toLowerCase() },
+        include: { role: true },
+      });
+      if (linkedUser && linkedUser.role?.name === 'Student') {
+        await prisma.user.update({
+          where: { id: linkedUser.id },
+          data: { status: targetUserStatus },
+        });
+        if (targetUserStatus !== 'ACTIVE') {
+          await prisma.userSession.deleteMany({ where: { userId: linkedUser.id } });
+        }
+      }
+    }
 
     return res.json({ success: true, message: 'Student status updated', data: student });
   } catch (err) {

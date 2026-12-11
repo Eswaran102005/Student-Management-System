@@ -96,6 +96,10 @@ export function DataTable<T extends Record<string, any>>({
   );
   const [showColMenu, setShowColMenu] = useState(false);
 
+  React.useEffect(() => {
+    setVisibleColumns(new Set(columns.map((c, i) => getColKey(c, i))));
+  }, [columns]);
+
   // Row Key Extractor
   const getRowKey = (row: T, index: number): string => {
     if (typeof keyField === 'function') return keyField(row);
@@ -132,9 +136,11 @@ export function DataTable<T extends Record<string, any>>({
   const sortedData = useMemo(() => {
     if (!sortKey) return filteredData;
 
+    const sortCol = columns.find((c, i) => getColKey(c, i) === sortKey || (c.accessorKey || c.key || c.id) === sortKey);
+
     return [...filteredData].sort((a, b) => {
-      const aVal = a[sortKey];
-      const bVal = b[sortKey];
+      const aVal = sortCol?.accessorFn ? sortCol.accessorFn(a) : a[sortKey];
+      const bVal = sortCol?.accessorFn ? sortCol.accessorFn(b) : b[sortKey];
 
       if (aVal === bVal) return 0;
       if (aVal === null || aVal === undefined) return 1;
@@ -143,10 +149,17 @@ export function DataTable<T extends Record<string, any>>({
       const compare = String(aVal).localeCompare(String(bVal), undefined, { numeric: true });
       return sortDirection === 'asc' ? compare : -compare;
     });
-  }, [filteredData, sortKey, sortDirection]);
+  }, [filteredData, sortKey, sortDirection, columns]);
 
   // Paginated Slices
   const totalPages = Math.ceil(sortedData.length / pageSize) || 1;
+
+  React.useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return sortedData.slice(start, start + pageSize);
@@ -168,14 +181,16 @@ export function DataTable<T extends Record<string, any>>({
 
   // Selection Handlers
   const toggleSelectAll = () => {
-    if (selectedKeys.size === paginatedData.length && paginatedData.length > 0) {
-      setSelectedKeys(new Set());
-      onSelectionChange?.([]);
+    const pageKeys = paginatedData.map((r, i) => getRowKey(r, i));
+    const allPageSelected = pageKeys.length > 0 && pageKeys.every((k) => selectedKeys.has(k));
+    const newSet = new Set(selectedKeys);
+    if (allPageSelected) {
+      pageKeys.forEach((k) => newSet.delete(k));
     } else {
-      const newKeys = new Set(paginatedData.map((r, i) => getRowKey(r, i)));
-      setSelectedKeys(newKeys);
-      onSelectionChange?.(paginatedData);
+      pageKeys.forEach((k) => newSet.add(k));
     }
+    setSelectedKeys(newSet);
+    onSelectionChange?.(data.filter((r, i) => newSet.has(getRowKey(r, i))));
   };
 
   const toggleSelectRow = (row: T, index: number) => {

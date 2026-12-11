@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { prisma } from '../prisma';
+import { generateSequentialRegNoBatch, validateAcademicHierarchy } from './student.controller';
 
 // ----------------------------------------------------
 // 1. BULK STUDENT IMPORT
@@ -37,6 +38,8 @@ export async function previewStudentImport(req: Request, res: Response, next: Ne
       });
     }
 
+    await validateAcademicHierarchy(String(programmeId), String(batchId), String(sectionId));
+
     const validRows: any[] = [];
     const invalidRows: any[] = [];
 
@@ -45,6 +48,7 @@ export async function previewStudentImport(req: Request, res: Response, next: Ne
       select: { applicationId: true },
     });
     const existingAppIds = new Set(existingStudents.map((s) => s.applicationId));
+    const batchAppIds = new Set<string>();
 
     rows.forEach((row: any, index: number) => {
       const parsed = rowSchema.safeParse(row);
@@ -60,7 +64,14 @@ export async function previewStudentImport(req: Request, res: Response, next: Ne
           data: row,
           errors: [`applicationId '${parsed.data.applicationId}' already exists in database`],
         });
+      } else if (batchAppIds.has(parsed.data.applicationId)) {
+        invalidRows.push({
+          rowNumber: index + 1,
+          data: row,
+          errors: [`applicationId '${parsed.data.applicationId}' is duplicated within this upload`],
+        });
       } else {
+        batchAppIds.add(parsed.data.applicationId);
         validRows.push({
           rowNumber: index + 1,
           ...parsed.data,
@@ -94,55 +105,41 @@ export async function confirmStudentImport(req: Request, res: Response, next: Ne
       });
     }
 
-    const prog = await prisma.programme.findUnique({ where: { id: programmeId } });
-    const batch = await prisma.batch.findUnique({ where: { id: batchId } });
-    const section = await prisma.section.findUnique({ where: { id: sectionId } });
+    const { programme: prog } = await validateAcademicHierarchy(
+      String(programmeId),
+      String(batchId),
+      String(sectionId)
+    );
 
-    if (!prog || !batch || !section) {
-      return res.status(404).json({ success: false, message: 'Programme, Batch, or Section not found' });
-    }
+    const registerNumbers = await generateSequentialRegNoBatch(
+      String(programmeId),
+      String(batchId),
+      String(sectionId),
+      validRows.length
+    );
 
-    // Determine starting sequence number
-    const highestStudent = await prisma.student.findFirst({
-      where: { programmeId, batchId, sectionId },
-      orderBy: { registerNo: 'desc' },
-    });
-
-    let currentSeq = 1;
-    if (highestStudent) {
-      const parts = highestStudent.registerNo.split('-');
-      const lastSeq = parseInt(parts[parts.length - 1], 10);
-      if (!isNaN(lastSeq)) currentSeq = lastSeq + 1;
-    }
-
-    const createdStudents: any[] = [];
-
-    for (const row of validRows) {
-      const seqStr = String(currentSeq).padStart(4, '0');
-      const registerNo = `${prog.code}-${batch.name}-${section.name}-${seqStr}`;
-      currentSeq++;
-
-      const student = await prisma.student.create({
-        data: {
-          applicationId: row.applicationId,
-          registerNo,
-          fullName: row.fullName,
-          gender: row.gender,
-          contactNo: row.contactNo,
-          parentEmail: row.parentEmail || null,
-          parentContactNo: row.parentContactNo || null,
-          institutionName: row.institutionName || 'Apex College of Higher Education',
-          courseName: row.courseName || prog.name,
-          schoolLastStudied: row.schoolLastStudied || null,
-          status: 'ACTIVE',
-          programmeId,
-          batchId,
-          sectionId,
-        },
-      });
-
-      createdStudents.push(student);
-    }
+    const createdStudents = await prisma.$transaction(
+      validRows.map((row: any, idx: number) =>
+        prisma.student.create({
+          data: {
+            applicationId: row.applicationId,
+            registerNo: registerNumbers[idx],
+            fullName: row.fullName,
+            gender: row.gender,
+            contactNo: row.contactNo,
+            parentEmail: row.parentEmail || null,
+            parentContactNo: row.parentContactNo || null,
+            institutionName: row.institutionName || 'Apex College of Higher Education',
+            courseName: row.courseName || prog.name,
+            schoolLastStudied: row.schoolLastStudied || null,
+            status: 'ACTIVE',
+            programmeId: String(programmeId),
+            batchId: String(batchId),
+            sectionId: String(sectionId),
+          },
+        })
+      )
+    );
 
     return res.status(201).json({
       success: true,
@@ -194,6 +191,17 @@ export async function executePromotion(req: Request, res: Response, next: NextFu
       return res.status(400).json({
         success: false,
         message: 'studentIds array, targetBatchId, and targetSectionId are required',
+      });
+    }
+
+    const targetSection = await prisma.section.findUnique({
+      where: { id: String(targetSectionId) },
+      include: { batch: true },
+    });
+    if (!targetSection || targetSection.batchId !== String(targetBatchId)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Target Section does not belong to the selected target Batch',
       });
     }
 

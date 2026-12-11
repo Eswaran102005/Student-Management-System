@@ -29,12 +29,19 @@ export const NotificationPanel: React.FC = () => {
   const fetchNotifications = async () => {
     try {
       const res = await api.get('/notifications/inbox');
-      if (res.data.success) {
-        setNotifications(res.data.data);
-        setUnreadCount(res.data.data.filter((n: InAppNotification) => !n.isRead).length);
+      if (res.data?.success) {
+        const list: InAppNotification[] = Array.isArray(res.data.data)
+          ? res.data.data
+          : res.data.data?.notifications || [];
+        setNotifications(list);
+        setUnreadCount(
+          typeof res.data.data?.unreadCount === 'number'
+            ? res.data.data.unreadCount
+            : list.filter((n) => !n.isRead).length
+        );
       }
     } catch {
-      // Graceful fallback for demo
+      // Keep existing state silently on transient network errors
     }
   };
 
@@ -46,28 +53,23 @@ export const NotificationPanel: React.FC = () => {
 
   const markAsRead = async (id: string) => {
     try {
-      await api.patch(`/notifications/${id}/read`);
+      await api.patch(`/notifications/inbox/${id}/read`);
       setNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
       );
       setUnreadCount((prev) => Math.max(0, prev - 1));
     } catch {
-      // Fallback local update
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-      );
-      setUnreadCount((prev) => Math.max(0, prev - 1));
+      // Ignore transient error
     }
   };
 
   const markAllAsRead = async () => {
     try {
-      await api.patch('/notifications/read-all');
+      await api.post('/notifications/inbox/read-all');
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch {
-      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
-      setUnreadCount(0);
+      // Ignore transient error
     }
   };
 

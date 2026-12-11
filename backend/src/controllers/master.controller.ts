@@ -36,12 +36,16 @@ export async function listAcademicYears(req: Request, res: Response, next: NextF
 export async function createAcademicYear(req: Request, res: Response, next: NextFunction) {
   try {
     const data = academicYearSchema.parse(req.body);
+    if (data.endDate <= data.startDate) {
+      return res.status(400).json({ success: false, message: 'End date must be after start date' });
+    }
     const existing = await prisma.academicYear.findUnique({ where: { name: data.name } });
     if (existing) {
       return res.status(400).json({ success: false, message: 'Academic Year already exists' });
     }
 
     const year = await prisma.academicYear.create({ data });
+    await masterRepository.invalidateSemesterCache();
     return res.status(201).json({ success: true, message: 'Academic Year created successfully', data: year });
   } catch (err) {
     next(err);
@@ -52,13 +56,33 @@ export async function updateAcademicYear(req: Request, res: Response, next: Next
   try {
     const { id } = req.params;
     const { name, startDate, endDate, isActive } = req.body;
+    const existingYear = await prisma.academicYear.findUnique({ where: { id } });
+    if (!existingYear) {
+      return res.status(404).json({ success: false, message: 'Academic Year not found' });
+    }
+
     const data: any = {};
-    if (name) data.name = name;
+    if (name !== undefined && String(name).trim()) {
+      const trimmed = String(name).trim();
+      if (trimmed !== existingYear.name) {
+        const dup = await prisma.academicYear.findUnique({ where: { name: trimmed } });
+        if (dup) {
+          return res.status(400).json({ success: false, message: 'Academic Year name already exists' });
+        }
+      }
+      data.name = trimmed;
+    }
     if (startDate) data.startDate = new Date(startDate);
     if (endDate) data.endDate = new Date(endDate);
-    if (isActive !== undefined) data.isActive = isActive;
+    const effectiveStart = data.startDate || existingYear.startDate;
+    const effectiveEnd = data.endDate || existingYear.endDate;
+    if (effectiveEnd <= effectiveStart) {
+      return res.status(400).json({ success: false, message: 'End date must be after start date' });
+    }
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
 
     const year = await prisma.academicYear.update({ where: { id }, data });
+    await masterRepository.invalidateSemesterCache();
     return res.json({ success: true, message: 'Academic Year updated successfully', data: year });
   } catch (err) {
     next(err);
@@ -109,6 +133,7 @@ export async function createProgramme(req: Request, res: Response, next: NextFun
     }
 
     const prog = await prisma.programme.create({ data });
+    await masterRepository.invalidateProgrammeCache();
     return res.status(201).json({ success: true, message: 'Programme created successfully', data: prog });
   } catch (err) {
     next(err);
@@ -118,13 +143,29 @@ export async function createProgramme(req: Request, res: Response, next: NextFun
 export async function updateProgramme(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
-    const { name, department, isActive } = req.body;
+    const { code, name, department, isActive } = req.body;
+    const existingProg = await prisma.programme.findUnique({ where: { id } });
+    if (!existingProg) {
+      return res.status(404).json({ success: false, message: 'Programme not found' });
+    }
+
     const data: any = {};
-    if (name) data.name = name;
-    if (department !== undefined) data.department = department;
-    if (isActive !== undefined) data.isActive = isActive;
+    if (code !== undefined && String(code).trim()) {
+      const normalizedCode = String(code).trim().toUpperCase();
+      if (normalizedCode !== existingProg.code) {
+        const dup = await prisma.programme.findUnique({ where: { code: normalizedCode } });
+        if (dup) {
+          return res.status(400).json({ success: false, message: 'Programme code already exists' });
+        }
+      }
+      data.code = normalizedCode;
+    }
+    if (name !== undefined && String(name).trim()) data.name = String(name).trim();
+    if (department !== undefined) data.department = department ? String(department).trim() : null;
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
 
     const prog = await prisma.programme.update({ where: { id }, data });
+    await masterRepository.invalidateProgrammeCache();
     return res.json({ success: true, message: 'Programme updated successfully', data: prog });
   } catch (err) {
     next(err);
@@ -165,6 +206,10 @@ export async function listBatches(req: Request, res: Response, next: NextFunctio
 export async function createBatch(req: Request, res: Response, next: NextFunction) {
   try {
     const data = batchSchema.parse(req.body);
+    const parentProg = await prisma.programme.findUnique({ where: { id: data.programmeId } });
+    if (!parentProg || !parentProg.isActive) {
+      return res.status(400).json({ success: false, message: 'Selected Programme does not exist or is inactive' });
+    }
     const existing = await prisma.batch.findUnique({
       where: {
         programmeId_name: {
@@ -181,6 +226,7 @@ export async function createBatch(req: Request, res: Response, next: NextFunctio
       data,
       include: { programme: true },
     });
+    await masterRepository.invalidateBatchCache(data.programmeId);
     return res.status(201).json({ success: true, message: 'Batch created successfully', data: batch });
   } catch (err) {
     next(err);
@@ -190,16 +236,42 @@ export async function createBatch(req: Request, res: Response, next: NextFunctio
 export async function updateBatch(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
-    const { name, isActive } = req.body;
-    const data: any = {};
-    if (name) data.name = name;
-    if (isActive !== undefined) data.isActive = isActive;
+    const { name, programmeId, isActive } = req.body;
+    const existingBatch = await prisma.batch.findUnique({ where: { id } });
+    if (!existingBatch) {
+      return res.status(404).json({ success: false, message: 'Batch not found' });
+    }
+
+    const targetProgrammeId = programmeId || existingBatch.programmeId;
+    if (programmeId && programmeId !== existingBatch.programmeId) {
+      const parentProg = await prisma.programme.findUnique({ where: { id: programmeId } });
+      if (!parentProg) {
+        return res.status(400).json({ success: false, message: 'Selected Programme does not exist' });
+      }
+    }
+
+    const targetName = name !== undefined && String(name).trim() ? String(name).trim() : existingBatch.name;
+    if (targetName !== existingBatch.name || targetProgrammeId !== existingBatch.programmeId) {
+      const dup = await prisma.batch.findUnique({
+        where: { programmeId_name: { programmeId: targetProgrammeId, name: targetName } },
+      });
+      if (dup && dup.id !== id) {
+        return res.status(400).json({ success: false, message: 'Batch already exists for this Programme' });
+      }
+    }
+
+    const data: any = { name: targetName, programmeId: targetProgrammeId };
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
 
     const batch = await prisma.batch.update({
       where: { id },
       data,
       include: { programme: true },
     });
+    await Promise.all([
+      masterRepository.invalidateBatchCache(existingBatch.programmeId),
+      masterRepository.invalidateBatchCache(targetProgrammeId),
+    ]);
     return res.json({ success: true, message: 'Batch updated successfully', data: batch });
   } catch (err) {
     next(err);
@@ -241,6 +313,13 @@ export async function listSemesters(req: Request, res: Response, next: NextFunct
 export async function createSemester(req: Request, res: Response, next: NextFunction) {
   try {
     const data = semesterSchema.parse(req.body);
+    if (data.endDate <= data.startDate) {
+      return res.status(400).json({ success: false, message: 'End date must be after start date' });
+    }
+    const parentYear = await prisma.academicYear.findUnique({ where: { id: data.academicYearId } });
+    if (!parentYear || !parentYear.isActive) {
+      return res.status(400).json({ success: false, message: 'Selected Academic Year does not exist or is inactive' });
+    }
     const existing = await prisma.semester.findUnique({
       where: {
         academicYearId_semesterNumber: {
@@ -260,6 +339,7 @@ export async function createSemester(req: Request, res: Response, next: NextFunc
       data,
       include: { academicYear: true },
     });
+    await masterRepository.invalidateSemesterCache();
     return res.status(201).json({ success: true, message: 'Semester created successfully', data: semester });
   } catch (err) {
     next(err);
@@ -269,18 +349,43 @@ export async function createSemester(req: Request, res: Response, next: NextFunc
 export async function updateSemester(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
-    const { name, startDate, endDate, isActive } = req.body;
-    const data: any = {};
-    if (name) data.name = name;
+    const { academicYearId, semesterNumber, name, startDate, endDate, isActive } = req.body;
+    const existingSem = await prisma.semester.findUnique({ where: { id } });
+    if (!existingSem) {
+      return res.status(404).json({ success: false, message: 'Semester not found' });
+    }
+
+    const targetYearId = academicYearId || existingSem.academicYearId;
+    const targetNum = semesterNumber !== undefined ? Number(semesterNumber) : existingSem.semesterNumber;
+    if (targetYearId !== existingSem.academicYearId || targetNum !== existingSem.semesterNumber) {
+      const dup = await prisma.semester.findUnique({
+        where: { academicYearId_semesterNumber: { academicYearId: targetYearId, semesterNumber: targetNum } },
+      });
+      if (dup && dup.id !== id) {
+        return res.status(400).json({
+          success: false,
+          message: 'This Semester number already exists for the selected Academic Year',
+        });
+      }
+    }
+
+    const data: any = { academicYearId: targetYearId, semesterNumber: targetNum };
+    if (name !== undefined && String(name).trim()) data.name = String(name).trim();
     if (startDate) data.startDate = new Date(startDate);
     if (endDate) data.endDate = new Date(endDate);
-    if (isActive !== undefined) data.isActive = isActive;
+    const effectiveStart = data.startDate || existingSem.startDate;
+    const effectiveEnd = data.endDate || existingSem.endDate;
+    if (effectiveEnd <= effectiveStart) {
+      return res.status(400).json({ success: false, message: 'End date must be after start date' });
+    }
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
 
     const semester = await prisma.semester.update({
       where: { id },
       data,
       include: { academicYear: true },
     });
+    await masterRepository.invalidateSemesterCache();
     return res.json({ success: true, message: 'Semester updated successfully', data: semester });
   } catch (err) {
     next(err);
@@ -325,6 +430,10 @@ export async function listSections(req: Request, res: Response, next: NextFuncti
 export async function createSection(req: Request, res: Response, next: NextFunction) {
   try {
     const data = sectionSchema.parse(req.body);
+    const parentBatch = await prisma.batch.findUnique({ where: { id: data.batchId } });
+    if (!parentBatch || !parentBatch.isActive) {
+      return res.status(400).json({ success: false, message: 'Selected Batch does not exist or is inactive' });
+    }
     const existing = await prisma.section.findUnique({
       where: {
         batchId_name: {
@@ -341,6 +450,7 @@ export async function createSection(req: Request, res: Response, next: NextFunct
       data,
       include: { batch: { include: { programme: true } } },
     });
+    await masterRepository.invalidateSectionCache(data.batchId);
     return res.status(201).json({ success: true, message: 'Section created successfully', data: section });
   } catch (err) {
     next(err);
@@ -350,16 +460,42 @@ export async function createSection(req: Request, res: Response, next: NextFunct
 export async function updateSection(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
-    const { name, isActive } = req.body;
-    const data: any = {};
-    if (name) data.name = name;
-    if (isActive !== undefined) data.isActive = isActive;
+    const { name, batchId, isActive } = req.body;
+    const existingSection = await prisma.section.findUnique({ where: { id } });
+    if (!existingSection) {
+      return res.status(404).json({ success: false, message: 'Section not found' });
+    }
+
+    const targetBatchId = batchId || existingSection.batchId;
+    if (batchId && batchId !== existingSection.batchId) {
+      const parentBatch = await prisma.batch.findUnique({ where: { id: batchId } });
+      if (!parentBatch) {
+        return res.status(400).json({ success: false, message: 'Selected Batch does not exist' });
+      }
+    }
+
+    const targetName = name !== undefined && String(name).trim() ? String(name).trim() : existingSection.name;
+    if (targetName !== existingSection.name || targetBatchId !== existingSection.batchId) {
+      const dup = await prisma.section.findUnique({
+        where: { batchId_name: { batchId: targetBatchId, name: targetName } },
+      });
+      if (dup && dup.id !== id) {
+        return res.status(400).json({ success: false, message: 'Section name already exists for this Batch' });
+      }
+    }
+
+    const data: any = { name: targetName, batchId: targetBatchId };
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
 
     const section = await prisma.section.update({
       where: { id },
       data,
       include: { batch: true },
     });
+    await Promise.all([
+      masterRepository.invalidateSectionCache(existingSection.batchId),
+      masterRepository.invalidateSectionCache(targetBatchId),
+    ]);
     return res.json({ success: true, message: 'Section updated successfully', data: section });
   } catch (err) {
     next(err);
@@ -462,8 +598,8 @@ export async function getCascadingOptions(req: Request, res: Response, next: Nex
         return keywords.some((k) => text.includes(k));
       });
 
-      // Use matched programmes, or fallback to all active programmes so user is never blocked
-      programmes = keywordMatches.length > 0 ? keywordMatches : allActiveProgs;
+      // Use matched programmes honestly without falling back to unrelated departments
+      programmes = keywordMatches;
     }
 
     // 3. Batches

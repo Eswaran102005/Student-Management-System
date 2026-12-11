@@ -71,7 +71,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
   const [error, setError] = useState('');
   const [submittedAppId, setSubmittedAppId] = useState('');
 
-  // 60-second cooldown timer
+  // 30-second OTP resend cooldown timer
   useEffect(() => {
     if (cooldown <= 0) return;
     const timer = setInterval(() => {
@@ -88,7 +88,9 @@ export const StudentSelfRegistrationPage: React.FC = () => {
           setCascading((prev) => ({ ...prev, programmes: res.data.data.programmes || [] }));
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        setError('Unable to load academic programmes. Please refresh and try again.');
+      });
   }, []);
 
   // Cascading batches on programme selection
@@ -100,13 +102,19 @@ export const StudentSelfRegistrationPage: React.FC = () => {
       setCascading((prev) => ({ ...prev, batches: [], sections: [] }));
       return;
     }
-    api.get(`/masters/cascading?programmeId=${progId}`).then((res) => {
-      setCascading((prev) => ({
-        ...prev,
-        batches: res.data?.data?.batches || [],
-        sections: [],
-      }));
-    });
+    api
+      .get(`/masters/cascading?programmeId=${progId}`)
+      .then((res) => {
+        setCascading((prev) => ({
+          ...prev,
+          batches: res.data?.data?.batches || [],
+          sections: [],
+        }));
+      })
+      .catch(() => {
+        setCascading((prev) => ({ ...prev, batches: [], sections: [] }));
+        setError('Unable to load batches for selected programme.');
+      });
   };
 
   // Cascading sections on batch selection
@@ -117,12 +125,18 @@ export const StudentSelfRegistrationPage: React.FC = () => {
       setCascading((prev) => ({ ...prev, sections: [] }));
       return;
     }
-    api.get(`/masters/cascading?programmeId=${selectedProgramme}&batchId=${batchId}`).then((res) => {
-      setCascading((prev) => ({
-        ...prev,
-        sections: res.data?.data?.sections || [],
-      }));
-    });
+    api
+      .get(`/masters/cascading?programmeId=${selectedProgramme}&batchId=${batchId}`)
+      .then((res) => {
+        setCascading((prev) => ({
+          ...prev,
+          sections: res.data?.data?.sections || [],
+        }));
+      })
+      .catch(() => {
+        setCascading((prev) => ({ ...prev, sections: [] }));
+        setError('Unable to load sections for selected batch.');
+      });
   };
 
   // Masked email helper for privacy & security (e.g. s*****@example.com)

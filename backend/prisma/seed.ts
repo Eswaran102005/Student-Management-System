@@ -65,7 +65,8 @@ async function main() {
     { name: 'Bulk Operations', code: 'BULK_OPERATIONS', menuOrder: 14, icon: 'UploadCloud' },
     { name: 'Student Portal', code: 'STUDENT_PORTAL', menuOrder: 15, icon: 'GraduationCap' },
     { name: 'Audit Logs', code: 'AUDIT_LOGS', menuOrder: 16, icon: 'History' },
-    { name: 'Feature Settings', code: 'FEATURE_SETTINGS', menuOrder: 17, icon: 'Settings' }
+    { name: 'Feature Settings', code: 'FEATURE_SETTINGS', menuOrder: 17, icon: 'Settings' },
+    { name: 'Messaging Hub', code: 'MESSAGING', menuOrder: 18, icon: 'MessageSquare' }
   ];
 
   const createdModules: Record<string, any> = {};
@@ -142,7 +143,7 @@ async function main() {
   }
 
   // Staff permissions
-  const staffModules = ['DASHBOARD', 'ATTENDANCE', 'ML_OD', 'LONG_ABSENT', 'REPORTS', 'BOOST_UP', 'STUDENT_REGISTRATION', 'NOTIFICATIONS'];
+  const staffModules = ['DASHBOARD', 'ATTENDANCE', 'ML_OD', 'LONG_ABSENT', 'REPORTS', 'BOOST_UP', 'STUDENT_REGISTRATION', 'NOTIFICATIONS', 'MESSAGING'];
   for (const mCode of Object.keys(createdModules)) {
     const isStaff = staffModules.includes(mCode);
     await prisma.permission.upsert({
@@ -168,6 +169,38 @@ async function main() {
         canEdit: isStaff,
         canDelete: false,
         canExport: isStaff,
+        canApprove: false
+      }
+    });
+  }
+
+  // Student permissions
+  const studentModules = ['DASHBOARD', 'STUDENT_PORTAL', 'MESSAGING', 'NOTIFICATIONS'];
+  for (const mCode of Object.keys(createdModules)) {
+    const isStudent = studentModules.includes(mCode);
+    await prisma.permission.upsert({
+      where: {
+        roleId_moduleId: {
+          roleId: studentRole.id,
+          moduleId: createdModules[mCode].id
+        }
+      },
+      update: {
+        canView: isStudent,
+        canCreate: mCode === 'MESSAGING' || mCode === 'STUDENT_PORTAL',
+        canEdit: false,
+        canDelete: false,
+        canExport: false,
+        canApprove: false
+      },
+      create: {
+        roleId: studentRole.id,
+        moduleId: createdModules[mCode].id,
+        canView: isStudent,
+        canCreate: mCode === 'MESSAGING' || mCode === 'STUDENT_PORTAL',
+        canEdit: false,
+        canDelete: false,
+        canExport: false,
         canApprove: false
       }
     });

@@ -2,6 +2,8 @@ import { Router } from 'express';
 import {
   searchStudent,
   createMLOD,
+  updateMLOD,
+  deleteMLOD,
   getStudentMLOD,
   createLongAbsent,
   getStudentLongAbsent,
@@ -18,6 +20,8 @@ router.get('/search-student', searchStudent);
 
 // ML / OD endpoints
 router.post('/mlod', requirePermission('ML_OD', 'create'), createMLOD);
+router.put('/mlod/:id', requirePermission('ML_OD', 'edit'), updateMLOD);
+router.delete('/mlod/:id', requirePermission('ML_OD', 'delete'), deleteMLOD);
 router.get('/mlod/student/:studentId', requirePermission('ML_OD', 'view'), getStudentMLOD);
 
 // Long Absent endpoints

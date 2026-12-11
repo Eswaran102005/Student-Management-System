@@ -67,11 +67,11 @@ export async function createStaffInvitation(req: Request, res: Response, next: N
     const inviterName = (req as any).user?.fullName || 'Administrator';
     const inviterRole = (req as any).user?.roleName;
 
-    // Safety rule: Only Super Admin can invite another Super Admin
-    if (data.roleName === 'Super Admin' && inviterRole !== 'Super Admin') {
+    // Safety rule: Only Super Admin can invite Super Admin or Admin accounts
+    if (['Super Admin', 'Admin'].includes(data.roleName) && inviterRole !== 'Super Admin') {
       return res.status(403).json({
         success: false,
-        message: 'Forbidden: Only Super Administrators can invite Super Admin accounts.',
+        message: `Forbidden: Only Super Administrators can invite ${data.roleName} accounts.`,
       });
     }
 

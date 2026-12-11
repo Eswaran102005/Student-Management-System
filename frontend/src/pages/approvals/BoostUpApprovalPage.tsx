@@ -623,6 +623,11 @@ export const BoostUpApprovalPage: React.FC = () => {
                   id="student-select-dropdown"
                   value={selectedStudent?.id || ''}
                   onChange={(e) => {
+                    if (!e.target.value) {
+                      setSelectedStudent(null);
+                      setStudentSearchQuery('');
+                      return;
+                    }
                     const st = allStudents?.find((s: any) => s.id === e.target.value);
                     if (st) {
                       setSelectedStudent(st);

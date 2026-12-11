@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { prisma } from '../prisma';
+import NotificationService from '../services/notification.service';
 
 export async function getScheduledReports(req: Request, res: Response, next: NextFunction) {
   try {
@@ -74,7 +75,39 @@ export async function runScheduledReportNow(req: Request, res: Response, next: N
       return res.status(404).json({ success: false, message: 'Scheduled report not found' });
     }
 
-    // Update last run time
+    const recipientEmails = schedule.recipients
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const [activeStudents, totalSessions] = await Promise.all([
+      prisma.student.count({ where: { status: 'ACTIVE' } }),
+      prisma.attendanceHeader.count(),
+    ]);
+
+    let dispatchedCount = 0;
+    let failedCount = 0;
+
+    for (const email of recipientEmails) {
+      const targetUser = await prisma.user.findUnique({
+        where: { email: email.toLowerCase() },
+        select: { id: true },
+      });
+      const dispatchRes = await NotificationService.dispatch({
+        userId: targetUser?.id,
+        recipient: email,
+        channel: 'IN_APP',
+        templateCode: 'SCHEDULED_REPORT',
+        notificationType: 'SYSTEM',
+        title: `Scheduled ${schedule.reportType} Report: ${schedule.name}`,
+        message: `Generated ${schedule.reportType} (${schedule.format}) summary across ${activeStudents} active students and ${totalSessions} attendance sessions.`,
+        relatedEntityId: schedule.id,
+        relatedEntityType: 'ScheduledReport',
+      });
+      if (dispatchRes.success) dispatchedCount++;
+      else failedCount++;
+    }
+
     const updated = await prisma.scheduledReport.update({
       where: { id },
       data: { lastRunAt: new Date() },
@@ -82,7 +115,7 @@ export async function runScheduledReportNow(req: Request, res: Response, next: N
 
     return res.json({
       success: true,
-      message: `Report job '${schedule.name}' executed. Dispatched to: ${schedule.recipients}`,
+      message: `Report job '${schedule.name}' executed (${dispatchedCount} notified, ${failedCount} failed).`,
       data: updated,
     });
   } catch (err) {

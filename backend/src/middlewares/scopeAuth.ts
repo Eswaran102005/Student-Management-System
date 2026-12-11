@@ -42,11 +42,14 @@ export async function resolveUserScope(req: Request, res: Response, next: NextFu
 
   // 2. Student Scope: Restricted strictly to the student's own registration record
   if (role === 'Student') {
+    const normalizedEmail = user.email.toLowerCase().trim();
     const student = await prisma.student.findFirst({
       where: {
         OR: [
+          { parentEmail: normalizedEmail },
+          { applicationId: normalizedEmail },
           { applicationId: user.email },
-          { registerNo: user.email.split('@')[0].toUpperCase() },
+          { registerNo: normalizedEmail.split('@')[0].toUpperCase() },
           { contactNo: user.email },
         ],
       },
@@ -56,6 +59,7 @@ export async function resolveUserScope(req: Request, res: Response, next: NextFu
       isGlobal: false,
       roleName: role,
       studentId: student ? student.id : null,
+      department: student?.courseName || null,
     };
     return next();
   }
@@ -71,9 +75,15 @@ export async function resolveUserScope(req: Request, res: Response, next: NextFu
   }
 
   // 4. Academic Staff / Faculty / HOD Scope
+  const userRecord = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { department: true },
+  });
+
   req.userScope = {
     isGlobal: false,
     roleName: role,
+    department: userRecord?.department || null,
   };
 
   next();

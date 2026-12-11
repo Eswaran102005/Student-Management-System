@@ -243,11 +243,18 @@ export const WorkflowApprovalsPage: React.FC = () => {
                         key={idx}
                         className="flex items-center justify-between p-2.5 bg-slate-50/80 dark:bg-[#140D11] rounded-lg text-xs border border-slate-200/70 dark:border-[#38232c]"
                       >
-                        <span className="font-medium text-slate-800 dark:text-white">
-                          Student ID: {ch.studentId.slice(0, 8)}...
-                        </span>
+                        <div>
+                          <span className="font-medium text-slate-800 dark:text-white block">
+                            {ch.studentName || `Student ID: ${ch.studentId.slice(0, 8)}...`}
+                          </span>
+                          {ch.registerNo && (
+                            <span className="text-[10px] font-mono text-slate-400">{ch.registerNo}</span>
+                          )}
+                        </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-400 text-[10px]">New Status:</span>
+                          {ch.previousStatus && (
+                            <span className="text-slate-400 text-[10px]">{ch.previousStatus} &rarr;</span>
+                          )}
                           <Badge variant={ch.newStatus === 'PRESENT' ? 'success' : 'danger'} size="sm">
                             {ch.newStatus}
                           </Badge>

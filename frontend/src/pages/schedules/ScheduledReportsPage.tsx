@@ -20,7 +20,7 @@ export const ScheduledReportsPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [name, setName] = useState('');
-  const [reportType, setReportType] = useState<'DAILY' | 'MONTHLY' | 'SEMESTER'>('DAILY');
+  const [reportType, setReportType] = useState<'DAILY' | 'MONTHLY' | 'SEMESTER' | 'BOOST_UP'>('DAILY');
   const [recipients, setRecipients] = useState('');
   const [format, setFormat] = useState<'PDF' | 'EXCEL'>('PDF');
   const [scheduleFrequency, setScheduleFrequency] = useState('DAILY_6PM');
@@ -248,6 +248,7 @@ export const ScheduledReportsPage: React.FC = () => {
                   <option value="DAILY">Daily Report</option>
                   <option value="MONTHLY">Monthly Report</option>
                   <option value="SEMESTER">Semester Report</option>
+                  <option value="BOOST_UP">Boost-Up Report</option>
                 </select>
               </div>
 

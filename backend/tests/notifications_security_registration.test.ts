@@ -48,12 +48,14 @@ describe('Notifications, Security & Role-Based Registration Test Suite', () => {
     staffToken = staffRes.body.data.accessToken;
     staffUserId = staffRes.body.data.user.id;
 
-    // 3. Retrieve valid academic IDs for registration tests
-    const [prog, batch, sec] = await Promise.all([
-      prisma.programme.findFirst(),
-      prisma.batch.findFirst(),
-      prisma.section.findFirst(),
-    ]);
+    // 3. Retrieve valid linked academic hierarchy IDs for registration tests
+    const prog = await prisma.programme.findFirst({ where: { isActive: true } });
+    const batch = prog
+      ? await prisma.batch.findFirst({ where: { programmeId: prog.id, isActive: true } })
+      : await prisma.batch.findFirst({ where: { isActive: true } });
+    const sec = batch
+      ? await prisma.section.findFirst({ where: { batchId: batch.id, isActive: true } })
+      : await prisma.section.findFirst({ where: { isActive: true } });
 
     testProgrammeId = prog?.id || 'prog-test-id';
     testBatchId = batch?.id || 'batch-test-id';

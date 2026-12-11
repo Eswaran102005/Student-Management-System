@@ -11,6 +11,7 @@ import {
 } from '../controllers/analytics.controller';
 import { authenticateToken } from '../middlewares/auth';
 import { requirePermission } from '../middlewares/rbac';
+import { resolveUserScope, enforceStudentOwnership } from '../middlewares/scopeAuth';
 
 const router = Router();
 
@@ -26,8 +27,8 @@ router.get('/insights', requirePermission('ANALYTICS', 'view'), generateInsights
 router.get('/at-risk', requirePermission('ANALYTICS', 'view'), getAtRiskStudents);
 router.get('/calculator', calculateAttendanceAdvice); // Accessible to all authenticated users
 
-// 3. Student Profile 360 & Certificate
-router.get('/student-360/:id', getStudentProfile360);
-router.get('/student-360/:id/certificate', downloadAttendanceCertificate);
+// 3. Student Profile 360 & Certificate (ownership-protected)
+router.get('/student-360/:id', resolveUserScope, enforceStudentOwnership, getStudentProfile360);
+router.get('/student-360/:id/certificate', resolveUserScope, enforceStudentOwnership, downloadAttendanceCertificate);
 
 export default router;

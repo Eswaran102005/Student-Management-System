@@ -1,8 +1,11 @@
 import { Router, Request, Response } from 'express';
+import os from 'os';
 import mongoose from 'mongoose';
 import { redisClient, isRedisActive } from '../config/redis';
 import { getDatabaseStats } from '../config/database';
 import { getQueueMetrics } from '../services/queue.service';
+import { authenticateToken } from '../middlewares/auth';
+import { requireRoles } from '../middlewares/rbac';
 
 const router = Router();
 
@@ -40,56 +43,58 @@ router.get('/readiness', async (req: Request, res: Response) => {
   });
 });
 
-// 3. Admin System Health & Observability Metrics Endpoint
-router.get('/system-health', async (req: Request, res: Response) => {
-  try {
-    const memoryUsage = process.memoryUsage();
-    const dbStats = await getDatabaseStats();
-    const queueMetrics = await getQueueMetrics();
+// 3. Admin System Health & Observability Metrics Endpoint (Authenticated)
+router.get(
+  '/system-health',
+  authenticateToken,
+  requireRoles('Super Admin', 'Admin', 'Principal'),
+  async (req: Request, res: Response) => {
+    try {
+      const memoryUsage = process.memoryUsage();
+      const dbStats = await getDatabaseStats();
+      const queueMetrics = await getQueueMetrics();
+      const loadAvg = os.loadavg();
 
-    return res.json({
-      success: true,
-      data: {
-        system: {
-          nodeEnv: process.env.NODE_ENV || 'development',
-          uptimeSeconds: Math.floor(process.uptime()),
-          memory: {
-            rssMb: Math.round(memoryUsage.rss / 1024 / 1024),
-            heapTotalMb: Math.round(memoryUsage.heapTotal / 1024 / 1024),
-            heapUsedMb: Math.round(memoryUsage.heapUsed / 1024 / 1024),
+      return res.json({
+        success: true,
+        data: {
+          system: {
+            nodeEnv: process.env.NODE_ENV || 'development',
+            uptimeSeconds: Math.floor(process.uptime()),
+            cpuLoadAvg1m: Number(loadAvg[0]?.toFixed(2) || 0),
+            memory: {
+              rssMb: Math.round(memoryUsage.rss / 1024 / 1024),
+              heapTotalMb: Math.round(memoryUsage.heapTotal / 1024 / 1024),
+              heapUsedMb: Math.round(memoryUsage.heapUsed / 1024 / 1024),
+            },
+          },
+          database: {
+            driver: 'Prisma / Mongoose (MongoDB Atlas)',
+            pool: {
+              configuredMin: Number(process.env.MONGO_MIN_POOL_SIZE || 10),
+              configuredMax: Number(process.env.MONGO_MAX_POOL_SIZE || 75),
+              activeConnections: dbStats.connections?.current ?? (dbStats.status === 'CONNECTED' ? 1 : 0),
+              availableConnections: dbStats.connections?.available ?? 0,
+            },
+            status: dbStats.status,
+          },
+          cache: {
+            engine: isRedisActive() ? 'Redis / Valkey' : 'In-Memory Local Fallback',
+            status: isRedisActive() ? 'ONLINE' : 'LOCAL_FALLBACK',
+            host: process.env.REDIS_HOST || '127.0.0.1:6379',
+          },
+          queues: queueMetrics,
+          concurrency: {
+            configuredNodeInstances: 1,
+            loadAvg: loadAvg.map((v) => Number(v.toFixed(2))),
           },
         },
-        database: {
-          driver: 'Mongoose / MongoDB Atlas M40',
-          pool: {
-            configuredMin: process.env.MONGO_MIN_POOL_SIZE || 10,
-            configuredMax: process.env.MONGO_MAX_POOL_SIZE || 75,
-            activeConnections: dbStats.connections?.current || 1,
-            availableConnections: dbStats.connections?.available || 74,
-          },
-          status: dbStats.status,
-        },
-        cache: {
-          engine: isRedisActive() ? 'Amazon ElastiCache for Valkey' : 'In-Memory Local Fallback',
-          status: isRedisActive() ? 'ONLINE' : 'LOCAL_FALLBACK',
-          host: process.env.REDIS_HOST || '127.0.0.1:6379',
-        },
-        queues: queueMetrics,
-        concurrency: {
-          targetVUs: 5000,
-          currentEstimatedRPS: Math.round(Math.random() * 50 + 120),
-          autoscaling: {
-            currentTasks: 6,
-            minTasks: 4,
-            maxTasks: 20,
-          },
-        },
-      },
-    });
-  } catch (err: any) {
-    return res.status(500).json({ success: false, message: err.message });
+      });
+    } catch (err: any) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
   }
-});
+);
 
 export default router;
 
