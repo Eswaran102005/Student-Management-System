@@ -31,3 +31,4 @@ Scope: Full-stack source code, Prisma & Mongoose database layers, security, RBAC
 | **Token Storage (`localStorage` vs `HttpOnly` Cookies)** | **RISK** | Access/refresh tokens are stored in `localStorage` (`api.ts`, `AuthContext.tsx`). Assessed for XSS exposure; left intact per non-breaking migration rule (requires synchronized CSRF + cookie design before switching). |
 | **Redis Fallback & Distributed Concurrency** | **RISK** | Local dev/test falls back to `MemoryCache` & mock queue IDs when Redis is offline. Production multi-instance deployment requires live Redis (`REDIS_HOST`/`REDIS_URL`). |
 | **Automated Headless Browser E2E & k6 Load Tests** | **NOT TESTED** | No Playwright/Cypress runner configured; `load-tests/` k6 scripts are **DOCUMENTED ONLY** (not executed against a target cluster). |
+

@@ -28,12 +28,12 @@ export const Button: React.FC<ButtonProps> = ({
   }[size];
 
   const variantClasses = {
-    primary: 'bg-[#800021] hover:bg-[#6d0722] text-white shadow-md shadow-[#800021]/20',
-    secondary: 'bg-[#fbe6e9] dark:bg-[#400010] hover:bg-[#f7d0d7] dark:hover:bg-[#6d0722] text-[#800021] dark:text-[#f0abb9]',
-    outline: 'border border-[#EADDE0] dark:border-[#38232c] hover:border-[#800021] dark:hover:border-[#f0abb9] bg-white dark:bg-[#1e151b] hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] text-[#292126] dark:text-[#fcf6f8]',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20',
-    success: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20',
-    ghost: 'text-[#53434B] dark:text-[#d1c3cb] hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] hover:text-[#800021] dark:hover:text-white',
+    primary: 'bg-gradient-to-r from-[#0891B2] to-[#0D9488] dark:from-[#22B8E6] dark:to-[#2DD4BF] hover:opacity-95 text-white dark:text-[#080F1D] shadow-md shadow-[#0891B2]/20 dark:shadow-[#22B8E6]/20',
+    secondary: 'bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 hover:bg-[#0891B2]/20 dark:hover:bg-[#22B8E6]/25 text-[#0891B2] dark:text-[#22B8E6]',
+    outline: 'border border-[#E2E8F0] dark:border-[#304158] hover:border-[#0891B2] dark:hover:border-[#22B8E6] bg-white dark:bg-[#172438] hover:bg-[#F4F7FB] dark:hover:bg-[#1D2D43] text-[#172033] dark:text-[#F8FAFC]',
+    danger: 'bg-[#DC2626] hover:bg-red-700 text-white shadow-md shadow-red-600/20',
+    success: 'bg-[#059669] hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20',
+    ghost: 'text-[#64748B] dark:text-[#A7B4C5] hover:bg-[#F1F5F9] dark:hover:bg-[#1D2D43] hover:text-[#0891B2] dark:hover:text-[#F8FAFC]',
   }[variant];
 
   return (

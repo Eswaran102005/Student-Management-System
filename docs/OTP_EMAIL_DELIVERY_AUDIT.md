@@ -18,3 +18,4 @@ Scope: `backend/src/services/otp.service.ts`, `backend/src/services/email.servic
 | **No OTP / Preview Leakage in UI** | Zero OTP returned in responses; `ForgotPasswordPage.tsx` `previewUrl` removed | `ForgotPasswordPage.tsx` | **FIXED** |
 | **SMTP Delivery Failure Rollback** | Registration OTP rolled back if SMTP dispatch fails; verified in `notifications_security_registration.test.ts` | `studentRegistration.controller.ts` | **PASS** |
 | **Live Production Gmail / SMTP Delivery** | Placeholder Ethereal/demo SMTP rejected in `NODE_ENV=production` (`environment.ts`). Actual live inbox delivery requires valid external `SMTP_*` credentials. | `environment.ts` | **BLOCKED** |
+

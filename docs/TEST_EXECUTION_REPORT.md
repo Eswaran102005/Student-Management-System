@@ -9,13 +9,13 @@ All commands below were executed against the final codebase (`backend/` and `fro
 | Workspace | Command | Exit Code | Verified Output Summary | Status |
 | :--- | :--- | :---: | :--- | :---: |
 | **Backend** | `npm run build --workspace=backend` (`tsc`) | `0` | TypeScript compiled cleanly with 0 errors | **PASS** |
-| **Frontend** | `npm run build --workspace=frontend` (`tsc -b && vite build`) | `0` | TypeScript check passed; Vite transformed `2953` modules (`built in 8.89s`) | **PASS** |
+| **Frontend** | `npm run build --workspace=frontend` (`tsc -b && vite build`) | `0` | TypeScript check passed; Vite transformed `2953` modules (`built in 9.53s`) | **PASS** |
 
 ---
 
 ## 2. Backend Automated Integration & Security Suite (`npm test --workspace=backend`)
 
-Executed with Vitest `v2.1.9` against MongoDB Atlas (`Duration: 194.89s`):
+Executed with Vitest `v2.1.9` against MongoDB Atlas (`Duration: 196.70s`):
 
 - **Test Files**: **18 passed (18)** | 0 failed
 - **Test Cases**: **215 passed (215)** | 0 failed | 0 skipped

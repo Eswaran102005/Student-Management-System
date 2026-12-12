@@ -68,8 +68,8 @@ export const AppShell: React.FC = () => {
       {showSplash && <SplashScreen onFinish={handleSplashFinish} minimumDuration={650} />}
       {showLoginReveal && <TopLeftRevealOverlay onComplete={handleLoginRevealFinish} duration={850} />}
 
-      <div className="min-h-screen bg-[#FFF8F6] dark:bg-[#140D11] flex transition-colors duration-200">
-        {/* Deep Burgundy Collapsible Sidebar */}
+      <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#080F1D] flex transition-colors duration-200">
+        {/* Enterprise Collapsible Sidebar */}
         <Sidebar
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}

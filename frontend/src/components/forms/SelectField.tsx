@@ -36,26 +36,26 @@ export const SelectField = React.forwardRef<HTMLSelectElement, SelectFieldProps>
           <select
             ref={ref}
             id={selectId}
-            className={`w-full text-xs font-semibold rounded-xl border bg-white dark:bg-[#1e151b] text-[#292126] dark:text-[#fcf6f8] transition-all shadow-xs focus:outline-none focus:ring-2 py-2.5 pl-3.5 pr-9 appearance-none cursor-pointer ${
+            className={`w-full text-xs font-semibold rounded-xl border bg-white dark:bg-[#172438] text-[#172033] dark:text-[#F8FAFC] transition-all shadow-xs focus:outline-none focus:ring-2 py-2.5 pl-3.5 pr-9 appearance-none cursor-pointer ${
               error
-                ? 'border-rose-400 dark:border-rose-500 focus:ring-rose-500/20 text-rose-900 dark:text-rose-200'
-                : 'border-[#EADDE0] dark:border-[#38232c] focus:border-[#800021] dark:focus:border-[#f0abb9] focus:ring-[#800021]/15'
+                ? 'border-[#DC2626] dark:border-[#F87171] focus:ring-red-500/20 text-red-900 dark:text-red-200'
+                : 'border-[#E2E8F0] dark:border-[#304158] focus:border-[#0891B2] dark:focus:border-[#22B8E6] focus:ring-[#0891B2]/20 dark:focus:ring-[#22B8E6]/20'
             } ${className}`}
             {...props}
           >
             {placeholder && (
-              <option value="" disabled className="bg-white dark:bg-[#1e151b] text-[#53434B] dark:text-[#a89aa1]">
+              <option value="" disabled className="bg-white dark:bg-[#172438] text-[#64748B] dark:text-[#A7B4C5]">
                 {placeholder}
               </option>
             )}
             {options.map((opt) => (
-              <option key={opt.value} value={opt.value} disabled={opt.disabled} className="bg-white dark:bg-[#1e151b] text-[#292126] dark:text-[#fcf6f8]">
+              <option key={opt.value} value={opt.value} disabled={opt.disabled} className="bg-white dark:bg-[#172438] text-[#172033] dark:text-[#F8FAFC]">
                 {opt.label}
               </option>
             ))}
           </select>
 
-          <ChevronDown className="w-4 h-4 text-[#53434B] dark:text-[#d1c3cb] absolute right-3 pointer-events-none" />
+          <ChevronDown className="w-4 h-4 text-[#64748B] dark:text-[#A7B4C5] absolute right-3 pointer-events-none" />
         </div>
 
         {error ? (

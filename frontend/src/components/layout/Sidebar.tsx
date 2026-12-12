@@ -28,6 +28,7 @@ import {
   Bell,
   GitPullRequest,
   UserPlus,
+  LogOut,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useRealtimeMessages } from '../../hooks/useRealtimeMessages';
@@ -58,7 +59,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed,
   onToggleCollapse,
 }) => {
-  const { user, hasPermission } = useAuth();
+  const { user, hasPermission, logout } = useAuth();
   const location = useLocation();
   const { unreadCount: messagingUnreadCount } = useRealtimeMessages();
 
@@ -170,25 +171,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Deep Burgundy Enterprise Sidebar */}
+      {/* Enterprise Dark Navy / Crisp Light Sidebar */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 bg-gradient-to-b from-[#800021] via-[#6d0722] to-[#243A66] text-[#FFF8F6] flex flex-col transition-transform duration-250 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 bg-white dark:bg-[#111827] text-[#172033] dark:text-[#F8FAFC] flex flex-col transition-transform duration-250 ease-in-out lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${isCollapsed ? 'w-20' : 'w-64'} shadow-2xl border-r border-white/10 will-change-transform`}
+        } ${isCollapsed ? 'w-20' : 'w-64'} shadow-xl border-r border-[#E2E8F0] dark:border-[#304158] will-change-transform`}
       >
         {/* Header / Brand */}
-        <div className="h-16 sm:h-18 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div className="h-16 sm:h-18 px-4 flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#304158] shrink-0">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white font-extrabold shadow-sm shrink-0">
-              <GraduationCap className="w-5 h-5 text-[#FFE4D8]" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0891B2] to-[#0D9488] dark:from-[#22B8E6] dark:to-[#2DD4BF] flex items-center justify-center text-white dark:text-[#080F1D] font-extrabold shadow-md shadow-[#0891B2]/20 dark:shadow-[#22B8E6]/20 shrink-0">
+              <GraduationCap className="w-5 h-5" />
             </div>
             {!isCollapsed && (
               <div className="leading-tight truncate text-left">
-                <span className="font-extrabold text-sm sm:text-base tracking-tight text-white block">
-                  Apex University
+                <span className="font-extrabold text-sm sm:text-base tracking-tight text-[#172033] dark:text-[#F8FAFC] block">
+                  EDUATTEND
                 </span>
-                <span className="text-[10px] text-[#FFE4D8]/80 font-bold tracking-wider uppercase block">
-                  Campus & Attendance
+                <span className="text-[10px] text-[#0891B2] dark:text-[#22B8E6] font-bold tracking-wider uppercase block">
+                  Enterprise Platform
                 </span>
               </div>
             )}
@@ -196,7 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onClose}
-            className="lg:hidden text-white/70 hover:text-white p-1.5 rounded-xl hover:bg-white/10 focus:outline-none cursor-pointer"
+            className="lg:hidden text-[#64748B] dark:text-[#A7B4C5] hover:text-[#172033] dark:hover:text-white p-1.5 rounded-xl hover:bg-[#F1F5F9] dark:hover:bg-[#1D2D43] focus:outline-none cursor-pointer"
             aria-label="Close navigation drawer"
           >
             <X className="w-5 h-5" />
@@ -205,12 +206,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Institution Badge */}
         {!isCollapsed && (
-          <div className="mx-3.5 mt-3 p-2 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between text-[11px]">
-            <div className="flex items-center gap-1.5 text-[#FFE4D8]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF69B4]" />
+          <div className="mx-3.5 mt-3 p-2.5 rounded-xl bg-[#F4F7FB] dark:bg-[#172438] border border-[#E2E8F0] dark:border-[#304158] flex items-center justify-between text-[11px]">
+            <div className="flex items-center gap-1.5 text-[#172033] dark:text-[#F8FAFC]">
+              <Sparkles className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22B8E6]" />
               <span className="font-bold text-[10px] tracking-wider uppercase">AY 2026–2027</span>
             </div>
-            <span className="px-2 py-0.5 rounded-full bg-[#881144] text-[10px] font-bold text-white uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-full bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6] border border-[#0891B2]/25 dark:border-[#22B8E6]/30 text-[10px] font-bold uppercase tracking-wider">
               {user?.role || 'Staff'}
             </span>
           </div>
@@ -221,20 +222,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="flex-1 overflow-y-auto px-2.5 py-3 space-y-3 text-left custom-scrollbar"
           aria-label="Main Navigation"
         >
-          {navSections.map((sec) => {
+          {navSections.map((sec, secIdx) => {
             const visibleItems = sec.items.filter(filterItem);
             if (visibleItems.length === 0) return null;
 
             const isSectionClosed = collapsedSections[sec.title];
 
             return (
-              <div key={sec.title} className="space-y-1">
+              <div
+                key={sec.title}
+                className={`space-y-1 ${secIdx > 0 ? 'pt-2 border-t border-[#E2E8F0]/70 dark:border-[#304158]/60' : ''}`}
+              >
                 {/* Section Header (when expanded) */}
                 {!isCollapsed && (
                   <button
                     type="button"
                     onClick={() => toggleSection(sec.title)}
-                    className="w-full flex items-center justify-between px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase text-[#FFE4D8]/60 hover:text-white transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase text-[#64748B] dark:text-[#A7B4C5]/75 hover:text-[#172033] dark:hover:text-white transition-colors cursor-pointer"
                   >
                     <span>{sec.title}</span>
                     <ChevronDown
@@ -270,38 +274,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             }}
                             className={`relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 group cursor-pointer ${
                               isActive
-                                ? 'bg-white text-[#800021] font-bold shadow-md'
-                                : 'text-white/85 hover:bg-white/10 hover:text-white'
+                                ? 'bg-gradient-to-r from-[#0891B2]/12 to-[#0D9488]/10 dark:from-[#22B8E6]/18 dark:to-[#2DD4BF]/10 text-[#0891B2] dark:text-[#22B8E6] border border-[#0891B2]/25 dark:border-[#22B8E6]/35 font-bold shadow-xs'
+                                : 'text-[#475569] dark:text-[#A7B4C5] hover:bg-[#F1F5F9] dark:hover:bg-[#1D2D43] hover:text-[#172033] dark:hover:text-[#F8FAFC] border border-transparent'
                             } ${isCollapsed ? 'justify-center' : ''}`}
                           >
                             <Icon
-                              className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                                isActive ? 'text-[#800021]' : 'text-[#FFE4D8]'
+                              className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-105 ${
+                                isActive
+                                  ? 'text-[#0891B2] dark:text-[#22B8E6]'
+                                  : 'text-[#64748B] dark:text-[#A7B4C5] group-hover:text-[#0891B2] dark:group-hover:text-[#22B8E6]'
                               }`}
                             />
                             {!isCollapsed ? (
                               <>
                                 <span className="truncate flex-1">{item.name}</span>
                                 {item.code === 'MESSAGING' && messagingUnreadCount > 0 && (
-                                  <span
-                                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
-                                      isActive ? 'bg-[#800021] text-white' : 'bg-white text-[#800021]'
-                                    }`}
-                                  >
+                                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-[#0891B2] dark:bg-[#22B8E6] text-white dark:text-[#080F1D]">
                                     {messagingUnreadCount > 9 ? '9+' : messagingUnreadCount}
                                   </span>
                                 )}
                                 {isActive && (
                                   <motion.div
                                     layoutId="sidebar-active-indicator"
-                                    className="w-1.5 h-1.5 rounded-full bg-[#800021]"
+                                    className="w-1.5 h-1.5 rounded-full bg-[#0891B2] dark:bg-[#2DD4BF]"
                                     transition={{ duration: 0.2 }}
                                   />
                                 )}
                               </>
                             ) : (
                               item.code === 'MESSAGING' && messagingUnreadCount > 0 && (
-                                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#f0abb9] ring-2 ring-[#800021]" />
+                                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#0891B2] dark:bg-[#22B8E6] ring-2 ring-white dark:ring-[#111827]" />
                               )
                             )}
                           </NavLink>
@@ -325,36 +327,47 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        {/* Footer Collapse Toggle & User Profile */}
-        <div className="p-3 border-t border-white/10 bg-black/20 shrink-0">
+        {/* Footer Collapse Toggle, User Profile & Logout */}
+        <div className="p-3 border-t border-[#E2E8F0] dark:border-[#304158] bg-[#F8FAFC] dark:bg-[#0D1424] shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-[#FFE4D8] text-[#800021] flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0891B2] to-[#0D9488] dark:from-[#22B8E6] dark:to-[#2DD4BF] text-white dark:text-[#080F1D] flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm">
                 {user?.fullName?.charAt(0) || 'U'}
               </div>
               {!isCollapsed && (
                 <div className="flex-1 min-w-0 text-left">
-                  <div className="text-xs font-bold text-white truncate leading-tight">
+                  <div className="text-xs font-bold text-[#172033] dark:text-[#F8FAFC] truncate leading-tight">
                     {user?.fullName}
                   </div>
-                  <div className="text-[10px] text-[#FFE4D8]/70 truncate">{user?.email}</div>
+                  <div className="text-[10px] text-[#64748B] dark:text-[#A7B4C5] truncate">{user?.email}</div>
                 </div>
               )}
             </div>
 
-            {/* Collapse / Expand Toggle Button (Desktop Only) */}
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              className="hidden lg:flex p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-              title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            >
-              {isCollapsed ? (
-                <ChevronRight className="w-4 h-4" />
-              ) : (
-                <ChevronLeft className="w-4 h-4" />
-              )}
-            </button>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={logout}
+                className="p-1.5 rounded-lg text-[#64748B] dark:text-[#A7B4C5] hover:text-[#DC2626] dark:hover:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                className="hidden lg:flex p-1.5 rounded-lg text-[#64748B] dark:text-[#A7B4C5] hover:text-[#172033] dark:hover:text-white hover:bg-[#E2E8F0]/60 dark:hover:bg-[#1D2D43] transition-colors cursor-pointer"
+                title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              >
+                {isCollapsed ? (
+                  <ChevronRight className="w-4 h-4" />
+                ) : (
+                  <ChevronLeft className="w-4 h-4" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </aside>

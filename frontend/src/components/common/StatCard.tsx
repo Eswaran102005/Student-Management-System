@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { cardHoverVariants } from '../../design-system/animations';
 
-export type StatTone = 'burgundy' | 'wine' | 'emerald' | 'amber' | 'blue' | 'slate' | 'rose' | 'default';
+export type StatTone = 'cyan' | 'turquoise' | 'burgundy' | 'wine' | 'emerald' | 'amber' | 'blue' | 'slate' | 'rose' | 'default';
 
 export interface StatTrend {
   value?: number;
@@ -80,15 +80,25 @@ export const StatCard: React.FC<StatCardProps> = ({
   }, [value]);
 
   const colorConfig: Record<string, { border: string; iconBg: string; glow: string }> = {
+    cyan: {
+      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0891B2]/50 dark:hover:border-[#22B8E6]/50',
+      iconBg: 'bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6]',
+      glow: 'group-hover:shadow-[0_10px_28px_rgba(34,184,230,0.14)]',
+    },
+    turquoise: {
+      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0D9488]/50 dark:hover:border-[#2DD4BF]/50',
+      iconBg: 'bg-[#0D9488]/10 dark:bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]',
+      glow: 'group-hover:shadow-[0_10px_28px_rgba(45,212,191,0.14)]',
+    },
     burgundy: {
-      border: 'border-[#EADDE0] dark:border-[#38232c] hover:border-[#f0abb9] dark:hover:border-[#800021]',
-      iconBg: 'bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9]',
-      glow: 'group-hover:shadow-[0_8px_30px_rgb(128,0,33,0.08)]',
+      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0891B2]/50 dark:hover:border-[#22B8E6]/50',
+      iconBg: 'bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6]',
+      glow: 'group-hover:shadow-[0_10px_28px_rgba(34,184,230,0.14)]',
     },
     wine: {
-      border: 'border-[#EADDE0] dark:border-[#38232c] hover:border-[#f6a9c4] dark:hover:border-[#881144]',
-      iconBg: 'bg-[#fce7ee] dark:bg-[#46071f] text-[#881144] dark:text-[#f6a9c4]',
-      glow: 'group-hover:shadow-[0_8px_30px_rgb(136,17,68,0.08)]',
+      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0D9488]/50 dark:hover:border-[#2DD4BF]/50',
+      iconBg: 'bg-[#0D9488]/10 dark:bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]',
+      glow: 'group-hover:shadow-[0_10px_28px_rgba(45,212,191,0.14)]',
     },
     emerald: {
       border: 'border-emerald-100 dark:border-emerald-950/80 hover:border-emerald-300 dark:hover:border-emerald-800',
@@ -131,12 +141,12 @@ export const StatCard: React.FC<StatCardProps> = ({
       initial="rest"
       whileHover="hover"
       onClick={onClick}
-      className={`group bg-white dark:bg-[#1e151b] p-5 sm:p-6 rounded-2xl sm:rounded-3xl border transition-all duration-200 text-left relative overflow-hidden ${
+      className={`group bg-white dark:bg-[#172438] p-5 sm:p-6 rounded-2xl border transition-all duration-200 text-left relative overflow-hidden ${
         scheme.border
       } ${scheme.glow} ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       <div className="flex items-start justify-between gap-3 mb-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#53434B] dark:text-[#d1c3cb] truncate">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C5] truncate">
           {resolvedTitle}
         </span>
         <div
@@ -147,21 +157,21 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div className="flex items-baseline gap-1 mt-1">
-        {prefix && <span className="text-lg font-bold text-[#53434B] dark:text-[#d1c3cb]">{prefix}</span>}
-        <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#292126] dark:text-[#fcf6f8] tnum">
+        {prefix && <span className="text-lg font-bold text-[#64748B] dark:text-[#A7B4C5]">{prefix}</span>}
+        <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033] dark:text-[#F8FAFC] tnum">
           {displayValue}
         </span>
         {suffix && (
-          <span className="text-sm font-bold text-[#53434B] dark:text-[#d1c3cb] ml-0.5">
+          <span className="text-sm font-bold text-[#64748B] dark:text-[#A7B4C5] ml-0.5">
             {suffix}
           </span>
         )}
       </div>
 
       {(resolvedSubtitle || trend) && (
-        <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#f4eaec] dark:border-[#2d1e26] text-xs">
+        <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#304158] text-xs">
           {resolvedSubtitle && (
-            <span className="text-[11px] text-[#53434B] dark:text-[#c7b9c1] truncate">
+            <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C5] truncate">
               {resolvedSubtitle}
             </span>
           )}

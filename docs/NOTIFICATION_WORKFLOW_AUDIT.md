@@ -11,3 +11,4 @@ Scope: `backend/src/routes/notifications.routes.ts`, `backend/src/routes/messagi
 | **Inbox Filters, Threads & Replies** | `getInbox` supports `filter` (`ALL`, `UNREAD`, `ANNOUNCEMENTS`, `ARCHIVED`); `getMessageDetails` returns `replies` thread. | `messaging_rbac.test.ts` (19/19) | **FIXED** |
 | **Department Announcements & Attachment Guard** | Target Department converted to database-backed dropdown (`MessagingCenterPage.tsx`); inline base64 attachments enforce MIME allowlist & decoded size limit (`400` on `text/html`). | `comprehensive_audit_regression.test.ts` | **FIXED** |
 | **Real-Time SSE Stream** | `GET /api/v1/messages/stream` accepts JWT via query string strictly for `/stream` (`auth.ts`), delivering live message events. | `comprehensive_audit_regression.test.ts`, `messaging_rbac.test.ts` | **FIXED** |
+

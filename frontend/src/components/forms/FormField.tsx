@@ -35,12 +35,12 @@ export const FormField = React.forwardRef<HTMLInputElement, FormFieldProps>(
           <input
             ref={ref}
             id={inputId}
-            className={`w-full text-xs font-semibold rounded-xl border bg-white dark:bg-[#1e151b] text-[#292126] dark:text-[#fcf6f8] placeholder-[#81747A] dark:placeholder-[#a89aa1] transition-all shadow-xs focus:outline-none focus:ring-2 py-2.5 ${
+            className={`w-full text-xs font-semibold rounded-xl border bg-white dark:bg-[#172438] text-[#172033] dark:text-[#F8FAFC] placeholder-[#64748B] dark:placeholder-[#A7B4C5] transition-all shadow-xs focus:outline-none focus:ring-2 py-2.5 ${
               icon ? 'pl-9' : 'pl-3.5'
             } ${rightElement ? 'pr-10' : 'pr-3.5'} ${
               error
-                ? 'border-rose-400 focus:ring-rose-500/20 text-rose-900 dark:text-rose-200'
-                : 'border-[#EADDE0] dark:border-[#38232c] focus:border-[#800021] focus:ring-[#800021]/15'
+                ? 'border-[#DC2626] dark:border-[#F87171] focus:ring-red-500/20 text-red-900 dark:text-red-200'
+                : 'border-[#E2E8F0] dark:border-[#304158] focus:border-[#0891B2] dark:focus:border-[#22B8E6] focus:ring-[#0891B2]/20 dark:focus:ring-[#22B8E6]/20'
             } ${className}`}
             {...props}
           />

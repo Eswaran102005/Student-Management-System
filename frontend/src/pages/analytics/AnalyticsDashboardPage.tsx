@@ -90,15 +90,15 @@ export const AnalyticsDashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#172438] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#304158] shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl">
+          <div className="p-3 bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6] rounded-xl">
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Institutional Analytics & Heatmap</h1>
-            <p className="text-xs text-slate-500 dark:text-[#a89aa1] mt-0.5">
-              Live executive KPIs, 30-day attendance patterns, section heatmaps, and automated AI insight observations
+            <h1 className="text-xl font-bold text-[#172033] dark:text-[#F8FAFC]">Institutional Analytics & Heatmap</h1>
+            <p className="text-xs text-[#64748B] dark:text-[#A7B4C5] mt-0.5">
+              Live executive KPIs, 30-day attendance patterns, section heatmaps, and automated insights
             </p>
           </div>
         </div>
@@ -220,11 +220,11 @@ export const AnalyticsDashboardPage: React.FC = () => {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 30-Day Trend Chart */}
-        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+        <div className="bg-white dark:bg-[#172438] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#304158] shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">30-Day Attendance Trajectory</h3>
-              <p className="text-xs text-[#53434B] dark:text-[#d1c3cb]">Institutional daily attendance % trend</p>
+              <h3 className="text-sm font-bold text-[#172033] dark:text-[#F8FAFC]">30-Day Attendance Trajectory</h3>
+              <p className="text-xs text-[#64748B] dark:text-[#A7B4C5]">Institutional daily attendance % trend</p>
             </div>
             <Badge variant="primary" size="sm">
               Daily Trend
@@ -234,15 +234,15 @@ export const AnalyticsDashboardPage: React.FC = () => {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trendData}>
-                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#38232c' : '#f1f5f9'} />
-                <XAxis dataKey="formattedDate" tick={{ fontSize: 10 }} stroke={isDark ? '#a89aa1' : '#94a3b8'} />
-                <YAxis domain={[50, 100]} tick={{ fontSize: 10 }} stroke={isDark ? '#a89aa1' : '#94a3b8'} />
+                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#304158' : '#E2E8F0'} />
+                <XAxis dataKey="formattedDate" tick={{ fontSize: 10 }} stroke={isDark ? '#A7B4C5' : '#64748B'} />
+                <YAxis domain={[50, 100]} tick={{ fontSize: 10 }} stroke={isDark ? '#A7B4C5' : '#64748B'} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: isDark ? '#140D11' : '#1e293b',
-                    borderColor: isDark ? '#38232c' : '#334155',
+                    backgroundColor: isDark ? '#080F1D' : '#172033',
+                    borderColor: isDark ? '#304158' : '#334155',
                     borderRadius: '12px',
-                    color: '#fff',
+                    color: '#F8FAFC',
                     fontSize: '12px',
                   }}
                 />
@@ -250,9 +250,9 @@ export const AnalyticsDashboardPage: React.FC = () => {
                   type="monotone"
                   dataKey="percentage"
                   name="Attendance %"
-                  stroke="#800021"
+                  stroke={isDark ? '#22B8E6' : '#0891B2'}
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#800021' }}
+                  dot={{ r: 3, fill: isDark ? '#22B8E6' : '#0891B2' }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>
@@ -261,11 +261,11 @@ export const AnalyticsDashboardPage: React.FC = () => {
         </div>
 
         {/* Programme Comparison Bar Chart */}
-        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+        <div className="bg-white dark:bg-[#172438] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#304158] shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Programme Attendance Comparison</h3>
-              <p className="text-xs text-[#53434B] dark:text-[#d1c3cb]">Average % across academic courses</p>
+              <h3 className="text-sm font-bold text-[#172033] dark:text-[#F8FAFC]">Programme Attendance Comparison</h3>
+              <p className="text-xs text-[#64748B] dark:text-[#A7B4C5]">Average % across academic courses</p>
             </div>
             <Badge variant="info" size="sm">
               Course Benchmark
@@ -275,19 +275,19 @@ export const AnalyticsDashboardPage: React.FC = () => {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={heatmapData?.programmes || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#38232c' : '#f1f5f9'} />
-                <XAxis dataKey="code" tick={{ fontSize: 10 }} stroke={isDark ? '#a89aa1' : '#94a3b8'} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} stroke={isDark ? '#a89aa1' : '#94a3b8'} />
+                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#304158' : '#E2E8F0'} />
+                <XAxis dataKey="code" tick={{ fontSize: 10 }} stroke={isDark ? '#A7B4C5' : '#64748B'} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} stroke={isDark ? '#A7B4C5' : '#64748B'} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: isDark ? '#140D11' : '#1e293b',
-                    borderColor: isDark ? '#38232c' : '#334155',
+                    backgroundColor: isDark ? '#080F1D' : '#172033',
+                    borderColor: isDark ? '#304158' : '#334155',
                     borderRadius: '12px',
-                    color: '#fff',
+                    color: '#F8FAFC',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="percentage" name="Attendance %" fill="#0284c7" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="percentage" name="Attendance %" fill={isDark ? '#2DD4BF' : '#0D9488'} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -295,7 +295,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
       </div>
 
       {/* Section x Hour Attendance Heatmap */}
-      <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+      <div className="bg-white dark:bg-[#172438] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#304158] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Section x Hour Attendance Heatmap</h3>

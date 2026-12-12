@@ -20,3 +20,4 @@
 | 16 | **Messaging Hub** | `MessagingCenterPage`, `useRealtimeMessages` | `messaging.routes.ts` / `messaging.controller.ts` + `messaging.service.ts` | `InternalMessage`, `MessageRecipient`, `MessageAttachment` | **FIXED** |
 | 17 | **System Health & Feature Settings** | `SystemHealthDashboardPage`, `FeatureSettingsPage` | `health.routes.ts`, `settings.routes.ts` | `FeatureSetting` | **FIXED** |
 | 18 | **Legacy Mongoose Models** | None (`0` imports) | Unused `backend/src/models/*.ts`; connection managed by `database.ts` | Duplicate Mongoose schemas | **RISK** |
+

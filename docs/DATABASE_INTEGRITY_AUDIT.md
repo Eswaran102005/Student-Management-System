@@ -27,3 +27,4 @@ Provider: **MongoDB Atlas** accessed via **Prisma ORM** (`backend/prisma/schema.
   - `updateStudentStatus` synchronizes `Student.status` (`INACTIVE`/`DISCONTINUED`) with `User.status`.
   - Sequential register numbers scan max existing numeric suffixes (`${progCode}-${batchYear}-${secCode}-${seq}`), avoiding collisions after deletions.
 - **Timezone Safety**: `attendance.controller.ts` checks `OR: [{ date: { gte: targetDate, lt: dayEnd } }, { date: localDayStart }]` so UTC-midnight and local-midnight holidays/non-working days both resolve consistently.
+

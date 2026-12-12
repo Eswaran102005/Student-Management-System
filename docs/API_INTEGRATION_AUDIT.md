@@ -20,3 +20,4 @@ All routes are mounted under `/api/v1` (and `/api` compatibility prefix) in `bac
 | `/analytics` | `analytics.routes.ts` | `ANALYTICS:view`, `resolveUserScope + enforceStudentOwnership` (`/student-360/*`) | `AnalyticsDashboardPage`, `AtRiskStudentsPage`, `StudentProfile360Page` | `analytics.test.ts`, `comprehensive_audit_regression.test.ts` | **FIXED** |
 | `/notifications`, `/messages` | `notifications.routes.ts`, `messaging.routes.ts` | `authenticateToken`, ownership & department scoping | `NotificationPanel`, `NotificationTemplatesPage`, `MessagingCenterPage` | `notifications_security_registration.test.ts`, `messaging_rbac.test.ts` | **FIXED** |
 | `/health`, `/settings` | `health.routes.ts`, `settings.routes.ts` | `requireRoles('Super Admin','Admin','Principal')` on `/system-health`; `FEATURE_SETTINGS` | `SystemHealthDashboardPage`, `FeatureSettingsPage` | `comprehensive_audit_regression.test.ts` | **FIXED** |
+

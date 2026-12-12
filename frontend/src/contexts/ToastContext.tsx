@@ -85,17 +85,17 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }), [toastCallable, success, error, warning, info]);
 
   const icons = {
-    success: <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />,
-    error: <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />,
-    warning: <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />,
-    info: <Info className="w-5 h-5 text-[#800021] dark:text-[#E0486D] shrink-0" />,
+    success: <CheckCircle2 className="w-5 h-5 text-[#059669] dark:text-[#34D399] shrink-0" />,
+    error: <XCircle className="w-5 h-5 text-[#DC2626] dark:text-[#F87171] shrink-0" />,
+    warning: <AlertTriangle className="w-5 h-5 text-[#D97706] dark:text-[#FBBF24] shrink-0" />,
+    info: <Info className="w-5 h-5 text-[#0891B2] dark:text-[#22B8E6] shrink-0" />,
   };
 
   const borders = {
-    success: 'border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/95 dark:bg-emerald-950/90 shadow-emerald-500/5',
-    error: 'border-rose-200 dark:border-rose-800/50 bg-rose-50/95 dark:bg-rose-950/90 shadow-rose-500/5',
-    warning: 'border-amber-200 dark:border-amber-800/50 bg-amber-50/95 dark:bg-amber-950/90 shadow-amber-500/5',
-    info: 'border-[#f0abb9] dark:border-[#800021]/50 bg-[#fdf2f4]/95 dark:bg-[#20171c]/95 shadow-[#800021]/5',
+    success: 'border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/95 dark:bg-[#172438]/95 shadow-emerald-500/5',
+    error: 'border-red-200 dark:border-red-800/50 bg-red-50/95 dark:bg-[#172438]/95 shadow-red-500/5',
+    warning: 'border-amber-200 dark:border-amber-800/50 bg-amber-50/95 dark:bg-[#172438]/95 shadow-amber-500/5',
+    info: 'border-[#0891B2]/30 dark:border-[#22B8E6]/40 bg-cyan-50/95 dark:bg-[#172438]/95 shadow-[#22B8E6]/10',
   };
 
   return (

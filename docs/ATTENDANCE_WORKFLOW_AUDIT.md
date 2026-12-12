@@ -12,3 +12,4 @@ Validates Workflows C–G & I end-to-end against `backend/src/**`, `frontend/src
 | **ML / OD & Long Absent** | `0.5` day requires `FN`/`AN` (`400` otherwise); date/session overlap returns `409`; `PUT/DELETE /mlod/:id` wired; Long Absent guards against future/present/MLOD conflicts & dispatches notifications. | `leaves.test.ts` (9/9), `comprehensive_audit_regression.test.ts` | **FIXED** |
 | **Reports & Exports (PDF/Excel)** | Daily (integrates ML/OD hours), Monthly, Semester, Boost-Up reports; department-scoped; fixed >26 Excel columns (`AA+`) and authenticated Blob exports. | `reports.test.ts` (10/10) | **FIXED** |
 | **Boost-Up & Principal Review** | Preserves `Proforma` DB rules (`PROFORMA_A` 75–100%, `PROFORMA_B` 65–74.99%, `PROFORMA_C` 0–64.99%); `BOOST_UP:approve` enforced; blocks `DISCONTINUED`/`INACTIVE`; creates `AuditLog` & notifies requester/student. | `boostup.test.ts` (9/9), `e2e_workflow.test.ts` (8/8) | **FIXED** |
+
