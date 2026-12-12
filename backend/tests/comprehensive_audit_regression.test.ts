@@ -371,4 +371,59 @@ describe('Master Audit Regression & Security Verification Suite', () => {
       expect(res.status).toBe(400);
     });
   });
+
+  describe('7. Secret Isolation, Prisma Readiness & Negative Security Tests', () => {
+    it('verifies /health/readiness checks Prisma MongoDB connectivity', async () => {
+      const res = await request(app).get('/health/readiness');
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('READY');
+      expect(res.body.checks.mongodb).toBe('CONNECTED');
+    });
+
+    it('isolates MFA encryption key from JWT secrets and rejects corrupted ciphertext', async () => {
+      const { env } = await import('../src/config/environment');
+      const { encryptSecret, decryptSecret } = await import('../src/utils/crypto');
+
+      expect(env.mfaEncryptionKey).not.toBe(env.jwt.accessSecret);
+      expect(env.mfaEncryptionKey).not.toBe(env.jwt.refreshSecret);
+
+      const enc = encryptSecret('BASE32SECRETVALUE');
+      expect(decryptSecret(enc)).toBe('BASE32SECRETVALUE');
+      expect(decryptSecret('0000:1111:deadbeef')).toBe('');
+    });
+
+    it('blocks Student role from unauthorized invitations, substitute views, certificate IDOR, and leave apply IDOR', async () => {
+      if (!studentToken) return;
+
+      const invRes = await request(app)
+        .post('/api/v1/admin/invitations')
+        .set('Authorization', `Bearer ${studentToken}`)
+        .send({ email: 'fake@eduattend.edu', roleName: 'Admin' });
+      expect(invRes.status).toBe(403);
+
+      const subRes = await request(app)
+        .get('/api/v1/workflows/substitutes')
+        .set('Authorization', `Bearer ${studentToken}`);
+      expect(subRes.status).toBe(403);
+
+      const certRes = await request(app)
+        .get(`/api/v1/analytics/student-360/${studentTwoId}/certificate`)
+        .set('Authorization', `Bearer ${studentToken}`);
+      expect(certRes.status).toBe(403);
+
+      const leaveRes = await request(app)
+        .post('/api/v1/workflows/leaves/apply')
+        .set('Authorization', `Bearer ${studentToken}`)
+        .send({
+          studentId: studentTwoId,
+          type: 'OD',
+          fromDate: '2026-10-15',
+          toDate: '2026-10-15',
+          session: 'FULL',
+          noOfDays: 1,
+          reason: 'IDOR attempt',
+        });
+      expect(leaveRes.status).toBe(403);
+    });
+  });
 });

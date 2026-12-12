@@ -32,3 +32,4 @@ Every discovered module and submodule in EduAttend was audited across frontend U
 
 ## Remaining / External Environment Notes
 - Live SMTP delivery during production runs depends on valid external SMTP credentials (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) configured in deployment environment variables. Automated tests mock or intercept transporter dispatch where needed and verify rollback on SMTP failure.
+

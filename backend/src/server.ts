@@ -1,6 +1,7 @@
 import app from './app';
 import env from './config/environment';
 import { startDatabaseConnection, disconnectDatabase } from './config/database';
+import { prisma } from './prisma';
 import { redisClient } from './config/redis';
 import { getTransporter } from './services/email.service';
 
@@ -40,6 +41,7 @@ const startServer = async () => {
       server.close(async () => {
         try {
           await redisClient.quit().catch(() => {});
+          await prisma.$disconnect().catch(() => {});
           await disconnectDatabase();
           console.log('Server, Redis, and Database gracefully shut down. Exiting process.');
           process.exit(0);

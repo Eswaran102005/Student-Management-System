@@ -158,13 +158,13 @@ export const StudentSelfRegistrationPage: React.FC = () => {
     setIsLoading(true);
 
     try {
-      await api.post('/auth/student/register/send-otp', {
+      const res = await api.post('/auth/student/register/send-otp', {
         email: email.trim().toLowerCase(),
         fullName: fullName.trim(),
         registerNo: registerNo.trim() || undefined,
       });
       setOtp('');
-      setCooldown(30);
+      setCooldown(res.data?.data?.expiresInSeconds || 30);
       setStep(2);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to dispatch verification code. Please check email.');

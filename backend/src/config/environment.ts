@@ -63,6 +63,11 @@ if (
   }
 }
 
+const PLACEHOLDER_JWT_VALUES = new Set([
+  'your_jwt_access_super_secret_key_2026',
+  'your_jwt_refresh_super_secret_key_2026',
+]);
+
 const envSchema = z.object({
   PORT: z.string().default('5001').transform((val) => parseInt(val, 10)),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -85,6 +90,58 @@ const envSchema = z.object({
   SMTP_FROM: z.string().default('EduAttend Admin <noreply@eduattend.edu>'),
   CLIENT_URL: z.string().default('http://localhost:3000'),
   REDIS_URL: z.string().optional(),
+}).superRefine((data, ctx) => {
+  if (data.NODE_ENV === 'production') {
+    if (!data.MFA_ENCRYPTION_KEY) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['MFA_ENCRYPTION_KEY'],
+        message: 'MFA_ENCRYPTION_KEY is required in production and must not fallback to JWT secrets',
+      });
+    } else if (
+      data.MFA_ENCRYPTION_KEY === data.JWT_ACCESS_SECRET ||
+      data.MFA_ENCRYPTION_KEY === data.JWT_REFRESH_SECRET
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['MFA_ENCRYPTION_KEY'],
+        message: 'MFA_ENCRYPTION_KEY must be distinct from JWT secrets',
+      });
+    }
+
+    if (PLACEHOLDER_JWT_VALUES.has(data.JWT_ACCESS_SECRET)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['JWT_ACCESS_SECRET'],
+        message: 'Default placeholder JWT_ACCESS_SECRET is not allowed in production',
+      });
+    }
+    if (PLACEHOLDER_JWT_VALUES.has(data.JWT_REFRESH_SECRET)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['JWT_REFRESH_SECRET'],
+        message: 'Default placeholder JWT_REFRESH_SECRET is not allowed in production',
+      });
+    }
+    if (data.JWT_ACCESS_SECRET === data.JWT_REFRESH_SECRET) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['JWT_REFRESH_SECRET'],
+        message: 'JWT_REFRESH_SECRET must differ from JWT_ACCESS_SECRET in production',
+      });
+    }
+    if (
+      PLACEHOLDER_SMTP_VALUES.has(data.SMTP_HOST) ||
+      PLACEHOLDER_SMTP_VALUES.has(data.SMTP_USER) ||
+      PLACEHOLDER_SMTP_VALUES.has(data.SMTP_PASS)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['SMTP_HOST'],
+        message: 'Placeholder SMTP credentials are not allowed in production',
+      });
+    }
+  }
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -107,7 +164,8 @@ export const env = {
     accessExpiresIn: raw.JWT_ACCESS_EXPIRES_IN,
     refreshExpiresIn: raw.JWT_REFRESH_EXPIRES_IN,
   },
-  mfaEncryptionKey: raw.MFA_ENCRYPTION_KEY || raw.JWT_ACCESS_SECRET.padEnd(32, '0').slice(0, 32),
+  // Non-production fallback is strictly isolated from JWT secrets
+  mfaEncryptionKey: raw.MFA_ENCRYPTION_KEY || 'eduattend-dev-only-mfa-encryption-key-32chars',
   smtp: {
     host: raw.SMTP_HOST,
     port: raw.SMTP_PORT,

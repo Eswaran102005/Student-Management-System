@@ -46,3 +46,4 @@ Base prefixes mounted in `backend/src/app.ts`: `/api/v1/...` (with backward-comp
 - **`scheduler.routes.ts` (`/api/v1/scheduler`, `REPORTS`)**: `GET /`, `POST /`, `DELETE /:id`, `POST /:id/run-now`
 - **`settings.routes.ts` (`/api/v1/settings`, `FEATURE_SETTINGS`)**: `GET /features`, `PUT /features/:key`
 - **`health.routes.ts` (`/api/v1/health` & `/health`)**: `GET /liveness`, `GET /readiness`, `GET /system-health` (`Super Admin|Admin|Principal`)
+

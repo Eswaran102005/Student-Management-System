@@ -126,3 +126,4 @@ Notification Center & Messaging Hub
   │     └── Department Dropdown Announcements (`POST /api/v1/messages/announcements`) & Safe Attachments
   └── Clean Session Logout (`POST /api/v1/auth/logout`) revokes refresh session and clears cache
 ```
+

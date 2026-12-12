@@ -25,15 +25,22 @@ export const securityHeaders = helmet({
   },
 });
 
+const extraCorsOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    env.clientUrl,
+    ...extraCorsOrigins,
+    ...(env.nodeEnv !== 'production' ? ['http://localhost:3000', 'http://127.0.0.1:3000'] : []),
+  ])
+);
+
 // Production Strict CORS
 export const corsOptions = cors({
-  origin: [
-    env.clientUrl,
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-    'https://campus.eduattend.edu',
-    'https://d123456abcdef.cloudfront.net',
-  ],
+  origin: allowedOrigins,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: [

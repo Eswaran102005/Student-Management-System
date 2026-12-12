@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import os from 'os';
 import mongoose from 'mongoose';
+import { prisma } from '../prisma';
 import { redisClient, isRedisActive } from '../config/redis';
 import { getDatabaseStats } from '../config/database';
 import { getQueueMetrics } from '../services/queue.service';
@@ -14,9 +15,17 @@ router.get('/liveness', (req: Request, res: Response) => {
   res.status(200).json({ status: 'UP', timestamp: new Date().toISOString() });
 });
 
-// 2. Deep Readiness Probe (Verifies MongoDB, Redis, and Dependencies)
+// 2. Deep Readiness Probe (Verifies Prisma, MongoDB, Redis, and Dependencies)
 router.get('/readiness', async (req: Request, res: Response) => {
-  const isMongoReady = mongoose.connection.readyState === 1;
+  let isPrismaReady = false;
+  try {
+    await prisma.$runCommandRaw({ ping: 1 });
+    isPrismaReady = true;
+  } catch {
+    isPrismaReady = false;
+  }
+
+  const isMongooseReady = mongoose.connection.readyState === 1;
   let isRedisReady = false;
 
   try {
@@ -30,13 +39,14 @@ router.get('/readiness', async (req: Request, res: Response) => {
     isRedisReady = false;
   }
 
-  const isHealthy = isMongoReady;
+  const isHealthy = isPrismaReady;
   const statusCode = isHealthy ? 200 : 503;
 
   return res.status(statusCode).json({
     status: isHealthy ? 'READY' : 'NOT_READY',
     checks: {
-      mongodb: isMongoReady ? 'CONNECTED' : 'DISCONNECTED',
+      mongodb: isPrismaReady ? 'CONNECTED' : 'DISCONNECTED',
+      mongoose: isMongooseReady ? 'CONNECTED' : 'DISCONNECTED',
       valkey: isRedisReady ? 'CONNECTED' : 'DEGRADED_LOCAL',
     },
     timestamp: new Date().toISOString(),

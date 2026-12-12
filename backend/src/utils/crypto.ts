@@ -9,8 +9,7 @@ const AUTH_TAG_LENGTH = 16;
  * Derives a consistent 32-byte encryption key from the environment key
  */
 function getEncryptionKey(): Buffer {
-  const rawKey = env.mfaEncryptionKey || env.jwt.accessSecret;
-  return crypto.createHash('sha256').update(rawKey).digest();
+  return crypto.createHash('sha256').update(env.mfaEncryptionKey).digest();
 }
 
 /**
@@ -55,9 +54,8 @@ export function decryptSecret(encryptedPayload: string): string {
     let decrypted = decipher.update(ciphertextHex, 'hex', 'utf8');
     decrypted += decipher.final('utf8');
     return decrypted;
-  } catch (err) {
-    // If decryption fails, check if string is plain legacy text
-    return encryptedPayload;
+  } catch {
+    return '';
   }
 }
 

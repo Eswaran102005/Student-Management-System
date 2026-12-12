@@ -64,3 +64,4 @@ Actions: **V** = View (`canView`), **C** = Create (`canCreate`), **E** = Edit (`
 - **Account Provisioning & Escalation Policy**:
   - Public registration is strictly restricted to Students via verified email OTP + Admin approval (`/student/register/*`).
   - Only `Super Admin` may create, invite, suspend, or alter `Admin` or `Super Admin` accounts (`rbac.controller.ts`, `userManagement.controller.ts`, `staffInvitation.controller.ts`, `securityAudit.controller.ts`).
+

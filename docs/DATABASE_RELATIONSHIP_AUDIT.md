@@ -45,3 +45,4 @@ Department / Programme (code @unique)
 4. **Sequential Register Number Generation**: Scans numeric suffixes across existing students in `${progCode}-${batchYear}-${secCode}-${seq}` format so deletions never cause duplicate register number collisions.
 5. **Cascade / Sync Consistency**: `updateStudentStatus` synchronizes `Student.status` (`INACTIVE`/`DISCONTINUED` <-> `User.status = 'INACTIVE'`). `Holiday` & `NonWorkingDay` queries use `[utcStart, utcEnd) OR localStart` to avoid timezone drift across UTC vs local timestamps.
 6. **Student Registration Re-Submission**: Rejected `StudentSelfRegistration` records are safely cleared/replaced on verified re-submission while preserving `email`/`applicationId` uniqueness constraints.
+
