@@ -9,3 +9,4 @@ Aligned with `Student_Attendance_Total_Workflow_Diagram.pdf`:
 | **3. Attendance Entry & Audit** | Select Programme/Batch/Section/Date -> Working Day/Holiday/Semester Guard -> Hour Cards -> Student List -> Mark/Modify -> `$transaction` Save -> `AttendanceAudit` | `attendance.test.ts` (7/7), `workflows_portal.test.ts` (10/10) | **PASS** |
 | **4. ML/OD, Long Absent & Reporting** | Student Lookup -> Date Range & `0.5` FN/AN vs `FULL` Rules -> Overlap `409` -> Long Absent Remarks & Alerts -> Daily/Monthly/Semester Reports + PDF/Excel Exports | `leaves.test.ts` (9/9), `reports.test.ts` (10/10) | **PASS** |
 | **5. Boost-Up & Principal Review** | Proforma A/B/C Eligibility Preview -> Boost-Up Submit -> Principal Review (`BOOST_UP:approve`) -> Approve/Reject -> `AuditLog` + Notifications | `boostup.test.ts` (9/9), `e2e_workflow.test.ts` (8/8) | **PASS** |
+

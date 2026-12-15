@@ -14,3 +14,4 @@
 | Analytics, At-Risk & Student 360 | **FIXED** | Real DB calculations, Cyan/Turquoise charts, PDF certificate export |
 | Notification Center & Messaging Hub | **FIXED** | Inbox filters, threads/replies, SSE `/stream`, MIME guard, department dropdown |
 | System Health & Feature Settings | **FIXED** | Protected `/system-health`, Prisma `/health/readiness` ping, `os.loadavg()` |
+

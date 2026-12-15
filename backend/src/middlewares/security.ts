@@ -1,7 +1,8 @@
 import helmet from 'helmet';
 import cors from 'cors';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { MemoryStore, ipKeyGenerator } from 'express-rate-limit';
 import { RedisStore } from 'rate-limit-redis';
+import { Request } from 'express';
 import { redisClient, isRedisActive } from '../config/redis';
 import env from '../config/environment';
 
@@ -52,25 +53,87 @@ export const corsOptions = cors({
   ],
 });
 
-// Factory for Redis-backed distributed rate limiters
+/**
+ * Dynamic Redis-backed rate-limit store that checks live Redis connectivity per request
+ * instead of locking to MemoryStore at module import time before TCP handshake finishes.
+ */
+class AdaptiveRateLimitStore {
+  private readonly fallback = new MemoryStore();
+  private redisStore: RedisStore | null = null;
+  private readonly prefix: string;
+
+  constructor(prefix: string) {
+    this.prefix = prefix;
+  }
+
+  private getActiveStore() {
+    if (isRedisActive()) {
+      if (!this.redisStore) {
+        this.redisStore = new RedisStore({
+          prefix: this.prefix,
+          // @ts-ignore
+          sendCommand: (...args: string[]) => redisClient.call(...args),
+        });
+      }
+      return this.redisStore;
+    }
+    return this.fallback;
+  }
+
+  init(options: any) {
+    this.fallback.init(options);
+  }
+
+  async increment(key: string) {
+    const store = this.getActiveStore();
+    try {
+      return await store.increment(key);
+    } catch {
+      return this.fallback.increment(key);
+    }
+  }
+
+  async decrement(key: string) {
+    const store = this.getActiveStore();
+    try {
+      return await store.decrement(key);
+    } catch {
+      return this.fallback.decrement(key);
+    }
+  }
+
+  async resetKey(key: string) {
+    const store = this.getActiveStore();
+    try {
+      return await store.resetKey(key);
+    } catch {
+      return this.fallback.resetKey(key);
+    }
+  }
+}
+
 export const createRateLimiter = (options: {
+  name: string;
   windowMs: number;
   max: number;
   message?: string;
+  keyByUser?: boolean;
 }) => {
-  const store = isRedisActive()
-    ? new RedisStore({
-        // @ts-ignore
-        sendCommand: (...args: string[]) => redisClient.call(...args),
-      })
-    : undefined; // Falls back to in-memory store if Redis is inactive
+  const store = new AdaptiveRateLimitStore(`rl:${options.name}:`);
 
   return rateLimit({
     windowMs: options.windowMs,
     max: options.max,
-    standardHeaders: true,
+    standardHeaders: true, // Sets RateLimit-* + Retry-After on 429
     legacyHeaders: false,
-    store,
+    store: store as any,
+    keyGenerator: (req: Request) => {
+      const userId = (req as any).user?.id;
+      if (options.keyByUser && userId) {
+        return `user:${userId}`;
+      }
+      return `ip:${ipKeyGenerator(req.ip || req.socket.remoteAddress || '127.0.0.1')}`;
+    },
     skip: () => process.env.NODE_ENV === 'test',
     message: {
       success: false,
@@ -79,22 +142,40 @@ export const createRateLimiter = (options: {
   });
 };
 
-// Rate Limit Presets for 5,000 Concurrent VUs
 export const authLimiter = createRateLimiter({
-  windowMs: 15 * 60 * 1000, // 15 mins
-  max: 30, // 30 login attempts
+  name: 'auth',
+  windowMs: 15 * 60 * 1000,
+  max: 30,
   message: 'Too many authentication attempts. Please wait 15 minutes before retrying.',
 });
 
+export const otpLimiter = createRateLimiter({
+  name: 'otp',
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  message: 'Too many OTP requests. Please wait 15 minutes before retrying.',
+});
+
 export const attendanceLimiter = createRateLimiter({
-  windowMs: 60 * 1000, // 1 min
-  max: 180, // Up to 180 marks per minute per user/IP
+  name: 'attendance',
+  windowMs: 60 * 1000,
+  max: 180,
+  keyByUser: true,
   message: 'Attendance marking rate limit reached. Please wait a moment.',
 });
 
-export const generalApiLimiter = createRateLimiter({
-  windowMs: 60 * 1000, // 1 min
-  max: 1200, // 1200 requests/min per IP
-  message: 'Too many requests. Please throttle your queries.',
+export const reportLimiter = createRateLimiter({
+  name: 'reports',
+  windowMs: 60 * 1000,
+  max: 40,
+  keyByUser: true,
+  message: 'Too many report generation requests. Please retry shortly.',
 });
 
+export const generalApiLimiter = createRateLimiter({
+  name: 'general',
+  windowMs: 60 * 1000,
+  max: 300,
+  keyByUser: true,
+  message: 'API traffic spike limit exceeded. Please try again shortly.',
+});

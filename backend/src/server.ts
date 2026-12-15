@@ -4,6 +4,7 @@ import { startDatabaseConnection, disconnectDatabase } from './config/database';
 import { prisma } from './prisma';
 import { redisClient } from './config/redis';
 import { getTransporter } from './services/email.service';
+import { closeQueues } from './services/queue.service';
 
 const startServer = async () => {
   try {
@@ -40,6 +41,7 @@ const startServer = async () => {
       console.log(`\n${signal} received. Draining HTTP requests and closing connections...`);
       server.close(async () => {
         try {
+          await closeQueues().catch(() => {});
           await redisClient.quit().catch(() => {});
           await prisma.$disconnect().catch(() => {});
           await disconnectDatabase();

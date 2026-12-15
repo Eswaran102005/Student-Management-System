@@ -8,3 +8,4 @@
 | **HOD** | Department Attendance Dashboard + department-scoped metrics | `resolveUserScope` + `enforceDepartmentScope` isolate reports & messaging recipients | **PASS** |
 | **Faculty / Staff** | Faculty & Classroom Dashboard + assigned attendance, ML/OD, Long Absent, Boost-Up submit, `GET /substitutes` | Blocked (`403`) from `BOOST_UP:approve`, `USER_RIGHTS`, and Admin routes | **FIXED** |
 | **Student** | Student Portal (`/portal`) via `RoleHomeElement` + personal attendance, calendar, leave apply, messaging | `enforceStudentOwnership` blocks other students' `/portal/:id`, `/student-360/:id*`, `/leaves/apply`, `/leaves/search-student`, `/workflows/substitutes`, `/admin/invitations` (`403`) | **FIXED** |
+

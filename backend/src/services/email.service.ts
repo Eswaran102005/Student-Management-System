@@ -1,5 +1,7 @@
 import nodemailer from 'nodemailer';
 import { config } from '../config/index';
+import { smtpCircuitBreaker } from '../utils/circuitBreaker';
+import { retryWithBackoff } from '../utils/retry';
 
 let transporterPromise: Promise<nodemailer.Transporter> | null = null;
 let isUsingEthereal = false;
@@ -261,7 +263,9 @@ export async function sendStudentOtpEmail(toEmail: string, otp: string, studentN
     text: `Hello ${name},\n\nYour EduAttend student email verification code is: ${otp}\nThis code is valid for 30 seconds.\n\nSecurity Warning: Never share this code with anyone.\nIf you did not request this, please ignore this email.\n\nEduAttend Admissions Portal`,
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   if (Array.isArray((info as any).rejected) && (info as any).rejected.length > 0) {
     throw new Error(`Email recipient rejected by mail provider: ${(info as any).rejected.join(', ')}`);
   }
@@ -295,7 +299,9 @@ export async function sendStudentRegistrationConfirmationEmail(toEmail: string, 
     html: renderEduAttendEmail('Student Registration Submitted', contentHtml),
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId };
 }
 
@@ -330,7 +336,9 @@ export async function sendStudentApprovalEmail(toEmail: string, studentName: str
     html: renderEduAttendEmail('Account Activated', contentHtml),
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId };
 }
 
@@ -363,7 +371,9 @@ export async function sendStudentRejectionEmail(toEmail: string, studentName: st
     html: renderEduAttendEmail('Registration Status Notice', contentHtml),
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId };
 }
 
@@ -411,7 +421,9 @@ export async function sendStaffInvitationEmail(
     html: renderEduAttendEmail('Official Staff Invitation', contentHtml),
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId, previewUrl: undefined };
 }
 
@@ -442,7 +454,9 @@ export async function sendStaffOtpEmail(toEmail: string, otp: string) {
     text: `Your EduAttend staff email verification code is: ${otp}\nValid for 10 minutes. Never share this code with anyone.`,
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   if (Array.isArray((info as any).rejected) && (info as any).rejected.length > 0) {
     throw new Error(`Email recipient rejected by mail provider: ${(info as any).rejected.join(', ')}`);
   }
@@ -480,7 +494,9 @@ export async function sendPasswordResetEmail(toEmail: string, resetToken: string
     text: `Hello ${userName},\n\nPlease use this link to reset your password:\n${resetUrl}\n\nExpires in 30 minutes.`,
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId, previewUrl: undefined };
 }
 
@@ -526,6 +542,8 @@ export async function sendSecurityAlertEmail(
     html: renderEduAttendEmail('Security Alert', contentHtml),
   };
 
-  const info = await transporter.sendMail(mailOptions);
+  const info = await smtpCircuitBreaker.execute(() =>
+    retryWithBackoff(() => transporter.sendMail(mailOptions), { maxRetries: 1, baseDelayMs: 250 })
+  );
   return { messageId: info.messageId };
 }

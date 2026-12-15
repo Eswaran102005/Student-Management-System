@@ -6,6 +6,7 @@ import { waitForDatabaseReady } from './config/database';
 import { setupSwagger } from './config/swagger';
 import { errorHandler } from './middlewares/errorHandler';
 import { securityHeaders, corsOptions, generalApiLimiter } from './middlewares/security';
+import { globalConcurrencyLimiter } from './middlewares/concurrencyLimiter';
 import { idempotencyMiddleware } from './middlewares/idempotency';
 import { correlationIdMiddleware } from './middlewares/correlationId';
 import { noSqlSanitizer } from './middlewares/sanitizer';
@@ -108,16 +109,17 @@ export const createApp = (): Express => {
       }
       return ensureDatabaseReady(req, res, next);
     });
-    app.use(`${prefix}/auth`, authRoutes);
+    // Critical auth & attendance workflows get priority headroom via bulkhead isolation
+    app.use(`${prefix}/auth`, globalConcurrencyLimiter.middleware({ critical: true }), authRoutes);
     app.use(`${prefix}/rbac`, rbacRoutes);
     app.use(`${prefix}/masters`, masterRoutes);
     app.use(`${prefix}/calendar`, calendarRoutes);
     app.use(`${prefix}/students`, studentRoutes);
-    app.use(`${prefix}/attendance`, attendanceRoutes);
+    app.use(`${prefix}/attendance`, globalConcurrencyLimiter.middleware({ critical: true }), attendanceRoutes);
     app.use(`${prefix}/leaves`, leavesRoutes);
-    app.use(`${prefix}/reports`, reportsRoutes);
+    app.use(`${prefix}/reports`, globalConcurrencyLimiter.middleware({ critical: false }), reportsRoutes);
     app.use(`${prefix}/boost-up`, boostupRoutes);
-    app.use(`${prefix}/analytics`, analyticsRoutes);
+    app.use(`${prefix}/analytics`, globalConcurrencyLimiter.middleware({ critical: false }), analyticsRoutes);
     app.use(`${prefix}/settings`, settingsRoutes);
     app.use(`${prefix}/notifications`, notificationsRoutes);
     app.use(`${prefix}/scheduler`, schedulerRoutes);

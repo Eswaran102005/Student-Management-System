@@ -1,69 +1,57 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../prisma';
 import PDFDocument from 'pdfkit';
+import { withSingleflight } from '../utils/singleflight';
 
 // ----------------------------------------------------
 // 1. KPI CARDS
 // ----------------------------------------------------
 export async function getKPIs(req: Request, res: Response, next: NextFunction) {
   try {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
+    const data = await withSingleflight('analytics:kpis', 30, async () => {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
 
-    // Total active students
-    const totalStudents = await prisma.student.count({
-      where: { status: 'ACTIVE' },
-    });
+      const [totalStudents, todayHeaders, todayMLOD, activeSections] = await Promise.all([
+        prisma.student.count({ where: { status: 'ACTIVE' } }),
+        prisma.attendanceHeader.findMany({
+          where: { date: { gte: today, lt: tomorrow } },
+          select: { details: { select: { status: true } } },
+        }),
+        prisma.mLODEntry.count({
+          where: { fromDate: { lte: tomorrow }, toDate: { gte: today } },
+        }),
+        prisma.section.count(),
+      ]);
 
-    // Today's marked attendance headers
-    const todayHeaders = await prisma.attendanceHeader.findMany({
-      where: {
-        date: { gte: today, lt: tomorrow },
-      },
-      include: {
-        details: true,
-      },
-    });
+      let todayPresent = 0;
+      let todayAbsent = 0;
 
-    let todayPresent = 0;
-    let todayAbsent = 0;
-
-    for (const h of todayHeaders) {
-      for (const d of h.details) {
-        if (d.status === 'PRESENT') todayPresent++;
-        if (d.status === 'ABSENT') todayAbsent++;
+      for (const h of todayHeaders) {
+        for (const d of h.details) {
+          if (d.status === 'PRESENT') todayPresent++;
+          if (d.status === 'ABSENT') todayAbsent++;
+        }
       }
-    }
 
-    const todayTotal = todayPresent + todayAbsent;
-    const overallPercentage = todayTotal > 0 ? Math.round((todayPresent / todayTotal) * 1000) / 10 : 0;
+      const todayTotal = todayPresent + todayAbsent;
+      const overallPercentage = todayTotal > 0 ? Math.round((todayPresent / todayTotal) * 1000) / 10 : 0;
+      const expectedHoursToday = activeSections * 6;
+      const markedHoursToday = todayHeaders.length;
+      const pendingHoursToday = Math.max(0, expectedHoursToday - markedHoursToday);
 
-    // Today's ML/OD count
-    const todayMLOD = await prisma.mLODEntry.count({
-      where: {
-        fromDate: { lte: tomorrow },
-        toDate: { gte: today },
-      },
-    });
-
-    // Marked vs Pending hours calculation (assuming 6 standard hours per active section)
-    const activeSections = await prisma.section.count();
-    const expectedHoursToday = activeSections * 6;
-    const markedHoursToday = todayHeaders.length;
-    const pendingHoursToday = Math.max(0, expectedHoursToday - markedHoursToday);
-
-    return res.json({
-      success: true,
-      data: {
+      return {
         overallPercentage,
         markedHoursToday,
         pendingHoursToday,
         absenteesToday: todayAbsent,
         mlodCountToday: todayMLOD,
         totalActiveStudents: totalStudents,
-      },
+      };
     });
+
+    return res.json({ success: true, data });
   } catch (err) {
     next(err);
   }
@@ -140,114 +128,119 @@ export async function getTrendData(req: Request, res: Response, next: NextFuncti
 // ----------------------------------------------------
 export async function getHeatmapAndProgrammes(req: Request, res: Response, next: NextFunction) {
   try {
-    const programmes = await prisma.programme.findMany({
-      include: {
-        batches: {
+    const data = await withSingleflight('analytics:heatmap', 60, async () => {
+      const [programmes, allHeaders] = await Promise.all([
+        prisma.programme.findMany({
           include: {
-            sections: {
+            batches: {
               include: {
-                students: {
+                sections: {
                   include: {
-                    attendanceDetails: true,
-                    mlodEntries: true,
+                    _count: { select: { students: true } },
                   },
                 },
               },
             },
           },
-        },
-      },
-    });
+        }),
+        // Single batch query eliminates N+1 section header fetches
+        prisma.attendanceHeader.findMany({
+          select: {
+            sectionId: true,
+            hour: true,
+            details: { select: { status: true } },
+          },
+        }),
+      ]);
 
-    const programmeStats: any[] = [];
-    const sectionStats: any[] = [];
-    const heatmapCells: any[] = [];
-
-    const hours = [1, 2, 3, 4, 5, 6];
-
-    for (const prog of programmes) {
-      let progPresent = 0;
-      let progAbsent = 0;
-
-      for (const batch of prog.batches) {
-        for (const sec of batch.sections) {
-          let secPresent = 0;
-          let secAbsent = 0;
-          const hourCounts = new Map<number, { present: number; total: number }>();
-
-          const secHeaders = await prisma.attendanceHeader.findMany({
-            where: { programmeId: prog.id, batchId: batch.id, sectionId: sec.id },
-            include: { details: true },
-          });
-
-          for (const hdr of secHeaders) {
-            const slot = hourCounts.get(hdr.hour) || { present: 0, total: 0 };
-            for (const ad of hdr.details) {
-              slot.total++;
-              if (ad.status === 'PRESENT') {
-                slot.present++;
-                secPresent++;
-              } else if (ad.status === 'ABSENT') {
-                secAbsent++;
-              }
-            }
-            hourCounts.set(hdr.hour, slot);
-          }
-
-          progPresent += secPresent;
-          progAbsent += secAbsent;
-
-          const secTotal = secPresent + secAbsent;
-          const secPct = secTotal > 0 ? Math.round((secPresent / secTotal) * 1000) / 10 : 0;
-
-          const sectionFullName = `${prog.code} - ${sec.name}`;
-          sectionStats.push({
-            sectionId: sec.id,
-            sectionName: sectionFullName,
-            programme: prog.name,
-            totalStudents: sec.students.length,
-            percentage: secPct,
-          });
-
-          // Actual DB-backed Heatmap grid (Section x Hour)
-          for (const hr of hours) {
-            const slot = hourCounts.get(hr);
-            const hourPct = slot && slot.total > 0 ? Math.round((slot.present / slot.total) * 1000) / 10 : 0;
-            heatmapCells.push({
-              section: sectionFullName,
-              hour: `Hour ${hr}`,
-              hourNumber: hr,
-              percentage: hourPct,
-            });
-          }
+      const sectionAgg = new Map<string, Map<number, { present: number; absent: number; total: number }>>();
+      for (const hdr of allHeaders) {
+        let secMap = sectionAgg.get(hdr.sectionId);
+        if (!secMap) {
+          secMap = new Map();
+          sectionAgg.set(hdr.sectionId, secMap);
         }
+        const slot = secMap.get(hdr.hour) || { present: 0, absent: 0, total: 0 };
+        for (const ad of hdr.details) {
+          slot.total++;
+          if (ad.status === 'PRESENT') slot.present++;
+          else if (ad.status === 'ABSENT') slot.absent++;
+        }
+        secMap.set(hdr.hour, slot);
       }
 
-      const progTotal = progPresent + progAbsent;
-      const progPct = progTotal > 0 ? Math.round((progPresent / progTotal) * 1000) / 10 : 0;
+      const programmeStats: any[] = [];
+      const sectionStats: any[] = [];
+      const heatmapCells: any[] = [];
+      const hours = [1, 2, 3, 4, 5, 6];
 
-      programmeStats.push({
-        id: prog.id,
-        code: prog.code,
-        name: prog.name,
-        percentage: progPct,
-      });
-    }
+      for (const prog of programmes) {
+        let progPresent = 0;
+        let progAbsent = 0;
 
-    // Sort Top & Bottom Sections
-    sectionStats.sort((a, b) => b.percentage - a.percentage);
-    const topSections = sectionStats.slice(0, 5);
-    const bottomSections = [...sectionStats].reverse().slice(0, 5);
+        for (const batch of prog.batches) {
+          for (const sec of batch.sections) {
+            const hourCounts = sectionAgg.get(sec.id) || new Map();
+            let secPresent = 0;
+            let secAbsent = 0;
 
-    return res.json({
-      success: true,
-      data: {
+            for (const slot of hourCounts.values()) {
+              secPresent += slot.present;
+              secAbsent += slot.absent;
+            }
+
+            progPresent += secPresent;
+            progAbsent += secAbsent;
+
+            const secTotal = secPresent + secAbsent;
+            const secPct = secTotal > 0 ? Math.round((secPresent / secTotal) * 1000) / 10 : 0;
+
+            const sectionFullName = `${prog.code} - ${sec.name}`;
+            sectionStats.push({
+              sectionId: sec.id,
+              sectionName: sectionFullName,
+              programme: prog.name,
+              totalStudents: sec._count?.students ?? 0,
+              percentage: secPct,
+            });
+
+            for (const hr of hours) {
+              const slot = hourCounts.get(hr);
+              const hourPct = slot && slot.total > 0 ? Math.round((slot.present / slot.total) * 1000) / 10 : 0;
+              heatmapCells.push({
+                section: sectionFullName,
+                hour: `Hour ${hr}`,
+                hourNumber: hr,
+                percentage: hourPct,
+              });
+            }
+          }
+        }
+
+        const progTotal = progPresent + progAbsent;
+        const progPct = progTotal > 0 ? Math.round((progPresent / progTotal) * 1000) / 10 : 0;
+
+        programmeStats.push({
+          id: prog.id,
+          code: prog.code,
+          name: prog.name,
+          percentage: progPct,
+        });
+      }
+
+      sectionStats.sort((a, b) => b.percentage - a.percentage);
+      const topSections = sectionStats.slice(0, 5);
+      const bottomSections = [...sectionStats].reverse().slice(0, 5);
+
+      return {
         programmes: programmeStats,
         heatmap: heatmapCells,
         topSections,
         bottomSections,
-      },
+      };
     });
+
+    return res.json({ success: true, data });
   } catch (err) {
     next(err);
   }

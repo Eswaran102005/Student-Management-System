@@ -5,6 +5,9 @@ import { prisma } from '../prisma';
 import { redisClient, isRedisActive } from '../config/redis';
 import { getDatabaseStats } from '../config/database';
 import { getQueueMetrics } from '../services/queue.service';
+import { getAllCircuitBreakerMetrics } from '../utils/circuitBreaker';
+import { globalConcurrencyLimiter } from '../middlewares/concurrencyLimiter';
+import { getSingleflightStats } from '../utils/singleflight';
 import { authenticateToken } from '../middlewares/auth';
 import { requireRoles } from '../middlewares/rbac';
 
@@ -92,12 +95,15 @@ router.get(
             engine: isRedisActive() ? 'Redis / Valkey' : 'In-Memory Local Fallback',
             status: isRedisActive() ? 'ONLINE' : 'LOCAL_FALLBACK',
             host: process.env.REDIS_HOST || '127.0.0.1:6379',
+            singleflight: getSingleflightStats(),
           },
           queues: queueMetrics,
           concurrency: {
             configuredNodeInstances: 1,
             loadAvg: loadAvg.map((v) => Number(v.toFixed(2))),
+            adaptiveLimiter: globalConcurrencyLimiter.getMetrics(),
           },
+          circuitBreakers: getAllCircuitBreakerMetrics(),
         },
       });
     } catch (err: any) {
