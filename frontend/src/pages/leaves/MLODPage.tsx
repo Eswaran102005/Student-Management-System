@@ -172,7 +172,7 @@ export const MLODPage: React.FC = () => {
         subtitle="Manage official student duty and medical leaves with strict academic session rules."
         breadcrumbs={[{ label: 'Leaves' }, { label: 'ML / OD' }]}
         badge={
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021] flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#FF69B4]" />
             <span>Attendance Duty Integration</span>
           </span>
@@ -180,21 +180,21 @@ export const MLODPage: React.FC = () => {
       />
 
       {/* 1. Student Search Section */}
-      <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] shadow-xs space-y-3">
-        <label className="block text-xs font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1]">
+      <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-3">
+        <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
           Search Student by Register Number or Name
         </label>
         <div className="relative">
-          <Search className="w-4 h-4 text-[#81747A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Type Reg No e.g. BCA-2024-A-0001 or student name..."
-            className="w-full pl-10 pr-9 py-2.5 bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl text-xs sm:text-sm font-semibold text-[#292126] dark:text-white placeholder-[#81747A] focus:outline-none focus:ring-2 focus:ring-[#800021]/20 focus:border-[#800021] transition-all"
+            className="w-full pl-10 pr-9 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl text-xs sm:text-sm font-semibold text-[#172033] dark:text-white placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all"
           />
           {isSearching && (
-            <RefreshCw className="w-4 h-4 text-[#800021] dark:text-[#f0abb9] animate-spin absolute right-3.5 top-1/2 -translate-y-1/2" />
+            <RefreshCw className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] animate-spin absolute right-3.5 top-1/2 -translate-y-1/2" />
           )}
         </div>
 
@@ -205,7 +205,7 @@ export const MLODPage: React.FC = () => {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="border border-[#EADDE0] dark:border-[#38232c] rounded-2xl max-h-60 overflow-y-auto divide-y divide-[#f4eaec] dark:divide-[#2d1e26] bg-white dark:bg-[#1e151b] shadow-xl z-20 relative"
+              className="border border-[#E2E8F0] dark:border-[#29384D] rounded-2xl max-h-60 overflow-y-auto divide-y divide-[#f4eaec] dark:divide-[#2d1e26] bg-white dark:bg-[#172338] shadow-xl z-20 relative"
             >
               {searchResults.map((st) => (
                 <div
@@ -214,14 +214,14 @@ export const MLODPage: React.FC = () => {
                     setSelectedStudent(st);
                     setSearchQuery('');
                   }}
-                  className="p-3.5 hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] cursor-pointer flex items-center justify-between transition-colors text-left"
+                  className="p-3.5 hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] cursor-pointer flex items-center justify-between transition-colors text-left"
                 >
                   <div>
-                    <div className="font-extrabold text-xs text-[#292126] dark:text-white">
+                    <div className="font-extrabold text-xs text-[#172033] dark:text-white">
                       {st.fullName}
                     </div>
-                    <div className="text-[11px] text-[#81747A] dark:text-[#a89aa1]">
-                      <span className="font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
+                      <span className="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                         {st.registerNo}
                       </span>{' '}
                       • {st.programme.code} - {st.batch.name} (Sec {st.section.name})
@@ -239,29 +239,29 @@ export const MLODPage: React.FC = () => {
       {selectedStudent ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Selected Student Details Card */}
-          <div className="p-6 rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] shadow-xs space-y-4 h-fit">
-            <div className="flex items-center justify-between pb-3 border-b border-[#EADDE0] dark:border-[#38232c]">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1]">
+          <div className="p-6 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-4 h-fit">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0] dark:border-[#29384D]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
                 Selected Candidate
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] hover:underline"
+                className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
               >
                 Change
               </button>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#800021] to-[#881144] text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">
                 {selectedStudent.fullName.charAt(0)}
               </div>
               <div className="min-w-0">
-                <h3 className="font-extrabold text-sm text-[#292126] dark:text-white truncate">
+                <h3 className="font-extrabold text-sm text-[#172033] dark:text-white truncate">
                   {selectedStudent.fullName}
                 </h3>
-                <p className="font-mono text-xs font-bold text-[#800021] dark:text-[#f0abb9]">
+                <p className="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]">
                   {selectedStudent.registerNo}
                 </p>
               </div>
@@ -269,19 +269,19 @@ export const MLODPage: React.FC = () => {
 
             <div className="space-y-2 text-xs pt-2 border-t border-[#f4eaec] dark:border-[#2d1e26]">
               <div className="flex justify-between">
-                <span className="text-[#81747A] dark:text-[#a89aa1]">Programme:</span>
-                <span className="font-bold text-[#292126] dark:text-white">
+                <span className="text-[#64748B] dark:text-[#A7B4C8]">Programme:</span>
+                <span className="font-bold text-[#172033] dark:text-white">
                   {selectedStudent.programme.name}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#81747A] dark:text-[#a89aa1]">Batch / Section:</span>
-                <span className="font-bold text-[#292126] dark:text-white">
+                <span className="text-[#64748B] dark:text-[#A7B4C8]">Batch / Section:</span>
+                <span className="font-bold text-[#172033] dark:text-white">
                   {selectedStudent.batch.name} (Sec {selectedStudent.section.name})
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#81747A] dark:text-[#a89aa1]">Mobile:</span>
+                <span className="text-[#64748B] dark:text-[#A7B4C8]">Mobile:</span>
                 <span className="font-mono font-medium">{selectedStudent.contactNo}</span>
               </div>
             </div>
@@ -291,15 +291,15 @@ export const MLODPage: React.FC = () => {
           <div className="lg:col-span-2 space-y-6">
             <form
               onSubmit={handleSubmit}
-              className="p-6 sm:p-7 rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] shadow-xs space-y-5"
+              className="p-6 sm:p-7 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-5"
             >
-              <h3 className="text-sm font-extrabold text-[#292126] dark:text-white pb-3 border-b border-[#EADDE0] dark:border-[#38232c]">
+              <h3 className="text-sm font-extrabold text-[#172033] dark:text-white pb-3 border-b border-[#E2E8F0] dark:border-[#29384D]">
                 Record Leave Authorization
               </h3>
 
               {/* Leave Type Toggle */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-2">
                   Leave Type
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -308,8 +308,8 @@ export const MLODPage: React.FC = () => {
                     onClick={() => setFormData((p) => ({ ...p, type: 'ML' }))}
                     className={`p-3.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       formData.type === 'ML'
-                        ? 'bg-[#800021] text-white border-[#800021] shadow-md'
-                        : 'bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] dark:text-[#a89aa1] border-[#EADDE0] dark:border-[#38232c]'
+                        ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-md'
+                        : 'bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] dark:text-[#A7B4C8] border-[#E2E8F0] dark:border-[#29384D]'
                     }`}
                   >
                     <Stethoscope className="w-4 h-4" />
@@ -321,8 +321,8 @@ export const MLODPage: React.FC = () => {
                     onClick={() => setFormData((p) => ({ ...p, type: 'OD' }))}
                     className={`p-3.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       formData.type === 'OD'
-                        ? 'bg-[#243A66] text-white border-[#243A66] shadow-md'
-                        : 'bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] dark:text-[#a89aa1] border-[#EADDE0] dark:border-[#38232c]'
+                        ? 'bg-[#1D4ED8] text-white border-[#1D4ED8] shadow-md'
+                        : 'bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] dark:text-[#A7B4C8] border-[#E2E8F0] dark:border-[#29384D]'
                     }`}
                   >
                     <Briefcase className="w-4 h-4" />
@@ -334,13 +334,13 @@ export const MLODPage: React.FC = () => {
               {/* Duration and Session Rules */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                     No. of Days
                   </label>
                   <select
                     value={formData.noOfDays}
                     onChange={(e) => handleDaysChange(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
                   >
                     <option value={0.5}>0.5 Day (Half Day)</option>
                     <option value={1}>1.0 Day (Full Day)</option>
@@ -351,14 +351,14 @@ export const MLODPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                     Session Slot
                   </label>
                   <select
                     value={formData.session}
                     onChange={(e) => setFormData((p) => ({ ...p, session: e.target.value as any }))}
                     disabled={formData.noOfDays >= 1}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-bold disabled:opacity-50"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold disabled:opacity-50"
                   >
                     {formData.noOfDays === 0.5 ? (
                       <>
@@ -375,27 +375,27 @@ export const MLODPage: React.FC = () => {
               {/* Date Ranges */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                     From Date
                   </label>
                   <input
                     type="date"
                     value={formData.fromDate}
                     onChange={(e) => setFormData((p) => ({ ...p, fromDate: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                     To Date
                   </label>
                   <input
                     type="date"
                     value={formData.toDate}
                     onChange={(e) => setFormData((p) => ({ ...p, toDate: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
                     required
                   />
                 </div>
@@ -403,7 +403,7 @@ export const MLODPage: React.FC = () => {
 
               {/* Remarks */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                   Authorized Remarks / Medical Certificate Details
                 </label>
                 <input
@@ -411,7 +411,7 @@ export const MLODPage: React.FC = () => {
                   value={formData.reason}
                   onChange={(e) => setFormData((p) => ({ ...p, reason: e.target.value }))}
                   placeholder="e.g. State level symposium paper presentation"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white text-xs"
                 />
               </div>
 
@@ -420,7 +420,7 @@ export const MLODPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saveMutation.isPending}
-                  className="px-6 py-2.5 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-lg transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-lg transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   {saveMutation.isPending ? (
                     <>
@@ -438,16 +438,16 @@ export const MLODPage: React.FC = () => {
             </form>
 
             {/* Past History */}
-            <div className="p-6 rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] shadow-xs space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#EADDE0] dark:border-[#38232c]">
-                <History className="w-4 h-4 text-[#800021] dark:text-[#f0abb9]" />
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#292126] dark:text-white">
+            <div className="p-6 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8F0] dark:border-[#29384D]">
+                <History className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
                   Student Leave Record History
                 </h4>
               </div>
 
               {isHistoryLoading ? (
-                <p className="text-xs text-[#81747A] animate-pulse">Loading history...</p>
+                <p className="text-xs text-[#64748B] animate-pulse">Loading history...</p>
               ) : mlodHistory && mlodHistory.length > 0 ? (
                 <div className="divide-y divide-[#f4eaec] dark:divide-[#2d1e26] text-xs">
                   {mlodHistory.map((h) => (
@@ -455,18 +455,18 @@ export const MLODPage: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <StatusBadge status={h.type} size="sm" />
-                          <span className="font-bold text-[#292126] dark:text-white">
+                          <span className="font-bold text-[#172033] dark:text-white">
                             {h.noOfDays} Day ({h.session})
                           </span>
                         </div>
                         {h.reason && (
-                          <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1] mt-0.5">
+                          <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] mt-0.5">
                             {h.reason}
                           </p>
                         )}
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-mono text-[#81747A]">
+                        <span className="text-[11px] font-mono text-[#64748B]">
                           {new Date(h.fromDate).toLocaleDateString()}
                           {h.toDate && h.toDate !== h.fromDate ? ` – ${new Date(h.toDate).toLocaleDateString()}` : ''}
                         </span>
@@ -484,7 +484,7 @@ export const MLODPage: React.FC = () => {
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#81747A] dark:text-[#a89aa1]">
+                <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
                   No past ML/OD entries found for this student.
                 </p>
               )}
@@ -493,16 +493,16 @@ export const MLODPage: React.FC = () => {
         </div>
       ) : (
         /* Empty State */
-        <div className="p-12 rounded-3xl border border-dashed border-[#EADDE0] dark:border-[#38232c] text-center space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] flex items-center justify-center mx-auto text-[#800021] dark:text-[#f0abb9]">
+        <div className="p-12 rounded-3xl border border-dashed border-[#E2E8F0] dark:border-[#29384D] text-center space-y-3">
+          <div className="w-14 h-14 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-center mx-auto text-[#2563EB] dark:text-[#60A5FA]">
             <Search className="w-6 h-6 opacity-60" />
           </div>
-          <h3 className="font-extrabold text-sm text-[#292126] dark:text-white">
+          <h3 className="font-extrabold text-sm text-[#172033] dark:text-white">
             No Student Selected
           </h3>
-          <p className="text-xs text-[#81747A] dark:text-[#a89aa1] max-w-sm mx-auto">
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] max-w-sm mx-auto">
             Use the search bar above to look up an active student by Register Number (e.g.{' '}
-            <code className="font-mono text-[#800021] dark:text-[#f0abb9]">BCA-2024-A-0001</code>) to apply
+            <code className="font-mono text-[#2563EB] dark:text-[#60A5FA]">BCA-2024-A-0001</code>) to apply
             Medical Leave or On Duty credit.
           </p>
         </div>

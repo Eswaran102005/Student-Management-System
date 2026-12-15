@@ -280,8 +280,8 @@ export const ReportsPage: React.FC = () => {
         subtitle="Comprehensive daily hour tracking, monthly aggregates, semester eligibility & boost-up analytics."
         breadcrumbs={[{ label: 'Reports' }, { label: `${activeTab.replace('_', ' ').toUpperCase()} Report` }]}
         badge={
-          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#881144] dark:text-[#f0abb9]" />
+          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB] flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#881144] dark:text-[#60A5FA]" />
             <span>Official Records</span>
           </span>
         }
@@ -354,17 +354,17 @@ export const ReportsPage: React.FC = () => {
       />
 
       {/* 4. Filter Toolbar */}
-      <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] p-5 sm:p-6">
+      <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] p-5 sm:p-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end text-xs">
           {/* Programme */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
               Programme
             </label>
             <select
               value={selectedProgramme}
               onChange={(e) => handleProgrammeChange(e.target.value)}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             >
               <option value="">Select Programme</option>
               {programmes.map((p) => (
@@ -377,14 +377,14 @@ export const ReportsPage: React.FC = () => {
 
           {/* Batch */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
               Batch
             </label>
             <select
               value={selectedBatch}
               onChange={(e) => handleBatchChange(e.target.value)}
               disabled={!selectedProgramme}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20 disabled:opacity-50"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 disabled:opacity-50"
             >
               <option value="">Select Batch</option>
               {batches.map((b) => (
@@ -397,14 +397,14 @@ export const ReportsPage: React.FC = () => {
 
           {/* Section */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
               Section
             </label>
             <select
               value={selectedSection}
               onChange={(e) => setSelectedSection(e.target.value)}
               disabled={!selectedBatch}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20 disabled:opacity-50"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 disabled:opacity-50"
             >
               <option value="">Select Section</option>
               {sections.map((s) => (
@@ -418,41 +418,41 @@ export const ReportsPage: React.FC = () => {
           {/* Dynamic Filter depending on tab */}
           {activeTab === 'daily' && (
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                 Attendance Date
               </label>
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               />
             </div>
           )}
 
           {activeTab === 'monthly' && (
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                 Month & Year
               </label>
               <input
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               />
             </div>
           )}
 
           {activeTab === 'semester' && (
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                 Semester
               </label>
               <select
                 value={selectedSemester}
                 onChange={(e) => setSelectedSemester(e.target.value)}
-                className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               >
                 <option value="">Active Semester</option>
                 {semestersData?.map((sem: any) => (
@@ -467,13 +467,13 @@ export const ReportsPage: React.FC = () => {
           {activeTab === 'boost_up' && (
             <>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                   Proforma Category
                 </label>
                 <select
                   value={selectedProforma}
                   onChange={(e) => setSelectedProforma(e.target.value)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                 >
                   <option value="">All Proformas</option>
                   {reportData?.proformas?.map((pf: any) => (
@@ -484,14 +484,14 @@ export const ReportsPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
                   Month Filter
                 </label>
                 <input
                   type="month"
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl px-3 py-2 text-[#292126] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl px-3 py-2 text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                 />
               </div>
             </>
@@ -499,17 +499,17 @@ export const ReportsPage: React.FC = () => {
 
           {/* Student Search */}
           <div className="lg:col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#81747A] dark:text-[#a89aa1] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
               Search by Reg No / Name
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-[#81747A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Filter by register number or name..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-xs pl-9 pr-3 py-2 bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl text-[#292126] dark:text-white font-semibold placeholder-[#81747A] focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                className="w-full text-xs pl-9 pr-3 py-2 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl text-[#172033] dark:text-white font-semibold placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               />
             </div>
           </div>
@@ -531,40 +531,40 @@ export const ReportsPage: React.FC = () => {
 
       {/* Main Content Area */}
       {!isConfigured ? (
-        <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] p-12 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-[#FFF8F6] dark:bg-[#140D11] mx-auto flex items-center justify-center text-[#81747A] mb-3">
-            <Filter className="w-6 h-6 text-[#800021] dark:text-[#f0abb9]" />
+        <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] p-12 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] mx-auto flex items-center justify-center text-[#64748B] mb-3">
+            <Filter className="w-6 h-6 text-[#2563EB] dark:text-[#60A5FA]" />
           </div>
-          <h3 className="text-sm font-bold text-[#292126] dark:text-white">Select Section Hierarchy</h3>
-          <p className="text-xs text-[#81747A] dark:text-[#a89aa1] max-w-sm mx-auto mt-1">
+          <h3 className="text-sm font-bold text-[#172033] dark:text-white">Select Section Hierarchy</h3>
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] max-w-sm mx-auto mt-1">
             Please pick a Programme, Batch, and Section from the toolbar above to generate this report.
           </p>
         </div>
       ) : isLoading ? (
-        <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] p-12 text-center space-y-3">
-          <div className="animate-spin w-8 h-8 border-3 border-[#800021] border-t-transparent rounded-full mx-auto" />
-          <p className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Calculating report metrics...</p>
+        <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] p-12 text-center space-y-3">
+          <div className="animate-spin w-8 h-8 border-3 border-[#2563EB] border-t-transparent rounded-full mx-auto" />
+          <p className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Calculating report metrics...</p>
         </div>
       ) : (
         <div className="space-y-4">
           {/* TAB 1: DAILY ATTENDANCE REPORT */}
           {activeTab === 'daily' && (
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6]/70 dark:bg-[#140D11]/70 border-b border-[#EADDE0] dark:border-[#38232c] flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB]/70 dark:bg-[#111C2E]/70 border-b border-[#E2E8F0] dark:border-[#29384D] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Date:</span>
-                  <span className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4] dark:bg-[#400010] px-2 py-0.5 rounded-lg border border-[#f0abb9] dark:border-[#800021]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Date:</span>
+                  <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1E2E4A] px-2 py-0.5 rounded-lg border border-[#60A5FA] dark:border-[#2563EB]">
                     {selectedDate}
                   </span>
-                  <span className="text-xs text-[#EADDE0] dark:text-[#38232c]">|</span>
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Scheduled:</span>
-                  <span className="text-xs font-bold text-[#292126] dark:text-white">
+                  <span className="text-xs text-[#E2E8F0] dark:text-[#29384D]">|</span>
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Scheduled:</span>
+                  <span className="text-xs font-bold text-[#172033] dark:text-white">
                     {reportData?.totalHoursScheduled || 0} Hours
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge status={reportData?.isMarked ? 'SUCCESS' : 'PENDING'} label={reportData?.isMarked ? 'Attendance Marked' : 'Pending'} size="sm" />
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">
                     {reportData?.students?.length || 0} Students
                   </span>
                 </div>
@@ -573,7 +573,7 @@ export const ReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#243A66] text-white uppercase text-[10px] tracking-wider font-bold">
+                    <tr className="bg-[#1D4ED8] text-white uppercase text-[10px] tracking-wider font-bold">
                       <th className="py-3 px-4 w-12 text-center">#</th>
                       <th className="py-3 px-4">Register Number</th>
                       <th className="py-3 px-4">Student Name</th>
@@ -588,10 +588,10 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-4 text-right">Daily %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EADDE0]/60 dark:divide-[#38232c]/60 text-[#292126] dark:text-white">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#29384D]/60 text-[#172033] dark:text-white">
                     {reportData?.students?.length === 0 ? (
                       <tr>
-                        <td colSpan={12} className="py-8 text-center text-[#81747A]">
+                        <td colSpan={12} className="py-8 text-center text-[#64748B]">
                           No students found matching your criteria.
                         </td>
                       </tr>
@@ -634,14 +634,14 @@ export const ReportsPage: React.FC = () => {
                         };
 
                         return (
-                          <tr key={student.id} className="hover:bg-[#FFF8F6]/60 dark:hover:bg-[#271a21]/50 transition-colors">
-                            <td className="py-3 px-4 text-center font-mono text-[#81747A] text-[11px]">
+                          <tr key={student.id} className="hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors">
+                            <td className="py-3 px-4 text-center font-mono text-[#64748B] text-[11px]">
                               {idx + 1}
                             </td>
-                            <td className="py-3 px-4 font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                            <td className="py-3 px-4 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                               {student.registerNo}
                             </td>
-                            <td className="py-3 px-4 font-semibold text-[#292126] dark:text-white">
+                            <td className="py-3 px-4 font-semibold text-[#172033] dark:text-white">
                               <div className="flex items-center gap-2">
                                 <span>{student.fullName}</span>
                                 {student.studentStatus === 'LONG_ABSENT' && (
@@ -686,21 +686,21 @@ export const ReportsPage: React.FC = () => {
 
           {/* TAB 2: MONTHLY ATTENDANCE REPORT */}
           {activeTab === 'monthly' && (
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6]/70 dark:bg-[#140D11]/70 border-b border-[#EADDE0] dark:border-[#38232c] flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB]/70 dark:bg-[#111C2E]/70 border-b border-[#E2E8F0] dark:border-[#29384D] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Month:</span>
-                  <span className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4] dark:bg-[#400010] px-2 py-0.5 rounded-lg border border-[#f0abb9] dark:border-[#800021]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Month:</span>
+                  <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1E2E4A] px-2 py-0.5 rounded-lg border border-[#60A5FA] dark:border-[#2563EB]">
                     {selectedMonth}
                   </span>
-                  <span className="text-xs text-[#EADDE0] dark:text-[#38232c]">|</span>
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Marked Hours:</span>
-                  <span className="text-xs font-bold text-[#292126] dark:text-white">
+                  <span className="text-xs text-[#E2E8F0] dark:text-[#29384D]">|</span>
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Marked Hours:</span>
+                  <span className="text-xs font-bold text-[#172033] dark:text-white">
                     {reportData?.totalHoursMarked || 0} Hours
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">
                     {reportData?.students?.length || 0} Students
                   </span>
                 </div>
@@ -709,7 +709,7 @@ export const ReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#243A66] text-white uppercase text-[10px] tracking-wider font-bold">
+                    <tr className="bg-[#1D4ED8] text-white uppercase text-[10px] tracking-wider font-bold">
                       <th className="py-3 px-4 w-12 text-center">#</th>
                       <th className="py-3 px-4">Register Number</th>
                       <th className="py-3 px-4">Student Name</th>
@@ -720,23 +720,23 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-4 text-right">Monthly %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EADDE0]/60 dark:divide-[#38232c]/60 text-[#292126] dark:text-white">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#29384D]/60 text-[#172033] dark:text-white">
                     {reportData?.students?.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-[#81747A]">
+                        <td colSpan={8} className="py-8 text-center text-[#64748B]">
                           No attendance records found for this month.
                         </td>
                       </tr>
                     ) : (
                       reportData?.students?.map((student: any, idx: number) => (
-                        <tr key={student.id} className="hover:bg-[#FFF8F6]/60 dark:hover:bg-[#271a21]/50 transition-colors">
-                          <td className="py-3 px-4 text-center font-mono text-[#81747A] text-[11px]">
+                        <tr key={student.id} className="hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors">
+                          <td className="py-3 px-4 text-center font-mono text-[#64748B] text-[11px]">
                             {idx + 1}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                          <td className="py-3 px-4 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                             {student.registerNo}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#292126] dark:text-white">
+                          <td className="py-3 px-4 font-semibold text-[#172033] dark:text-white">
                             <div className="flex items-center gap-2">
                               <span>{student.fullName}</span>
                               {student.studentStatus === 'LONG_ABSENT' && (
@@ -746,7 +746,7 @@ export const ReportsPage: React.FC = () => {
                               )}
                             </div>
                           </td>
-                          <td className="py-3 px-3 text-center font-medium text-[#81747A] dark:text-[#a89aa1]">
+                          <td className="py-3 px-3 text-center font-medium text-[#64748B] dark:text-[#A7B4C8]">
                             {student.totalHours}
                           </td>
                           <td className="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">
@@ -782,21 +782,21 @@ export const ReportsPage: React.FC = () => {
 
           {/* TAB 3: SEMESTER ATTENDANCE REPORT */}
           {activeTab === 'semester' && (
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6]/70 dark:bg-[#140D11]/70 border-b border-[#EADDE0] dark:border-[#38232c] flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB]/70 dark:bg-[#111C2E]/70 border-b border-[#E2E8F0] dark:border-[#29384D] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Semester:</span>
-                  <span className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4] dark:bg-[#400010] px-2 py-0.5 rounded-lg border border-[#f0abb9] dark:border-[#800021]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Semester:</span>
+                  <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1E2E4A] px-2 py-0.5 rounded-lg border border-[#60A5FA] dark:border-[#2563EB]">
                     {reportData?.semester?.name || 'Current'}
                   </span>
-                  <span className="text-xs text-[#EADDE0] dark:text-[#38232c]">|</span>
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Semester Hours:</span>
-                  <span className="text-xs font-bold text-[#292126] dark:text-white">
+                  <span className="text-xs text-[#E2E8F0] dark:text-[#29384D]">|</span>
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Semester Hours:</span>
+                  <span className="text-xs font-bold text-[#172033] dark:text-white">
                     {reportData?.totalHoursMarked || 0} Hours
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">
                     {reportData?.students?.length || 0} Students
                   </span>
                 </div>
@@ -805,7 +805,7 @@ export const ReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#243A66] text-white uppercase text-[10px] tracking-wider font-bold">
+                    <tr className="bg-[#1D4ED8] text-white uppercase text-[10px] tracking-wider font-bold">
                       <th className="py-3 px-4 w-12 text-center">#</th>
                       <th className="py-3 px-4">Register Number</th>
                       <th className="py-3 px-4">Student Name</th>
@@ -816,23 +816,23 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-4 text-center">Proforma Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EADDE0]/60 dark:divide-[#38232c]/60 text-[#292126] dark:text-white">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#29384D]/60 text-[#172033] dark:text-white">
                     {reportData?.students?.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-[#81747A]">
+                        <td colSpan={8} className="py-8 text-center text-[#64748B]">
                           No students found in this semester.
                         </td>
                       </tr>
                     ) : (
                       reportData?.students?.map((student: any, idx: number) => (
-                        <tr key={student.id} className="hover:bg-[#FFF8F6]/60 dark:hover:bg-[#271a21]/50 transition-colors">
-                          <td className="py-3 px-4 text-center font-mono text-[#81747A] text-[11px]">
+                        <tr key={student.id} className="hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors">
+                          <td className="py-3 px-4 text-center font-mono text-[#64748B] text-[11px]">
                             {idx + 1}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                          <td className="py-3 px-4 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                             {student.registerNo}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#292126] dark:text-white">
+                          <td className="py-3 px-4 font-semibold text-[#172033] dark:text-white">
                             <div className="flex items-center gap-2">
                               <span>{student.fullName}</span>
                               {student.studentStatus === 'LONG_ABSENT' && (
@@ -842,7 +842,7 @@ export const ReportsPage: React.FC = () => {
                               )}
                             </div>
                           </td>
-                          <td className="py-3 px-3 text-center font-medium text-[#81747A] dark:text-[#a89aa1]">
+                          <td className="py-3 px-3 text-center font-medium text-[#64748B] dark:text-[#A7B4C8]">
                             {student.totalHours}
                           </td>
                           <td className="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">
@@ -893,15 +893,15 @@ export const ReportsPage: React.FC = () => {
 
           {/* TAB 4: ATTENDANCE BOOST UP REPORT */}
           {activeTab === 'boost_up' && (
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl sm:rounded-3xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6]/70 dark:bg-[#140D11]/70 border-b border-[#EADDE0] dark:border-[#38232c] flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB]/70 dark:bg-[#111C2E]/70 border-b border-[#E2E8F0] dark:border-[#29384D] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#81747A] dark:text-[#a89aa1]">Requests Logged:</span>
-                  <span className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4] dark:bg-[#400010] px-2 py-0.5 rounded-lg border border-[#f0abb9] dark:border-[#800021]">
+                  <span className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">Requests Logged:</span>
+                  <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1E2E4A] px-2 py-0.5 rounded-lg border border-[#60A5FA] dark:border-[#2563EB]">
                     {reportData?.requests?.length || 0} Records
                   </span>
                 </div>
-                <div className="text-xs text-[#81747A] dark:text-[#a89aa1] font-medium">
+                <div className="text-xs text-[#64748B] dark:text-[#A7B4C8] font-medium">
                   Principal approval required for all Proforma Boost-Up entries
                 </div>
               </div>
@@ -909,7 +909,7 @@ export const ReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#243A66] text-white uppercase text-[10px] tracking-wider font-bold">
+                    <tr className="bg-[#1D4ED8] text-white uppercase text-[10px] tracking-wider font-bold">
                       <th className="py-3 px-4 w-12 text-center">#</th>
                       <th className="py-3 px-4">Register Number</th>
                       <th className="py-3 px-4">Student Name</th>
@@ -921,32 +921,32 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-4">Approved By</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EADDE0]/60 dark:divide-[#38232c]/60 text-[#292126] dark:text-white">
+                  <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#29384D]/60 text-[#172033] dark:text-white">
                     {reportData?.requests?.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="py-8 text-center text-[#81747A]">
+                        <td colSpan={9} className="py-8 text-center text-[#64748B]">
                           No Boost Up requests found matching criteria.
                         </td>
                       </tr>
                     ) : (
                       reportData?.requests?.map((req: any, idx: number) => (
-                        <tr key={req.id} className="hover:bg-[#FFF8F6]/60 dark:hover:bg-[#271a21]/50 transition-colors">
-                          <td className="py-3 px-4 text-center font-mono text-[#81747A] text-[11px]">
+                        <tr key={req.id} className="hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors">
+                          <td className="py-3 px-4 text-center font-mono text-[#64748B] text-[11px]">
                             {idx + 1}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                          <td className="py-3 px-4 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                             {req.student?.registerNo}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#292126] dark:text-white">
+                          <td className="py-3 px-4 font-semibold text-[#172033] dark:text-white">
                             {req.student?.fullName}
                           </td>
-                          <td className="py-3 px-4 font-medium text-[#81747A] dark:text-[#a89aa1]">
+                          <td className="py-3 px-4 font-medium text-[#64748B] dark:text-[#A7B4C8]">
                             {req.proforma?.code} - {req.proforma?.name}
                           </td>
-                          <td className="py-3 px-3 text-center font-mono font-semibold text-[#292126] dark:text-white">
+                          <td className="py-3 px-3 text-center font-mono font-semibold text-[#172033] dark:text-white">
                             {req.currentPercentage}%
                           </td>
-                          <td className="py-3 px-3 text-center font-mono font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4]/50 dark:bg-[#400010]/30">
+                          <td className="py-3 px-3 text-center font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF]/50 dark:bg-[#1E2E4A]/30">
                             +{req.boostUpPercentage}%
                           </td>
                           <td className="py-3 px-3 text-center font-mono font-semibold text-amber-700 dark:text-amber-400">
@@ -955,7 +955,7 @@ export const ReportsPage: React.FC = () => {
                           <td className="py-3 px-4 text-center">
                             <StatusBadge status={req.status || 'PENDING'} size="sm" />
                           </td>
-                          <td className="py-3 px-4 text-[11px] text-[#81747A] dark:text-[#a89aa1]">
+                          <td className="py-3 px-4 text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
                             {req.approvedBy?.fullName || 'Pending Review'}
                           </td>
                         </tr>

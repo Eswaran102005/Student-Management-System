@@ -16,10 +16,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F7FB] dark:bg-[#080F1D]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F7FB] dark:bg-[#0B1220]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 text-[#0891B2] dark:text-[#22B8E6] animate-spin" />
-          <p className="text-sm text-[#64748B] dark:text-[#A7B4C5] font-medium">Loading session...</p>
+          <Loader2 className="w-8 h-8 text-[#2563EB] dark:text-[#60A5FA] animate-spin" />
+          <p className="text-sm text-[#64748B] dark:text-[#A7B4C8] font-medium">Loading session...</p>
         </div>
       </div>
     );
@@ -36,7 +36,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           !
         </div>
         <h2 className="text-lg font-bold text-[#172033] dark:text-[#F8FAFC]">Access Restricted</h2>
-        <p className="text-sm text-[#64748B] dark:text-[#A7B4C5] mt-2">
+        <p className="text-sm text-[#64748B] dark:text-[#A7B4C8] mt-2">
           You do not have permission to access the <strong>{moduleCode}</strong> module.
         </p>
       </div>

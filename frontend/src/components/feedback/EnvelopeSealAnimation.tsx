@@ -50,7 +50,7 @@ export const EnvelopeSealAnimation: React.FC<EnvelopeSealAnimationProps> = ({
                 key="envelope"
                 className="relative w-64 h-44 rounded-2xl shadow-2xl flex items-center justify-center overflow-visible"
                 style={{
-                  background: 'linear-gradient(135deg, #800021 0%, #5a0017 100%)',
+                  background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                   boxShadow: '0 25px 50px -12px rgba(128, 0, 33, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
                 }}
                 animate={
@@ -75,10 +75,10 @@ export const EnvelopeSealAnimation: React.FC<EnvelopeSealAnimationProps> = ({
                       : { y: 10, opacity: 0.7 }
                   }
                 >
-                  <div className="w-16 h-2 bg-[#800021]/30 rounded-full" />
-                  <div className="w-full h-1.5 bg-[#81747A]/20 rounded-full" />
-                  <div className="w-3/4 h-1.5 bg-[#81747A]/20 rounded-full" />
-                  <div className="w-1/2 h-1.5 bg-[#81747A]/20 rounded-full" />
+                  <div className="w-16 h-2 bg-[#2563EB]/30 rounded-full" />
+                  <div className="w-full h-1.5 bg-[#64748B]/20 rounded-full" />
+                  <div className="w-3/4 h-1.5 bg-[#64748B]/20 rounded-full" />
+                  <div className="w-1/2 h-1.5 bg-[#64748B]/20 rounded-full" />
                 </motion.div>
 
                 {/* ENVELOPE BODY FRONT V-SHAPE */}
@@ -134,7 +134,7 @@ export const EnvelopeSealAnimation: React.FC<EnvelopeSealAnimationProps> = ({
                   <motion.div
                     className="absolute z-40 w-16 h-16 rounded-full flex items-center justify-center"
                     style={{
-                      background: 'radial-gradient(circle at 35% 35%, #D4AF37 0%, #AA771C 50%, #800021 100%)',
+                      background: 'radial-gradient(circle at 35% 35%, #D4AF37 0%, #AA771C 50%, #2563EB 100%)',
                       boxShadow:
                         '0 10px 25px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.5)',
                       border: '2px solid rgba(255, 215, 0, 0.6)',
@@ -155,7 +155,7 @@ export const EnvelopeSealAnimation: React.FC<EnvelopeSealAnimationProps> = ({
 
                     {/* WAX DRIPS DETAIL */}
                     <div className="absolute -bottom-1 left-2 w-3 h-3 bg-[#AA771C] rounded-full blur-[0.5px]" />
-                    <div className="absolute -bottom-1.5 right-3 w-2.5 h-2.5 bg-[#800021] rounded-full blur-[0.5px]" />
+                    <div className="absolute -bottom-1.5 right-3 w-2.5 h-2.5 bg-[#2563EB] rounded-full blur-[0.5px]" />
                   </motion.div>
                 )}
               </motion.div>
@@ -180,7 +180,7 @@ export const EnvelopeSealAnimation: React.FC<EnvelopeSealAnimationProps> = ({
           transition={{ duration: 0.3 }}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-semibold tracking-wide border border-white/10 mb-2">
-            <Send className="w-3.5 h-3.5 text-[#f0abb9] animate-spin" />
+            <Send className="w-3.5 h-3.5 text-[#60A5FA] animate-spin" />
             {stage === 'FOLDING' && 'Inserting Letter into Institutional Envelope...'}
             {stage === 'SEALING' && 'Stamping Official Crest Wax Seal...'}
             {stage === 'FLYING' && 'Dispatched into Carrier Transit...'}

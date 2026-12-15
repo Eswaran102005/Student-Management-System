@@ -58,12 +58,12 @@ export const SessionManagementPage: React.FC = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EADDE0] dark:border-[#38232c]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0] dark:border-[#29384D]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#292126] dark:text-white flex items-center gap-2">
-            <Shield className="w-6 h-6 text-[#800021] dark:text-[#f0abb9]" /> Active Devices & Sessions
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#172033] dark:text-white flex items-center gap-2">
+            <Shield className="w-6 h-6 text-[#2563EB] dark:text-[#60A5FA]" /> Active Devices & Sessions
           </h1>
-          <p className="text-xs text-[#81747A] dark:text-[#a89aa1] mt-1">
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-1">
             Manage your authenticated logins, active browsers, and revoke suspicious devices.
           </p>
         </div>
@@ -71,7 +71,7 @@ export const SessionManagementPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => refetch()}
-            className="p-2 border border-[#EADDE0] dark:border-[#38232c] rounded-xl hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] text-[#81747A] cursor-pointer"
+            className="p-2 border border-[#E2E8F0] dark:border-[#29384D] rounded-xl hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] text-[#64748B] cursor-pointer"
             title="Refresh sessions"
           >
             <RefreshCw className="w-4 h-4" />
@@ -102,9 +102,9 @@ export const SessionManagementPage: React.FC = () => {
 
       {/* Sessions Grid */}
       {isLoading ? (
-        <div className="p-12 text-center text-xs text-[#81747A]">Loading active device sessions...</div>
+        <div className="p-12 text-center text-xs text-[#64748B]">Loading active device sessions...</div>
       ) : sessions.length === 0 ? (
-        <div className="p-12 text-center text-xs text-[#81747A] bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#38232c]">
+        <div className="p-12 text-center text-xs text-[#64748B] bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
           No active sessions detected.
         </div>
       ) : (
@@ -114,31 +114,31 @@ export const SessionManagementPage: React.FC = () => {
               key={s.id}
               className={`p-4 rounded-2xl border transition-all ${
                 s.isCurrent
-                  ? 'bg-[#FFF8F6] dark:bg-[#20141b] border-[#800021] dark:border-[#800021]/60 shadow-sm'
-                  : 'bg-white dark:bg-[#1e151b] border-[#EADDE0] dark:border-[#38232c]'
+                  ? 'bg-[#F5F7FB] dark:bg-[#20141b] border-[#2563EB] dark:border-[#2563EB]/60 shadow-sm'
+                  : 'bg-white dark:bg-[#172338] border-[#E2E8F0] dark:border-[#29384D]'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] flex items-center justify-center text-[#800021] dark:text-[#f0abb9] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shrink-0">
                     {s.device === 'Mobile' ? <Smartphone className="w-5 h-5" /> : <Laptop className="w-5 h-5" />}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-sm text-[#292126] dark:text-white">
+                      <span className="font-extrabold text-sm text-[#172033] dark:text-white">
                         {s.browser} on {s.os}
                       </span>
                       {s.isCurrent && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#800021] text-white">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#2563EB] text-white">
                           Current Device
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#81747A] dark:text-[#a89aa1] flex items-center gap-1.5 mt-1">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] flex items-center gap-1.5 mt-1">
                       <Globe className="w-3 h-3" />
                       <span>{s.ipAddress} &bull; {s.location}</span>
                     </div>
-                    <div className="text-[11px] text-[#81747A] dark:text-[#a89aa1] flex items-center gap-1.5 mt-0.5">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] flex items-center gap-1.5 mt-0.5">
                       <Clock className="w-3 h-3" />
                       <span>Last active: {new Date(s.lastActiveAt).toLocaleString()}</span>
                     </div>
@@ -149,7 +149,7 @@ export const SessionManagementPage: React.FC = () => {
                   <button
                     onClick={() => revokeMutation.mutate(s.id)}
                     disabled={revokeMutation.isPending}
-                    className="p-2 text-[#81747A] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
+                    className="p-2 text-[#64748B] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
                     title="Terminate this session"
                   >
                     <Trash2 className="w-4 h-4" />

@@ -1,14 +1,15 @@
 import { Variants, Transition } from 'framer-motion';
 
-// Standard Enterprise Motion Timings (120ms - 280ms)
+// taste-skill 2.5 Motion Timings & Curves (zero bounce/overshoot)
 export const transitions = {
-  micro: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } as Transition,
-  dropdown: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } as Transition,
-  card: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } as Transition,
-  page: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } as Transition,
-  modal: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } as Transition,
-  spring: { type: 'spring', damping: 25, stiffness: 350 } as Transition,
-  drawer: { type: 'spring', damping: 30, stiffness: 300 } as Transition,
+  micro: { duration: 0.15, ease: [0.2, 0.8, 0.2, 1] } as Transition,
+  dropdown: { duration: 0.2, ease: [0.2, 0.8, 0.2, 1] } as Transition,
+  card: { duration: 0.18, ease: [0.2, 0.8, 0.2, 1] } as Transition,
+  page: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } as Transition,
+  modal: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } as Transition,
+  slide: { duration: 0.24, ease: [0.65, 0, 0.35, 1] } as Transition,
+  spring: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } as Transition,
+  drawer: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as Transition,
 };
 
 // Top-Left Corner to Full-Screen Opening Expansion
@@ -160,17 +161,17 @@ export const staggerItem: Variants = {
   },
 };
 
-// Card Hover & Micro-Elevation
+// Card Hover & Micro-Elevation (taste-skill: exact 2px lift, 180ms)
 export const cardHoverVariants: Variants = {
   rest: {
     y: 0,
-    boxShadow: '0 4px 20px -2px rgba(128, 0, 33, 0.05), 0 2px 6px -1px rgba(36, 58, 102, 0.03)',
-    transition: transitions.micro,
+    boxShadow: '0 2px 10px -2px rgba(15, 23, 42, 0.05)',
+    transition: { duration: 0.12, ease: [0.2, 0.8, 0.2, 1] },
   },
   hover: {
-    y: -3,
-    boxShadow: '0 12px 32px -4px rgba(128, 0, 33, 0.12), 0 4px 12px -2px rgba(36, 58, 102, 0.06)',
-    transition: transitions.micro,
+    y: -2,
+    boxShadow: '0 10px 24px -4px rgba(37, 99, 235, 0.12)',
+    transition: { duration: 0.18, ease: [0.2, 0.8, 0.2, 1] },
   },
 };
 

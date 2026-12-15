@@ -6,7 +6,7 @@ export const SkeletonBox: React.FC<{ className?: string; style?: React.CSSProper
 }) => (
   <div
     style={style}
-    className={`animate-pulse bg-slate-200/80 dark:bg-[#271a21] rounded-xl ${className}`}
+    className={`animate-pulse bg-slate-200/80 dark:bg-[#1D2D43] rounded-xl ${className}`}
   />
 );
 
@@ -16,7 +16,7 @@ export const SkeletonKPI: React.FC<{ count?: number }> = ({ count = 4 }) => {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] space-y-3"
+          className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] space-y-3"
         >
           <div className="flex items-center justify-between">
             <SkeletonBox className="h-3 w-24" />
@@ -39,7 +39,7 @@ export const SkeletonHourCards: React.FC<{ count?: number }> = ({ count = 8 }) =
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="p-3.5 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] space-y-2.5 animate-pulse"
+          className="p-3.5 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] space-y-2.5 animate-pulse"
         >
           <div className="flex items-center justify-between">
             <SkeletonBox className="h-3 w-10" />
@@ -57,7 +57,7 @@ export const SkeletonHourCards: React.FC<{ count?: number }> = ({ count = 8 }) =
 export const SkeletonChart: React.FC<{ height?: string }> = ({ height = 'h-64' }) => {
   return (
     <div
-      className={`w-full ${height} rounded-2xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] p-5 flex flex-col justify-between animate-pulse`}
+      className={`w-full ${height} rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] p-5 flex flex-col justify-between animate-pulse`}
     >
       <div className="flex items-center justify-between">
         <SkeletonBox className="h-4 w-36" />
@@ -67,7 +67,7 @@ export const SkeletonChart: React.FC<{ height?: string }> = ({ height = 'h-64' }
         {Array.from({ length: 7 }).map((_, i) => (
           <div
             key={i}
-            className="flex-1 bg-slate-200 dark:bg-[#271a21] rounded-t-lg"
+            className="flex-1 bg-slate-200 dark:bg-[#1D2D43] rounded-t-lg"
             style={{ height: `${30 + ((i * 23) % 65)}%` }}
           />
         ))}
@@ -81,7 +81,7 @@ export const SkeletonTable: React.FC<{ rows?: number; cols?: number }> = ({
   cols = 5,
 }) => {
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] p-4 space-y-4">
+    <div className="w-full rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] p-4 space-y-4">
       <div className="flex items-center justify-between">
         <SkeletonBox className="h-8 w-48 rounded-xl" />
         <SkeletonBox className="h-8 w-24 rounded-xl" />

@@ -112,16 +112,16 @@ export const StudentProfile360Page: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#a89aa1] hover:text-slate-800 dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#A7B4C8] hover:text-slate-800 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to List
         </button>
       </div>
 
       {/* Header Profile Card */}
-      <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#800021] to-[#881144] text-white font-bold text-2xl flex items-center justify-center shadow-md">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white font-bold text-2xl flex items-center justify-center shadow-md">
             {student.fullName.charAt(0)}
           </div>
           <div>
@@ -131,8 +131,8 @@ export const StudentProfile360Page: React.FC = () => {
                 {student.status}
               </Badge>
             </div>
-            <p className="text-xs font-mono text-slate-500 dark:text-[#a89aa1] mt-0.5">{student.registerNo}</p>
-            <p className="text-xs text-slate-600 dark:text-[#d1c3cb] mt-1">
+            <p className="text-xs font-mono text-slate-500 dark:text-[#A7B4C8] mt-0.5">{student.registerNo}</p>
+            <p className="text-xs text-slate-600 dark:text-[#A7B4C8] mt-1">
               {student.programme} &bull; {student.batch} (Section {student.section})
             </p>
           </div>
@@ -154,14 +154,14 @@ export const StudentProfile360Page: React.FC = () => {
       {/* Metrics & Ring Cards Strip */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Attendance Percentage Ring */}
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col items-center justify-center text-center">
           <div className="relative w-28 h-28 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
               <circle
                 cx="50"
                 cy="50"
                 r="40"
-                className="text-slate-100 dark:text-[#38232c] stroke-current"
+                className="text-slate-100 dark:text-[#29384D] stroke-current"
                 strokeWidth="8"
                 fill="transparent"
               />
@@ -188,19 +188,19 @@ export const StudentProfile360Page: React.FC = () => {
               <span className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Overall</span>
             </div>
           </div>
-          <span className="text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mt-2">
+          <span className="text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mt-2">
             {metrics?.eligibilityStatus === 'REGULAR_ELIGIBLE' ? 'Regular Exam Eligible' : 'Condonation Required'}
           </span>
         </div>
 
         {/* Attended Hours */}
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500 dark:text-[#a89aa1]">Present Hours</span>
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col justify-between">
+          <span className="text-xs font-medium text-slate-500 dark:text-[#A7B4C8]">Present Hours</span>
           <div>
             <div className="text-2xl font-bold text-slate-900 dark:text-white">{metrics?.presentHours || 0}</div>
             <span className="text-[11px] text-slate-400">of {metrics?.totalHours || 0} scheduled</span>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-[#140D11] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-slate-100 dark:bg-[#111C2E] h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-emerald-500 h-full rounded-full"
               style={{ width: `${Math.min(100, ((metrics?.presentHours || 0) / (metrics?.totalHours || 1)) * 100)}%` }}
@@ -209,25 +209,25 @@ export const StudentProfile360Page: React.FC = () => {
         </div>
 
         {/* ML / OD Hours */}
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500 dark:text-[#a89aa1]">Approved ML / OD</span>
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col justify-between">
+          <span className="text-xs font-medium text-slate-500 dark:text-[#A7B4C8]">Approved ML / OD</span>
           <div>
             <div className="text-2xl font-bold text-sky-600 dark:text-sky-400">{metrics?.mlodHours || 0}</div>
             <span className="text-[11px] text-slate-400">hours credited</span>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-[#140D11] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-slate-100 dark:bg-[#111C2E] h-1.5 rounded-full overflow-hidden">
             <div className="bg-sky-500 h-full rounded-full" style={{ width: '35%' }} />
           </div>
         </div>
 
         {/* Absent Hours */}
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500 dark:text-[#a89aa1]">Absences</span>
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col justify-between">
+          <span className="text-xs font-medium text-slate-500 dark:text-[#A7B4C8]">Absences</span>
           <div>
             <div className="text-2xl font-bold text-rose-600 dark:text-rose-400">{metrics?.absentHours || 0}</div>
             <span className="text-[11px] text-slate-400">unexcused hours</span>
           </div>
-          <div className="w-full bg-slate-100 dark:bg-[#140D11] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-slate-100 dark:bg-[#111C2E] h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-rose-500 h-full rounded-full"
               style={{ width: `${Math.min(100, ((metrics?.absentHours || 0) / (metrics?.totalHours || 1)) * 100)}%` }}
@@ -239,9 +239,9 @@ export const StudentProfile360Page: React.FC = () => {
       {/* Middle Grid: Monthly Breakdown & Contact Info */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Progress Chart */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+        <div className="lg:col-span-2 bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Monthly Attendance Progress</h3>
-          <p className="text-xs text-slate-500 dark:text-[#a89aa1] mb-4">Historical monthly performance</p>
+          <p className="text-xs text-slate-500 dark:text-[#A7B4C8] mb-4">Historical monthly performance</p>
 
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -251,41 +251,41 @@ export const StudentProfile360Page: React.FC = () => {
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} stroke="#94a3b8" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#1e151b',
-                    borderColor: '#38232c',
+                    backgroundColor: '#172338',
+                    borderColor: '#29384D',
                     borderRadius: '8px',
                     color: '#fff',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="percentage" name="Attendance %" fill="#800021" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="percentage" name="Attendance %" fill="#2563EB" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Contact & Student Info Card */}
-        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-[#38232c] pb-2">Student & Guardian Details</h3>
+        <div className="bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm space-y-4">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-[#29384D] pb-2">Student & Guardian Details</h3>
           
           <div className="space-y-3 text-xs">
-            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#d1c3cb]">
+            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#A7B4C8]">
               <Phone className="w-4 h-4 text-slate-400 shrink-0" />
               <span>Student: <b className="text-slate-900 dark:text-white">{student.contactNo}</b></span>
             </div>
-            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#d1c3cb]">
+            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#A7B4C8]">
               <Phone className="w-4 h-4 text-slate-400 shrink-0" />
               <span>Parent: <b className="text-slate-900 dark:text-white">{student.parentContactNo || 'N/A'}</b></span>
             </div>
-            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#d1c3cb]">
+            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#A7B4C8]">
               <Mail className="w-4 h-4 text-slate-400 shrink-0" />
               <span>Parent Email: <b className="text-slate-900 dark:text-white">{student.parentEmail || 'N/A'}</b></span>
             </div>
-            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#d1c3cb]">
+            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#A7B4C8]">
               <BookOpen className="w-4 h-4 text-slate-400 shrink-0" />
               <span>App ID: <b className="text-slate-900 dark:text-white">{student.applicationId}</b></span>
             </div>
-            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#d1c3cb]">
+            <div className="flex items-center gap-2.5 text-slate-600 dark:text-[#A7B4C8]">
               <Award className="w-4 h-4 text-slate-400 shrink-0" />
               <span>Institution: <b className="text-slate-900 dark:text-white">{student.institutionName}</b></span>
             </div>
@@ -296,20 +296,20 @@ export const StudentProfile360Page: React.FC = () => {
       {/* Unified Timeline & Notes */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Timeline */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm">
+        <div className="lg:col-span-2 bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Unified Attendance Timeline</h3>
-          <p className="text-xs text-slate-500 dark:text-[#a89aa1] mb-6">Chronological log of absences, leaves, and approvals</p>
+          <p className="text-xs text-slate-500 dark:text-[#A7B4C8] mb-6">Chronological log of absences, leaves, and approvals</p>
 
-          <div className="space-y-4 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200 dark:before:bg-[#38232c]">
+          <div className="space-y-4 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200 dark:before:bg-[#29384D]">
             {timeline.length === 0 ? (
               <p className="text-xs text-slate-400 italic">No attendance events recorded.</p>
             ) : (
               timeline.map((event: any, idx: number) => (
                 <div key={idx} className="relative flex items-start gap-4 text-xs pl-8">
-                  <div className="absolute left-1.5 -translate-x-1/2 p-1.5 bg-white dark:bg-[#1e151b] border-2 border-slate-300 dark:border-[#38232c] rounded-full">
+                  <div className="absolute left-1.5 -translate-x-1/2 p-1.5 bg-white dark:bg-[#172338] border-2 border-slate-300 dark:border-[#29384D] rounded-full">
                     {getTimelineIcon(event.type)}
                   </div>
-                  <div className="bg-slate-50 dark:bg-[#140D11] p-3 rounded-xl border border-slate-200 dark:border-[#38232c] w-full">
+                  <div className="bg-slate-50 dark:bg-[#111C2E] p-3 rounded-xl border border-slate-200 dark:border-[#29384D] w-full">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-slate-900 dark:text-white">{event.title}</span>
                       <span className="text-[10px] text-slate-400 font-mono">
@@ -317,7 +317,7 @@ export const StudentProfile360Page: React.FC = () => {
                       </span>
                     </div>
                     {event.description && (
-                      <p className="text-slate-600 dark:text-[#c7b9c1] text-[11px] mt-1">{event.description}</p>
+                      <p className="text-slate-600 dark:text-[#A7B4C8] text-[11px] mt-1">{event.description}</p>
                     )}
                   </div>
                 </div>
@@ -327,11 +327,11 @@ export const StudentProfile360Page: React.FC = () => {
         </div>
 
         {/* Faculty Notes */}
-        <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-slate-200 dark:border-[#38232c] shadow-sm space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-[#38232c] pb-2">Faculty Notes</h3>
+        <div className="bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm space-y-4">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-[#29384D] pb-2">Faculty Notes</h3>
           <div className="space-y-3">
             {notes.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-[#a89aa1] py-2">
+              <p className="text-xs text-slate-500 dark:text-[#A7B4C8] py-2">
                 No faculty notes recorded for this student yet.
               </p>
             ) : (

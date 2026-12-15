@@ -71,14 +71,14 @@ export const FeatureSettingsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#172338] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-sm">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl">
             <Settings className="w-6 h-6" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">Institutional Feature Settings</h1>
-            <p className="text-xs text-[#53434B] dark:text-[#d1c3cb] mt-0.5">
+            <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-0.5">
               Configure and toggle modular micro-features, thresholds, and administrative automation workflows
             </p>
           </div>
@@ -125,8 +125,8 @@ export const FeatureSettingsPage: React.FC = () => {
               key={feature.key}
               className={`p-5 rounded-xl border transition-all ${
                 feature.isEnabled
-                  ? 'bg-white dark:bg-[#1e151b] border-[#EADDE0] dark:border-[#38232c] shadow-sm hover:border-indigo-300 dark:hover:border-indigo-700'
-                  : 'bg-[#FFF8F6] dark:bg-[#140D11] border-[#EADDE0] dark:border-[#38232c] opacity-75'
+                  ? 'bg-white dark:bg-[#172338] border-[#E2E8F0] dark:border-[#29384D] shadow-sm hover:border-indigo-300 dark:hover:border-indigo-700'
+                  : 'bg-[#F5F7FB] dark:bg-[#111C2E] border-[#E2E8F0] dark:border-[#29384D] opacity-75'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -136,7 +136,7 @@ export const FeatureSettingsPage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{feature.name}</h3>
-                    <p className="text-xs text-[#53434B] dark:text-[#d1c3cb] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-1 leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -166,24 +166,24 @@ export const FeatureSettingsPage: React.FC = () => {
 
               {/* Config Badges / Parameters if any */}
               {config && (
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#38232c] flex flex-wrap gap-2 text-[11px] text-[#53434B] dark:text-[#d1c3cb]">
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#29384D] flex flex-wrap gap-2 text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
                   {config.threshold && (
-                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#292126] dark:text-[#fcf6f8] px-2 py-0.5 rounded-md font-medium">
+                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#172033] dark:text-[#F8FAFC] px-2 py-0.5 rounded-md font-medium">
                       Threshold: <b>{config.threshold}%</b>
                     </span>
                   )}
                   {config.lockWindowHours && (
-                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#292126] dark:text-[#fcf6f8] px-2 py-0.5 rounded-md font-medium">
+                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#172033] dark:text-[#F8FAFC] px-2 py-0.5 rounded-md font-medium">
                       Lock Window: <b>{config.lockWindowHours} Hours</b>
                     </span>
                   )}
                   {config.consecutiveDays && (
-                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#292126] dark:text-[#fcf6f8] px-2 py-0.5 rounded-md font-medium">
+                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#172033] dark:text-[#F8FAFC] px-2 py-0.5 rounded-md font-medium">
                       Consecutive Days: <b>{config.consecutiveDays} Days</b>
                     </span>
                   )}
                   {config.dropRatePercent && (
-                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#292126] dark:text-[#fcf6f8] px-2 py-0.5 rounded-md font-medium">
+                    <span className="bg-slate-100 dark:bg-[#2d1e26] text-[#172033] dark:text-[#F8FAFC] px-2 py-0.5 rounded-md font-medium">
                       Drop Rate Alert: <b>{config.dropRatePercent}%</b>
                     </span>
                   )}

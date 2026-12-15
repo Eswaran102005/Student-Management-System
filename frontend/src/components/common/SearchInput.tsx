@@ -18,13 +18,13 @@ export const SearchInput: React.FC<SearchInputProps> = ({
 }) => {
   return (
     <div className={`relative flex items-center ${className}`}>
-      <Search className="w-4 h-4 text-[#53434B] dark:text-[#d1c3cb] absolute left-3 pointer-events-none" />
+      <Search className="w-4 h-4 text-[#64748B] dark:text-[#A7B4C8] absolute left-3 pointer-events-none" />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-9 pr-8 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-xs font-semibold text-[#292126] dark:text-[#fcf6f8] placeholder-[#53434B]/70 dark:placeholder-[#a89aa1] focus:outline-none focus:ring-2 focus:ring-[#800021]/20 transition-all shadow-xs"
+        className="w-full pl-9 pr-8 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-semibold text-[#172033] dark:text-[#F8FAFC] placeholder-[#64748B]/70 dark:placeholder-[#A7B4C8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 transition-all shadow-xs"
       />
       {value && (
         <button
@@ -33,7 +33,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
             onChange('');
             onClear?.();
           }}
-          className="absolute right-2.5 text-[#53434B] hover:text-[#292126] dark:text-[#d1c3cb] dark:hover:text-white p-0.5 rounded cursor-pointer"
+          className="absolute right-2.5 text-[#64748B] hover:text-[#172033] dark:text-[#A7B4C8] dark:hover:text-white p-0.5 rounded cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
         </button>

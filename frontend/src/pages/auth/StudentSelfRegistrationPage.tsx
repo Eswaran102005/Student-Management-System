@@ -234,9 +234,9 @@ export const StudentSelfRegistrationPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF8F6] dark:bg-[#140D11] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
+    <div className="min-h-screen bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 -left-36 w-96 h-96 bg-[#800021]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -left-36 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-36 w-96 h-96 bg-[#881144]/10 rounded-full blur-3xl pointer-events-none" />
 
       <motion.div
@@ -245,36 +245,36 @@ export const StudentSelfRegistrationPage: React.FC = () => {
         transition={{ duration: 0.3 }}
         className="w-full max-w-2xl relative z-10"
       >
-        <div className="p-6 sm:p-10 shadow-2xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] rounded-3xl relative overflow-hidden text-left">
+        <div className="p-6 sm:p-10 shadow-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] rounded-3xl relative overflow-hidden text-left">
           {/* Top Deep Burgundy Accent Ribbon */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#800021] via-[#881144] to-[#C24366]" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#881144] to-[#60A5FA]" />
 
           {/* Institution Header */}
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#800021] to-[#881144] text-white flex items-center justify-center mx-auto mb-3.5 shadow-lg ring-4 ring-[#fbe6e9] dark:ring-[#400010]">
-              <GraduationCap className="w-7 h-7 text-[#FFE4D8]" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white flex items-center justify-center mx-auto mb-3.5 shadow-lg ring-4 ring-[#EFF6FF] dark:ring-[#1E2E4A]">
+              <GraduationCap className="w-7 h-7 text-[#DBEAFE]" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#292126] dark:text-[#fcf6f8] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tracking-tight">
               Student Admission Self-Registration
             </h1>
-            <p className="text-xs font-bold text-[#800021] dark:text-[#f0abb9] tracking-wider uppercase mt-1">
+            <p className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wider uppercase mt-1">
               EduAttend Verified Enrolment Gateway
             </p>
 
             {/* Stepper Indicator */}
             {step < 4 && (
               <div className="flex items-center justify-center gap-2 mt-6">
-                <span className={`h-2 rounded-full transition-all ${step >= 1 ? 'w-8 bg-[#800021]' : 'w-2 bg-[#EADDE0] dark:bg-[#38232c]'}`} />
-                <span className={`h-2 rounded-full transition-all ${step >= 2 ? 'w-8 bg-[#800021]' : 'w-2 bg-[#EADDE0] dark:bg-[#38232c]'}`} />
-                <span className={`h-2 rounded-full transition-all ${step >= 3 ? 'w-8 bg-[#800021]' : 'w-2 bg-[#EADDE0] dark:bg-[#38232c]'}`} />
+                <span className={`h-2 rounded-full transition-all ${step >= 1 ? 'w-8 bg-[#2563EB]' : 'w-2 bg-[#E2E8F0] dark:bg-[#29384D]'}`} />
+                <span className={`h-2 rounded-full transition-all ${step >= 2 ? 'w-8 bg-[#2563EB]' : 'w-2 bg-[#E2E8F0] dark:bg-[#29384D]'}`} />
+                <span className={`h-2 rounded-full transition-all ${step >= 3 ? 'w-8 bg-[#2563EB]' : 'w-2 bg-[#E2E8F0] dark:bg-[#29384D]'}`} />
               </div>
             )}
           </div>
 
           {/* Error Banner */}
           {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-[#f0abb9] dark:border-rose-800/50 text-[#800021] dark:text-rose-300 text-xs font-semibold flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-[#800021]" />
+            <div className="mb-6 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/50 text-[#DC2626] dark:text-[#F87171] text-xs font-semibold flex items-center gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#DC2626] dark:text-[#F87171]" />
               <span>{error}</span>
             </div>
           )}
@@ -283,57 +283,57 @@ export const StudentSelfRegistrationPage: React.FC = () => {
           {step === 1 && (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#81747A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. John Doe"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5">
                   Register Number
                 </label>
                 <div className="relative">
-                  <ShieldCheck className="w-4 h-4 text-[#81747A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ShieldCheck className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={registerNo}
                     onChange={(e) => setRegisterNo(e.target.value.toUpperCase())}
                     placeholder="e.g. 1P25MC011 or BCA-2024-A-0001 (Optional)"
-                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-mono font-semibold rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-mono font-semibold rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
-                <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1] mt-1">
+                <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] mt-1">
                   Enter your university Register Number if already allotted, or leave blank for new admission.
                 </p>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5">
                   Student Email Address *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#81747A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@example.edu"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
-                <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1] mt-1.5">
+                <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] mt-1.5">
                   We will send a 6-digit one-time verification code to this email.
                 </p>
               </div>
@@ -341,14 +341,14 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full mt-4 font-bold shadow-lg bg-[#800021] hover:bg-[#6d0722] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                className="w-full mt-4 font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
               >
                 <span>{isLoading ? 'Dispatching Code...' : 'Send Verification Code'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="text-center pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
-                <Link to="/login" className="text-xs font-semibold text-[#800021] dark:text-[#f0abb9] hover:underline">
+              <div className="text-center pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
+                <Link to="/login" className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline">
                   &larr; Already registered? Sign in here
                 </Link>
               </div>
@@ -358,20 +358,20 @@ export const StudentSelfRegistrationPage: React.FC = () => {
           {/* STEP 2: Email OTP Verification */}
           {step === 2 && (
             <form onSubmit={handleVerifyOtp} className="space-y-5">
-              <div className="p-4 bg-[#FFF0F3] dark:bg-[#400010]/30 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] text-center space-y-1.5">
-                <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#291720] text-[#800021] dark:text-[#f0abb9] flex items-center justify-center mx-auto mb-1.5 shadow-xs border border-[#EADDE0] dark:border-[#38232c]">
-                  <Mail className="w-5 h-5 text-[#800021] dark:text-[#f0abb9]" />
+              <div className="p-4 bg-[#FFF0F3] dark:bg-[#1E2E4A]/30 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] text-center space-y-1.5">
+                <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#291720] text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center mx-auto mb-1.5 shadow-xs border border-[#E2E8F0] dark:border-[#29384D]">
+                  <Mail className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
                 </div>
-                <h3 className="text-sm font-extrabold text-[#292126] dark:text-[#fcf6f8]">
+                <h3 className="text-sm font-extrabold text-[#172033] dark:text-[#F8FAFC]">
                   Verify Your Email Address
                 </h3>
-                <p className="text-xs text-[#53434B] dark:text-[#d1c2c9] leading-relaxed">
-                  We sent a 6-digit verification code to <span className="font-mono font-bold text-[#800021] dark:text-[#f0abb9]">{maskEmail(email)}</span>
+                <p className="text-xs text-[#64748B] dark:text-[#d1c2c9] leading-relaxed">
+                  We sent a 6-digit verification code to <span className="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{maskEmail(email)}</span>
                 </p>
                 <div className="flex items-center justify-center gap-1.5 pt-1">
-                  <Clock className={`w-3.5 h-3.5 ${cooldown > 0 ? 'text-[#800021] dark:text-[#f0abb9]' : 'text-amber-600 dark:text-amber-400'}`} />
+                  <Clock className={`w-3.5 h-3.5 ${cooldown > 0 ? 'text-[#2563EB] dark:text-[#60A5FA]' : 'text-amber-600 dark:text-amber-400'}`} />
                   {cooldown > 0 ? (
-                    <span className="text-[11px] font-bold text-[#800021] dark:text-[#f0abb9]">
+                    <span className="text-[11px] font-bold text-[#2563EB] dark:text-[#60A5FA]">
                       Code expires in 00:{String(cooldown).padStart(2, '0')} &bull; Check inbox or spam
                     </span>
                   ) : (
@@ -383,7 +383,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1.5 text-center">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5 text-center">
                   Enter 6-Digit Code
                 </label>
                 <OtpInput
@@ -401,7 +401,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading || otp.length !== 6}
-                className="w-full font-bold shadow-lg bg-[#800021] hover:bg-[#6d0722] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                className="w-full font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
               >
                 <span>{isLoading ? 'Verifying Code...' : 'Verify Email & Continue'}</span>
                 <ShieldCheck className="w-4 h-4" />
@@ -415,7 +415,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     setOtp('');
                     setError('');
                   }}
-                  className="font-semibold text-[#81747A] hover:text-[#800021] dark:hover:text-[#f0abb9] hover:underline cursor-pointer"
+                  className="font-semibold text-[#64748B] hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:underline cursor-pointer"
                 >
                   &larr; Change Email
                 </button>
@@ -423,7 +423,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                   type="button"
                   disabled={cooldown > 0 || isLoading}
                   onClick={handleSendOtp}
-                  className="font-bold text-[#800021] dark:text-[#f0abb9] hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {cooldown > 0 ? `Resend verification code in ${cooldown}s` : 'Resend Verification Code'}
                 </button>
@@ -445,7 +445,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Register Number
                   </label>
                   <input
@@ -453,12 +453,12 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={registerNo}
                     onChange={(e) => setRegisterNo(e.target.value.toUpperCase())}
                     placeholder="e.g. 1P25MC011"
-                    className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Application / Admission No {!registerNo.trim() && '*'}
                   </label>
                   <input
@@ -467,12 +467,12 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     onChange={(e) => setApplicationId(e.target.value.toUpperCase())}
                     placeholder="e.g. APP-2026-081"
                     required={!registerNo.trim()}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Student Mobile Number *
                   </label>
                   <input
@@ -481,7 +481,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     onChange={(e) => setContactNo(e.target.value)}
                     placeholder="10-digit mobile"
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
@@ -489,7 +489,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               {/* Parent Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Father / Guardian Name
                   </label>
                   <input
@@ -497,12 +497,12 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={fatherName}
                     onChange={(e) => setFatherName(e.target.value)}
                     placeholder="Parent's full name"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Father Mobile Number
                   </label>
                   <input
@@ -510,7 +510,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={fatherMobileNo}
                     onChange={(e) => setFatherMobileNo(e.target.value)}
                     placeholder="Parent's contact number"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
@@ -518,14 +518,14 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               {/* Academic Placement */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Programme *
                   </label>
                   <select
                     value={selectedProgramme}
                     onChange={(e) => handleProgrammeChange(e.target.value)}
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   >
                     <option value="">Select Programme</option>
                     {cascading.programmes.map((p) => (
@@ -535,7 +535,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Batch *
                   </label>
                   <select
@@ -543,7 +543,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     onChange={(e) => handleBatchChange(e.target.value)}
                     required
                     disabled={!selectedProgramme}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021] disabled:opacity-50"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB] disabled:opacity-50"
                   >
                     <option value="">Select Batch</option>
                     {cascading.batches.map((b) => (
@@ -553,7 +553,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Section *
                   </label>
                   <select
@@ -561,7 +561,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     onChange={(e) => setSelectedSection(e.target.value)}
                     required
                     disabled={!selectedBatch}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021] disabled:opacity-50"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB] disabled:opacity-50"
                   >
                     <option value="">Select Section</option>
                     {cascading.sections.map((s) => (
@@ -574,7 +574,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               {/* Address */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     District
                   </label>
                   <input
@@ -582,11 +582,11 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="District"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     State
                   </label>
                   <input
@@ -594,11 +594,11 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={state}
                     onChange={(e) => setState(e.target.value)}
                     placeholder="State"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     PIN Code
                   </label>
                   <input
@@ -606,15 +606,15 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
                     placeholder="6-digit PIN"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
 
               {/* Passwords */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#EADDE0] dark:border-[#38232c]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Create Password *
                   </label>
                   <div className="relative">
@@ -624,12 +624,12 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min 8 chars (1 uppercase, 1 number)"
                       required
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#81747A]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -637,7 +637,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#292126] dark:text-[#fcf6f8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
                     Confirm Password *
                   </label>
                   <input
@@ -646,7 +646,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:border-[#800021]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
@@ -654,7 +654,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full mt-4 font-bold shadow-lg bg-[#800021] hover:bg-[#6d0722] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                className="w-full mt-4 font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
               >
                 <span>{isLoading ? 'Submitting Registration...' : 'Submit Application for Approval'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -669,19 +669,19 @@ export const StudentSelfRegistrationPage: React.FC = () => {
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
-              <h2 className="text-xl font-extrabold text-[#292126] dark:text-white">
+              <h2 className="text-xl font-extrabold text-[#172033] dark:text-white">
                 Application Successfully Logged!
               </h2>
 
-              <p className="text-xs text-[#53434B] dark:text-[#d1c2c9] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-[#64748B] dark:text-[#d1c2c9] max-w-md mx-auto leading-relaxed">
                 Thank you, <strong>{fullName}</strong>. Your student admission registration has been recorded and is currently in the institutional approval queue.
               </p>
 
-              <div className="p-4 bg-[#FFF0F3] dark:bg-[#400010]/30 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] max-w-sm mx-auto">
-                <span className="text-[11px] font-bold text-[#81747A] uppercase tracking-wider block">
+              <div className="p-4 bg-[#FFF0F3] dark:bg-[#1E2E4A]/30 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] max-w-sm mx-auto">
+                <span className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider block">
                   Application Reference Number
                 </span>
-                <span className="text-lg font-mono font-extrabold text-[#800021] dark:text-[#f0abb9] block mt-1">
+                <span className="text-lg font-mono font-extrabold text-[#2563EB] dark:text-[#60A5FA] block mt-1">
                   {submittedAppId}
                 </span>
               </div>
@@ -698,7 +698,7 @@ export const StudentSelfRegistrationPage: React.FC = () => {
               <div className="pt-4">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 bg-[#800021] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md hover:bg-[#6d0722] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md hover:bg-[#1D4ED8] transition-colors"
                 >
                   Return to Portal Login
                 </Link>

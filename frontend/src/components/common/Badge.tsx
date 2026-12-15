@@ -20,7 +20,7 @@ export const Badge: React.FC<BadgeProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-[#fbe6e9] text-[#800021] border-[#f0abb9] dark:bg-[#400010] dark:text-[#f0abb9] dark:border-[#800021]',
+      'bg-[#EFF6FF] text-[#2563EB] border-[#60A5FA] dark:bg-[#1E2E4A] dark:text-[#60A5FA] dark:border-[#2563EB]',
     success:
       'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/40',
     danger:
@@ -30,7 +30,7 @@ export const Badge: React.FC<BadgeProps> = ({
     info:
       'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/40',
     neutral:
-      'bg-slate-100 text-[#53434B] border-[#EADDE0] dark:bg-[#271a21] dark:text-[#d1c3cb] dark:border-[#38232c]',
+      'bg-slate-100 text-[#64748B] border-[#E2E8F0] dark:bg-[#1D2D43] dark:text-[#A7B4C8] dark:border-[#29384D]',
   }[variant];
 
   return (

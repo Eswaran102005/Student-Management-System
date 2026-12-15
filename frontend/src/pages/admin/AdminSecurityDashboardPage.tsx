@@ -164,12 +164,12 @@ export const AdminSecurityDashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EADDE0] dark:border-[#38232c]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0] dark:border-[#29384D]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#292126] dark:text-white flex items-center gap-2">
-            <ShieldCheck className="w-6 h-6 text-[#800021] dark:text-[#f0abb9]" /> Security & Enrolment Center
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#172033] dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-6 h-6 text-[#2563EB] dark:text-[#60A5FA]" /> Security & Enrolment Center
           </h1>
-          <p className="text-xs text-[#81747A] dark:text-[#a89aa1] mt-1">
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-1">
             Enterprise identity governance, registration approval queues, staff invitations, and security audit logs.
           </p>
         </div>
@@ -181,14 +181,14 @@ export const AdminSecurityDashboardPage: React.FC = () => {
               refetchStudents();
               refetchInvitations();
             }}
-            className="p-2 border border-[#EADDE0] dark:border-[#38232c] rounded-xl hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] text-[#81747A] cursor-pointer"
+            className="p-2 border border-[#E2E8F0] dark:border-[#29384D] rounded-xl hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] text-[#64748B] cursor-pointer"
             title="Refresh dashboard"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
           <button
             onClick={() => setIsInviteOpen(true)}
-            className="px-4 py-2 bg-[#800021] text-white font-bold text-xs rounded-xl hover:bg-[#6d0722] transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+            className="px-4 py-2 bg-[#2563EB] text-white font-bold text-xs rounded-xl hover:bg-[#1D4ED8] transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" /> Invite Staff Member
           </button>
@@ -209,7 +209,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#EADDE0] dark:border-[#38232c] pb-2 text-xs overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[#E2E8F0] dark:border-[#29384D] pb-2 text-xs overflow-x-auto">
         {[
           { key: 'metrics', label: 'Security Overview' },
           { key: 'students', label: `Pending Students (${m?.pendingStudents || 0})` },
@@ -221,8 +221,8 @@ export const AdminSecurityDashboardPage: React.FC = () => {
             onClick={() => setActiveTab(tab.key as any)}
             className={`px-3.5 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === tab.key
-                ? 'bg-[#800021] text-white shadow-sm'
-                : 'text-[#81747A] hover:text-[#292126] dark:hover:text-white hover:bg-[#FFF8F6] dark:hover:bg-[#20141b]'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-[#64748B] hover:text-[#172033] dark:hover:text-white hover:bg-[#F5F7FB] dark:hover:bg-[#20141b]'
             }`}
           >
             {tab.label}
@@ -235,55 +235,55 @@ export const AdminSecurityDashboardPage: React.FC = () => {
         <div className="space-y-6">
           {/* KPI Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c]">
-              <span className="text-[11px] font-bold text-[#81747A] uppercase">Total Users</span>
-              <div className="text-2xl font-extrabold text-[#292126] dark:text-white mt-1">{m?.totalUsers || 0}</div>
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D]">
+              <span className="text-[11px] font-bold text-[#64748B] uppercase">Total Users</span>
+              <div className="text-2xl font-extrabold text-[#172033] dark:text-white mt-1">{m?.totalUsers || 0}</div>
               <div className="text-[11px] text-emerald-600 font-bold mt-1">
                 {m?.mfaCompliancePercent || '100%'} MFA Enrolled
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c]">
-              <span className="text-[11px] font-bold text-[#81747A] uppercase">Pending Students</span>
-              <div className="text-2xl font-extrabold text-[#800021] dark:text-[#f0abb9] mt-1">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D]">
+              <span className="text-[11px] font-bold text-[#64748B] uppercase">Pending Students</span>
+              <div className="text-2xl font-extrabold text-[#2563EB] dark:text-[#60A5FA] mt-1">
                 {m?.pendingStudents || 0}
               </div>
-              <div className="text-[11px] text-[#81747A] mt-1">Awaiting approval</div>
+              <div className="text-[11px] text-[#64748B] mt-1">Awaiting approval</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c]">
-              <span className="text-[11px] font-bold text-[#81747A] uppercase">Active Sessions</span>
-              <div className="text-2xl font-extrabold text-[#292126] dark:text-white mt-1">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D]">
+              <span className="text-[11px] font-bold text-[#64748B] uppercase">Active Sessions</span>
+              <div className="text-2xl font-extrabold text-[#172033] dark:text-white mt-1">
                 {m?.activeSessions || 0}
               </div>
               <div className="text-[11px] text-blue-600 font-bold mt-1">Live connected devices</div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c]">
-              <span className="text-[11px] font-bold text-[#81747A] uppercase">Notification Rate</span>
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D]">
+              <span className="text-[11px] font-bold text-[#64748B] uppercase">Notification Rate</span>
               <div className="text-2xl font-extrabold text-emerald-600 mt-1">
                 {m?.notificationDeliveryRate || '100%'}
               </div>
-              <div className="text-[11px] text-[#81747A] mt-1">{m?.deliveryFailures24h || 0} failed in 24h</div>
+              <div className="text-[11px] text-[#64748B] mt-1">{m?.deliveryFailures24h || 0} failed in 24h</div>
             </div>
           </div>
 
           {/* Recent Failed Logins & Audit Logs */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Failed Logins */}
-            <div className="bg-white dark:bg-[#1e151b] p-5 rounded-3xl border border-[#EADDE0] dark:border-[#38232c]">
-              <h3 className="font-extrabold text-sm text-[#292126] dark:text-white flex items-center gap-2 mb-3">
+            <div className="bg-white dark:bg-[#172338] p-5 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D]">
+              <h3 className="font-extrabold text-sm text-[#172033] dark:text-white flex items-center gap-2 mb-3">
                 <ShieldAlert className="w-4 h-4 text-rose-600" /> Recent Failed Logins (24h)
               </h3>
-              <div className="divide-y divide-[#EADDE0] dark:divide-[#38232c] text-xs">
+              <div className="divide-y divide-[#E2E8F0] dark:divide-[#29384D] text-xs">
                 {metricsData?.recentFailedLogins?.length === 0 ? (
-                  <p className="text-xs text-[#81747A] py-4 text-center">No failed login attempts detected.</p>
+                  <p className="text-xs text-[#64748B] py-4 text-center">No failed login attempts detected.</p>
                 ) : (
                   metricsData?.recentFailedLogins?.map((l: any) => (
                     <div key={l.id} className="py-2.5 flex items-center justify-between">
                       <div>
-                        <span className="font-bold text-[#292126] dark:text-white block">{l.user?.email || 'Unknown User'}</span>
-                        <span className="text-[10px] text-[#81747A]">{l.ipAddress} &bull; {l.userAgent?.slice(0, 40)}</span>
+                        <span className="font-bold text-[#172033] dark:text-white block">{l.user?.email || 'Unknown User'}</span>
+                        <span className="text-[10px] text-[#64748B]">{l.ipAddress} &bull; {l.userAgent?.slice(0, 40)}</span>
                       </div>
                       <span className="text-[10px] font-mono text-rose-600 font-bold">
                         {new Date(l.timestamp).toLocaleTimeString()}
@@ -295,21 +295,21 @@ export const AdminSecurityDashboardPage: React.FC = () => {
             </div>
 
             {/* Recent Audit Events */}
-            <div className="bg-white dark:bg-[#1e151b] p-5 rounded-3xl border border-[#EADDE0] dark:border-[#38232c]">
-              <h3 className="font-extrabold text-sm text-[#292126] dark:text-white flex items-center gap-2 mb-3">
-                <FileText className="w-4 h-4 text-[#800021] dark:text-[#f0abb9]" /> Critical Audit Log Events
+            <div className="bg-white dark:bg-[#172338] p-5 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D]">
+              <h3 className="font-extrabold text-sm text-[#172033] dark:text-white flex items-center gap-2 mb-3">
+                <FileText className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" /> Critical Audit Log Events
               </h3>
-              <div className="divide-y divide-[#EADDE0] dark:divide-[#38232c] text-xs">
+              <div className="divide-y divide-[#E2E8F0] dark:divide-[#29384D] text-xs">
                 {metricsData?.recentAuditLogs?.length === 0 ? (
-                  <p className="text-xs text-[#81747A] py-4 text-center">No recent security events.</p>
+                  <p className="text-xs text-[#64748B] py-4 text-center">No recent security events.</p>
                 ) : (
                   metricsData?.recentAuditLogs?.map((a: any) => (
                     <div key={a.id} className="py-2.5 flex items-center justify-between">
                       <div>
-                        <span className="font-bold text-[#292126] dark:text-white block">{a.action}</span>
-                        <span className="text-[10px] text-[#81747A]">{a.user?.email || a.actorRole || 'System'} &bull; {a.reason || a.module}</span>
+                        <span className="font-bold text-[#172033] dark:text-white block">{a.action}</span>
+                        <span className="text-[10px] text-[#64748B]">{a.user?.email || a.actorRole || 'System'} &bull; {a.reason || a.module}</span>
                       </div>
-                      <span className="text-[10px] text-[#81747A]">
+                      <span className="text-[10px] text-[#64748B]">
                         {new Date(a.timestamp).toLocaleTimeString()}
                       </span>
                     </div>
@@ -323,19 +323,19 @@ export const AdminSecurityDashboardPage: React.FC = () => {
 
       {/* TAB 2: Pending Student Registrations */}
       {activeTab === 'students' && (
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-3xl border border-[#EADDE0] dark:border-[#38232c]">
-          <h3 className="font-extrabold text-sm text-[#292126] dark:text-white mb-4">
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D]">
+          <h3 className="font-extrabold text-sm text-[#172033] dark:text-white mb-4">
             Pending Student Admission Applications
           </h3>
 
           {pendingStudentsData?.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#81747A]">
+            <div className="p-8 text-center text-xs text-[#64748B]">
               No pending student registration applications awaiting review.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] uppercase text-[10px] font-bold">
+                <thead className="bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] uppercase text-[10px] font-bold">
                   <tr>
                     <th className="p-3">Applicant Name</th>
                     <th className="p-3">App ID / Reg No</th>
@@ -344,12 +344,12 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                     <th className="p-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EADDE0] dark:divide-[#38232c]">
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#29384D]">
                   {pendingStudentsData?.map((s: any) => (
-                    <tr key={s.id} className="hover:bg-[#FFF8F6] dark:hover:bg-[#20141b]/50">
-                      <td className="p-3 font-bold text-[#292126] dark:text-white">{s.fullName}</td>
+                    <tr key={s.id} className="hover:bg-[#F5F7FB] dark:hover:bg-[#20141b]/50">
+                      <td className="p-3 font-bold text-[#172033] dark:text-white">{s.fullName}</td>
                       <td className="p-3">
-                        <div className="font-mono font-bold text-[#800021] dark:text-[#f0abb9]">{s.applicationId}</div>
+                        <div className="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{s.applicationId}</div>
                         {s.registerNo && (
                           <div className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
                             Reg: {s.registerNo}
@@ -358,9 +358,9 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                       </td>
                       <td className="p-3">
                         <div>{s.email}</div>
-                        <div className="text-[10px] text-[#81747A]">{s.contactNo}</div>
+                        <div className="text-[10px] text-[#64748B]">{s.contactNo}</div>
                       </td>
-                      <td className="p-3 text-[#81747A]">{new Date(s.createdAt).toLocaleDateString()}</td>
+                      <td className="p-3 text-[#64748B]">{new Date(s.createdAt).toLocaleDateString()}</td>
                       <td className="p-3 text-right space-x-2">
                         <button
                           onClick={() => reviewStudentMutation.mutate({ id: s.id, action: 'APPROVE' })}
@@ -388,23 +388,23 @@ export const AdminSecurityDashboardPage: React.FC = () => {
 
       {/* TAB 3: Staff Invitations */}
       {activeTab === 'invitations' && (
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-3xl border border-[#EADDE0] dark:border-[#38232c]">
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-extrabold text-sm text-[#292126] dark:text-white">Authorized Staff Invitations</h3>
+            <h3 className="font-extrabold text-sm text-[#172033] dark:text-white">Authorized Staff Invitations</h3>
             <button
               onClick={() => setIsInviteOpen(true)}
-              className="px-3 py-1.5 bg-[#800021] text-white text-xs font-bold rounded-xl cursor-pointer"
+              className="px-3 py-1.5 bg-[#2563EB] text-white text-xs font-bold rounded-xl cursor-pointer"
             >
               + Create Invitation
             </button>
           </div>
 
           {invitationsData?.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#81747A]">No invitations recorded.</div>
+            <div className="p-8 text-center text-xs text-[#64748B]">No invitations recorded.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] uppercase text-[10px] font-bold">
+                <thead className="bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] uppercase text-[10px] font-bold">
                   <tr>
                     <th className="p-3">Recipient Email</th>
                     <th className="p-3">Assigned Role</th>
@@ -414,11 +414,11 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                     <th className="p-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EADDE0] dark:divide-[#38232c]">
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#29384D]">
                   {invitationsData?.map((inv: any) => (
-                    <tr key={inv.id} className="hover:bg-[#FFF8F6] dark:hover:bg-[#20141b]/50">
-                      <td className="p-3 font-bold text-[#292126] dark:text-white">{inv.email}</td>
-                      <td className="p-3 font-bold text-[#800021] dark:text-[#f0abb9]">{inv.roleName}</td>
+                    <tr key={inv.id} className="hover:bg-[#F5F7FB] dark:hover:bg-[#20141b]/50">
+                      <td className="p-3 font-bold text-[#172033] dark:text-white">{inv.email}</td>
+                      <td className="p-3 font-bold text-[#2563EB] dark:text-[#60A5FA]">{inv.roleName}</td>
                       <td className="p-3">{inv.department || '-'}</td>
                       <td className="p-3">
                         <span
@@ -433,7 +433,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                           {inv.status}
                         </span>
                       </td>
-                      <td className="p-3 text-[#81747A]">{new Date(inv.expiresAt).toLocaleDateString()}</td>
+                      <td className="p-3 text-[#64748B]">{new Date(inv.expiresAt).toLocaleDateString()}</td>
                       <td className="p-3 text-right">
                         {inv.status === 'PENDING' && (
                           <button
@@ -456,24 +456,24 @@ export const AdminSecurityDashboardPage: React.FC = () => {
 
       {/* TAB 4: Audit Logs */}
       {activeTab === 'audit' && (
-        <div className="bg-white dark:bg-[#1e151b] p-5 rounded-3xl border border-[#EADDE0] dark:border-[#38232c]">
+        <div className="bg-white dark:bg-[#172338] p-5 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D]">
           <div className="flex items-center justify-between mb-4 gap-4">
-            <h3 className="font-extrabold text-sm text-[#292126] dark:text-white">Security Event Audit Trail</h3>
+            <h3 className="font-extrabold text-sm text-[#172033] dark:text-white">Security Event Audit Trail</h3>
             <div className="relative w-64">
-              <Search className="w-3.5 h-3.5 text-[#81747A] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={auditSearch}
                 onChange={(e) => setAuditSearch(e.target.value)}
                 placeholder="Search audit trail..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E]"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-[#FFF8F6] dark:bg-[#140D11] text-[#81747A] uppercase text-[10px] font-bold">
+              <thead className="bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] uppercase text-[10px] font-bold">
                 <tr>
                   <th className="p-3">Timestamp</th>
                   <th className="p-3">Actor</th>
@@ -483,19 +483,19 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                   <th className="p-3">Reason / Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EADDE0] dark:divide-[#38232c]">
+              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#29384D]">
                 {auditData?.map((a: any) => (
-                  <tr key={a.id} className="hover:bg-[#FFF8F6] dark:hover:bg-[#20141b]/50">
-                    <td className="p-3 text-[#81747A]">{new Date(a.timestamp).toLocaleString()}</td>
+                  <tr key={a.id} className="hover:bg-[#F5F7FB] dark:hover:bg-[#20141b]/50">
+                    <td className="p-3 text-[#64748B]">{new Date(a.timestamp).toLocaleString()}</td>
                     <td className="p-3 font-bold">{a.user?.email || a.actorRole || 'System'}</td>
-                    <td className="p-3 font-mono font-bold text-[#800021] dark:text-[#f0abb9]">{a.action}</td>
+                    <td className="p-3 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{a.action}</td>
                     <td className="p-3">{a.module}</td>
                     <td className="p-3">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${a.status === 'SUCCESS' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
                         {a.status}
                       </span>
                     </td>
-                    <td className="p-3 text-[#53434B] dark:text-[#d1c2c9] max-w-xs truncate">{a.reason || a.newValue || '-'}</td>
+                    <td className="p-3 text-[#64748B] dark:text-[#d1c2c9] max-w-xs truncate">{a.reason || a.newValue || '-'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -507,8 +507,8 @@ export const AdminSecurityDashboardPage: React.FC = () => {
       {/* Invite Modal */}
       {isInviteOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white dark:bg-[#1e151b] p-6 rounded-3xl border border-[#EADDE0] dark:border-[#38232c] shadow-2xl">
-            <h3 className="font-extrabold text-base text-[#292126] dark:text-white mb-4">
+          <div className="w-full max-w-md bg-white dark:bg-[#172338] p-6 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-2xl">
+            <h3 className="font-extrabold text-base text-[#172033] dark:text-white mb-4">
               Dispatch Authorized Staff Invitation
             </h3>
 
@@ -527,7 +527,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="faculty@eduattend.edu"
                   required
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E]"
                 />
               </div>
 
@@ -536,7 +536,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
                 >
                   <option value="Faculty">Faculty</option>
                   <option value="Staff">Staff</option>
@@ -554,7 +554,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                 <select
                   value={inviteDept}
                   onChange={(e) => setInviteDept(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
                 >
                   <option value="">-- Select Department --</option>
                   {departmentsList.map((dept) => (
@@ -572,7 +572,7 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                   value={inviteDesignation}
                   onChange={(e) => setInviteDesignation(e.target.value)}
                   placeholder="e.g. Assistant Professor"
-                  className="w-full px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E]"
                 />
               </div>
 
@@ -580,14 +580,14 @@ export const AdminSecurityDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsInviteOpen(false)}
-                  className="px-4 py-2 border border-[#EADDE0] dark:border-[#38232c] rounded-xl hover:bg-[#FFF8F6] text-[#81747A] cursor-pointer"
+                  className="px-4 py-2 border border-[#E2E8F0] dark:border-[#29384D] rounded-xl hover:bg-[#F5F7FB] text-[#64748B] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={inviteStaffMutation.isPending}
-                  className="px-4 py-2 bg-[#800021] text-white font-bold rounded-xl hover:bg-[#6d0722] cursor-pointer"
+                  className="px-4 py-2 bg-[#2563EB] text-white font-bold rounded-xl hover:bg-[#1D4ED8] cursor-pointer"
                 >
                   {inviteStaffMutation.isPending ? 'Sending...' : 'Send Invitation'}
                 </button>

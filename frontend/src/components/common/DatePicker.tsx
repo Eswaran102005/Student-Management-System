@@ -40,21 +40,21 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   return (
     <div className={`space-y-1.5 text-left ${className}`}>
       {label && (
-        <label className="block text-xs font-bold text-[#292126] dark:text-[#fcf6f8]">
+        <label className="block text-xs font-bold text-[#172033] dark:text-[#F8FAFC]">
           {label}
         </label>
       )}
 
       <div className="flex items-center gap-2">
         <div className="relative flex items-center flex-1">
-          <CalendarIcon className="w-4 h-4 text-[#800021] dark:text-[#f0abb9] absolute left-3 pointer-events-none" />
+          <CalendarIcon className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] absolute left-3 pointer-events-none" />
           <input
             type="date"
             value={value}
             min={min}
             max={max}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-xs font-semibold text-[#292126] dark:text-[#fcf6f8] focus:outline-none focus:ring-2 focus:ring-[#800021]/15 transition-all shadow-xs"
+            className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-semibold text-[#172033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15 transition-all shadow-xs"
           />
         </div>
 
@@ -63,8 +63,8 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           onClick={handleSetToday}
           className={`px-2.5 py-2 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
             value === todayStr
-              ? 'bg-[#800021] text-white border-[#800021]'
-              : 'border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#d1c3cb] hover:text-[#800021] dark:hover:text-[#f0abb9] bg-white dark:bg-[#1e151b]'
+              ? 'bg-[#2563EB] text-white border-[#2563EB]'
+              : 'border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] bg-white dark:bg-[#172338]'
           }`}
         >
           Today
@@ -73,7 +73,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         <button
           type="button"
           onClick={handleSetYesterday}
-          className="hidden sm:inline-flex px-2.5 py-2 text-xs font-bold rounded-xl border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#d1c3cb] hover:text-[#800021] dark:hover:text-[#f0abb9] bg-white dark:bg-[#1e151b] transition-colors cursor-pointer"
+          className="hidden sm:inline-flex px-2.5 py-2 text-xs font-bold rounded-xl border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] bg-white dark:bg-[#172338] transition-colors cursor-pointer"
         >
           Yesterday
         </button>

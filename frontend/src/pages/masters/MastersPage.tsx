@@ -211,8 +211,8 @@ export const MastersPage: React.FC = () => {
       header: 'Academic Year',
       sortable: true,
       render: (y) => (
-        <span className="font-bold text-xs text-[#292126] dark:text-white flex items-center gap-2">
-          <Calendar className="w-3.5 h-3.5 text-[#800021] dark:text-[#f0abb9]" />
+        <span className="font-bold text-xs text-[#172033] dark:text-white flex items-center gap-2">
+          <Calendar className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
           <span>{y.name}</span>
         </span>
       ),
@@ -249,7 +249,7 @@ export const MastersPage: React.FC = () => {
               });
               setIsYearModalOpen(true);
             }}
-            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] cursor-pointer"
             title="Edit Academic Year"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -257,7 +257,7 @@ export const MastersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleToggleMasterActive('academic-years', y, 'Academic Year')}
-            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[11px] font-bold hover:border-[#2563EB] text-[#172033] dark:text-white cursor-pointer"
           >
             {y.isActive === false ? 'Activate' : 'Deactivate'}
           </button>
@@ -273,7 +273,7 @@ export const MastersPage: React.FC = () => {
       header: 'Programme Code',
       sortable: true,
       render: (p) => (
-        <span className="font-mono font-bold text-xs text-[#800021] dark:text-[#f0abb9]">
+        <span className="font-mono font-bold text-xs text-[#2563EB] dark:text-[#60A5FA]">
           {p.code}
         </span>
       ),
@@ -282,12 +282,12 @@ export const MastersPage: React.FC = () => {
       key: 'name',
       header: 'Degree / Programme Name',
       sortable: true,
-      render: (p) => <span className="font-bold text-xs text-[#292126] dark:text-white">{p.name}</span>,
+      render: (p) => <span className="font-bold text-xs text-[#172033] dark:text-white">{p.name}</span>,
     },
     {
       key: 'department',
       header: 'Department / Faculty',
-      render: (p) => <span className="text-xs text-[#81747A] dark:text-[#a89aa1]">{p.department || 'General'}</span>,
+      render: (p) => <span className="text-xs text-[#64748B] dark:text-[#A7B4C8]">{p.department || 'General'}</span>,
     },
     {
       key: 'status',
@@ -307,7 +307,7 @@ export const MastersPage: React.FC = () => {
               setProgForm({ code: p.code, name: p.name, department: p.department || '' });
               setIsProgModalOpen(true);
             }}
-            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] cursor-pointer"
             title="Edit Programme"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -315,7 +315,7 @@ export const MastersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleToggleMasterActive('programmes', p, 'Programme')}
-            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[11px] font-bold hover:border-[#2563EB] text-[#172033] dark:text-white cursor-pointer"
           >
             {p.isActive === false ? 'Activate' : 'Deactivate'}
           </button>
@@ -330,13 +330,13 @@ export const MastersPage: React.FC = () => {
       key: 'name',
       header: 'Batch Cohort',
       sortable: true,
-      render: (b) => <span className="font-bold text-xs text-[#292126] dark:text-white">{b.name}</span>,
+      render: (b) => <span className="font-bold text-xs text-[#172033] dark:text-white">{b.name}</span>,
     },
     {
       key: 'programme',
       header: 'Linked Programme',
       render: (b) => (
-        <span className="text-xs font-semibold text-[#800021] dark:text-[#f0abb9]">
+        <span className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
           {b.programme?.code} — {b.programme?.name}
         </span>
       ),
@@ -367,7 +367,7 @@ export const MastersPage: React.FC = () => {
               setBatchForm({ name: b.name, programmeId: b.programmeId });
               setIsBatchModalOpen(true);
             }}
-            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] cursor-pointer"
             title="Edit Batch"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -375,7 +375,7 @@ export const MastersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleToggleMasterActive('batches', b, 'Batch')}
-            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[11px] font-bold hover:border-[#2563EB] text-[#172033] dark:text-white cursor-pointer"
           >
             {b.isActive === false ? 'Activate' : 'Deactivate'}
           </button>
@@ -392,8 +392,8 @@ export const MastersPage: React.FC = () => {
       sortable: true,
       render: (s) => (
         <div>
-          <div className="font-bold text-xs text-[#292126] dark:text-white">{s.name}</div>
-          <div className="text-[10px] text-[#81747A]">Semester {s.semesterNumber}</div>
+          <div className="font-bold text-xs text-[#172033] dark:text-white">{s.name}</div>
+          <div className="text-[10px] text-[#64748B]">Semester {s.semesterNumber}</div>
         </div>
       ),
     },
@@ -401,7 +401,7 @@ export const MastersPage: React.FC = () => {
       key: 'academicYear',
       header: 'Academic Year',
       render: (s) => (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fdf2f4] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021]">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB]">
           {s.academicYear?.name || '—'}
         </span>
       ),
@@ -410,7 +410,7 @@ export const MastersPage: React.FC = () => {
       key: 'dates',
       header: 'Teaching Duration',
       render: (s) => (
-        <span className="font-mono text-[11px] text-[#81747A] dark:text-[#a89aa1]">
+        <span className="font-mono text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
           {new Date(s.startDate).toLocaleDateString()} to {new Date(s.endDate).toLocaleDateString()}
         </span>
       ),
@@ -439,7 +439,7 @@ export const MastersPage: React.FC = () => {
               });
               setIsSemModalOpen(true);
             }}
-            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] cursor-pointer"
             title="Edit Semester"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export const MastersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleToggleMasterActive('semesters', s, 'Semester')}
-            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[11px] font-bold hover:border-[#2563EB] text-[#172033] dark:text-white cursor-pointer"
           >
             {s.isActive === false ? 'Activate' : 'Deactivate'}
           </button>
@@ -463,8 +463,8 @@ export const MastersPage: React.FC = () => {
       header: 'Section Name',
       sortable: true,
       render: (s) => (
-        <span className="font-bold text-xs text-[#292126] dark:text-white flex items-center gap-2">
-          <Users className="w-3.5 h-3.5 text-[#800021] dark:text-[#f0abb9]" />
+        <span className="font-bold text-xs text-[#172033] dark:text-white flex items-center gap-2">
+          <Users className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
           <span>Section {s.name}</span>
         </span>
       ),
@@ -473,7 +473,7 @@ export const MastersPage: React.FC = () => {
       key: 'batch',
       header: 'Cohort & Programme',
       render: (s) => (
-        <span className="text-xs text-[#81747A] dark:text-[#a89aa1]">
+        <span className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
           {s.batch?.programme?.code} • {s.batch?.name}
         </span>
       ),
@@ -496,7 +496,7 @@ export const MastersPage: React.FC = () => {
               setSectionForm({ batchId: s.batchId, name: s.name });
               setIsSectionModalOpen(true);
             }}
-            className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] cursor-pointer"
             title="Edit Section"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -504,7 +504,7 @@ export const MastersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleToggleMasterActive('sections', s, 'Section')}
-            className="px-2.5 py-1 rounded-lg border border-[#EADDE0] dark:border-[#38232c] text-[11px] font-bold hover:border-[#800021] text-[#292126] dark:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] text-[11px] font-bold hover:border-[#2563EB] text-[#172033] dark:text-white cursor-pointer"
           >
             {s.isActive === false ? 'Activate' : 'Deactivate'}
           </button>
@@ -521,8 +521,8 @@ export const MastersPage: React.FC = () => {
         subtitle="Manage academic years, degree programmes, student cohorts, teaching semesters, and classroom sections."
         breadcrumbs={[{ label: 'Administration' }, { label: 'Academic Masters' }]}
         badge={
-          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021] flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5 text-[#881144] dark:text-[#f0abb9]" />
+          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB] flex items-center gap-1.5">
+            <Database className="w-3.5 h-3.5 text-[#881144] dark:text-[#60A5FA]" />
             <span>Master Registry</span>
           </span>
         }
@@ -532,7 +532,7 @@ export const MastersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsYearModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Academic Year</span>
@@ -542,7 +542,7 @@ export const MastersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsProgModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Programme</span>
@@ -552,7 +552,7 @@ export const MastersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Batch</span>
@@ -562,7 +562,7 @@ export const MastersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSemModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Semester</span>
@@ -572,7 +572,7 @@ export const MastersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSectionModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Section</span>
@@ -710,11 +710,11 @@ export const MastersPage: React.FC = () => {
             value={yearForm.endDate}
             onChange={(e) => setYearForm({ ...yearForm, endDate: e.target.value })}
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsYearModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>
@@ -755,11 +755,11 @@ export const MastersPage: React.FC = () => {
             onChange={(e) => setProgForm({ ...progForm, department: e.target.value })}
             placeholder="e.g. School of Computing & IT"
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsProgModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>
@@ -795,11 +795,11 @@ export const MastersPage: React.FC = () => {
             onChange={(e) => setBatchForm({ ...batchForm, name: e.target.value })}
             placeholder="e.g. 2026–2029"
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsBatchModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>
@@ -856,11 +856,11 @@ export const MastersPage: React.FC = () => {
             value={semForm.endDate}
             onChange={(e) => setSemForm({ ...semForm, endDate: e.target.value })}
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsSemModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>
@@ -899,11 +899,11 @@ export const MastersPage: React.FC = () => {
             onChange={(e) => setSectionForm({ ...sectionForm, name: e.target.value })}
             placeholder="e.g. A, B, Section C"
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsSectionModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>

@@ -236,17 +236,17 @@ export const BoostUpApprovalPage: React.FC = () => {
       )}
 
       {/* Header & New Request Button */}
-      <div className="bg-white dark:bg-[#1e151b] rounded-xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] p-6">
+      <div className="bg-white dark:bg-[#172338] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#fdf2f4] dark:bg-[#400010] border border-[#f0abb9] dark:border-[#800021] flex items-center justify-center text-[#800021] dark:text-[#f0abb9]">
+            <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] dark:bg-[#1E2E4A] border border-[#60A5FA] dark:border-[#2563EB] flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA]">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Attendance Boost Up Approval Workflow
               </h1>
-              <p className="text-xs text-slate-500 dark:text-[#a89aa1] font-medium">
+              <p className="text-xs text-slate-500 dark:text-[#A7B4C8] font-medium">
                 Review and approve staff-submitted attendance condonations and institutional shortage allowances.
               </p>
             </div>
@@ -256,7 +256,7 @@ export const BoostUpApprovalPage: React.FC = () => {
             <button
               id="new-boost-up-btn"
               onClick={() => setIsCreateModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#800021] hover:bg-[#6d0722] active:bg-brand-800 rounded-lg transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-brand-800 rounded-lg transition-colors shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>New Boost Up Request</span>
@@ -266,9 +266,9 @@ export const BoostUpApprovalPage: React.FC = () => {
 
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-          <div className="bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl p-4">
+          <div className="bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl p-4">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#a89aa1]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A7B4C8]">
                 Total Requests
               </span>
               <FileText className="w-4 h-4 text-slate-400" />
@@ -317,9 +317,9 @@ export const BoostUpApprovalPage: React.FC = () => {
       </div>
 
       {/* Filter Toolbar & Status Tabs */}
-      <div className="bg-white dark:bg-[#1e151b] rounded-xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] p-5 space-y-4">
+      <div className="bg-white dark:bg-[#172338] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] p-5 space-y-4">
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-2 border-b border-[#EADDE0] dark:border-[#38232c] pb-3 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-[#E2E8F0] dark:border-[#29384D] pb-3 overflow-x-auto">
           {[
             { id: 'ALL', label: 'All Requests', count: summary.total },
             { id: 'PENDING', label: 'Pending Review', count: summary.pending },
@@ -334,14 +334,14 @@ export const BoostUpApprovalPage: React.FC = () => {
                 onClick={() => setStatusFilter(tab.id as any)}
                 className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#fdf2f4] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021]'
-                    : 'text-slate-600 dark:text-[#c7b9c1] hover:text-slate-900 dark:hover:text-white hover:bg-[#FFF8F6] dark:hover:bg-[#140D11]'
+                    ? 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB]'
+                    : 'text-slate-600 dark:text-[#A7B4C8] hover:text-slate-900 dark:hover:text-white hover:bg-[#F5F7FB] dark:hover:bg-[#111C2E]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-[#f0abb9]/40 dark:bg-[#800021] text-[#800021] dark:text-white' : 'bg-slate-200 dark:bg-[#2a1b24] text-slate-700 dark:text-[#d1c3cb]'
+                    isActive ? 'bg-[#60A5FA]/40 dark:bg-[#2563EB] text-[#2563EB] dark:text-white' : 'bg-slate-200 dark:bg-[#2a1b24] text-slate-700 dark:text-[#A7B4C8]'
                   }`}
                 >
                   {tab.count}
@@ -355,7 +355,7 @@ export const BoostUpApprovalPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
           {/* Programme */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1.5">
               Programme
             </label>
             <select
@@ -365,7 +365,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                 setSelectedBatch('');
                 setSelectedSection('');
               }}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
             >
               <option value="">All Programmes</option>
               {programmes.map((p: any) => (
@@ -378,7 +378,7 @@ export const BoostUpApprovalPage: React.FC = () => {
 
           {/* Batch */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1.5">
               Batch
             </label>
             <select
@@ -388,7 +388,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                 setSelectedSection('');
               }}
               disabled={!selectedProgramme}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium disabled:opacity-50"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium disabled:opacity-50"
             >
               <option value="">All Batches</option>
               {batches.map((b: any) => (
@@ -401,14 +401,14 @@ export const BoostUpApprovalPage: React.FC = () => {
 
           {/* Section */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1.5">
               Section
             </label>
             <select
               value={selectedSection}
               onChange={(e) => setSelectedSection(e.target.value)}
               disabled={!selectedBatch}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium disabled:opacity-50"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium disabled:opacity-50"
             >
               <option value="">All Sections</option>
               {sections.map((s: any) => (
@@ -421,13 +421,13 @@ export const BoostUpApprovalPage: React.FC = () => {
 
           {/* Proforma */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1.5">
               Proforma
             </label>
             <select
               value={selectedProforma}
               onChange={(e) => setSelectedProforma(e.target.value)}
-              className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
+              className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
             >
               <option value="">All Proformas</option>
               {proformas.map((pf: any) => (
@@ -440,7 +440,7 @@ export const BoostUpApprovalPage: React.FC = () => {
 
           {/* Search */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1.5">
               Search Student
             </label>
             <div className="relative">
@@ -450,7 +450,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                 placeholder="Reg No or Name..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-xs pl-9 pr-3 py-2 bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg text-slate-800 dark:text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
+                className="w-full text-xs pl-9 pr-3 py-2 bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg text-slate-800 dark:text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-medium"
               />
             </div>
           </div>
@@ -458,11 +458,11 @@ export const BoostUpApprovalPage: React.FC = () => {
       </div>
 
       {/* Requests Inbox Table */}
-      <div className="bg-white dark:bg-[#1e151b] rounded-xl shadow-xs border border-[#EADDE0] dark:border-[#38232c] overflow-hidden">
+      <div className="bg-white dark:bg-[#172338] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-900 dark:bg-[#140D11] text-white uppercase text-[10px] tracking-wider font-bold">
+              <tr className="bg-slate-900 dark:bg-[#111C2E] text-white uppercase text-[10px] tracking-wider font-bold">
                 <th className="py-3 px-4 w-12 text-center">#</th>
                 <th className="py-3 px-4">Register Number</th>
                 <th className="py-3 px-4">Student Details</th>
@@ -473,7 +473,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                 <th className="py-3 px-4 text-right">Actions / Reviewed By</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#38232c]">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#29384D]">
               {isLoading ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-slate-400">
@@ -493,11 +493,11 @@ export const BoostUpApprovalPage: React.FC = () => {
                   const isApproved = req.status === 'APPROVED';
 
                   return (
-                    <tr key={req.id} className="hover:bg-[#FFF8F6] dark:hover:bg-[#291b24] transition-colors">
+                    <tr key={req.id} className="hover:bg-[#F5F7FB] dark:hover:bg-[#291b24] transition-colors">
                       <td className="py-3 px-4 text-center font-mono text-slate-400 text-[11px]">
                         {idx + 1}
                       </td>
-                      <td className="py-3 px-4 font-mono font-bold text-brand-900 dark:text-[#f0abb9]">
+                      <td className="py-3 px-4 font-mono font-bold text-brand-900 dark:text-[#60A5FA]">
                         {req.student?.registerNo}
                       </td>
                       <td className="py-3 px-4">
@@ -508,18 +508,18 @@ export const BoostUpApprovalPage: React.FC = () => {
                           {req.student?.programme?.code} | {req.student?.section?.name}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-700 dark:text-[#d1c3cb]">
+                      <td className="py-3 px-4 font-medium text-slate-700 dark:text-[#A7B4C8]">
                         <div className="font-bold text-slate-800 dark:text-white">{req.proforma?.code}</div>
                         <div className="text-[10px] text-slate-400">
                           {req.proforma?.minPercent}% - {req.proforma?.maxPercent}%
                         </div>
                       </td>
                       <td className="py-3 px-3 text-center">
-                        <span className="inline-block px-2.5 py-1 rounded-md font-mono font-bold text-[#800021] dark:text-[#f0abb9] bg-[#fdf2f4] dark:bg-[#400010] border border-[#f0abb9] dark:border-[#800021]">
+                        <span className="inline-block px-2.5 py-1 rounded-md font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1E2E4A] border border-[#60A5FA] dark:border-[#2563EB]">
                           +{req.percentage}%
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-slate-600 dark:text-[#c7b9c1] max-w-xs truncate" title={req.remarks}>
+                      <td className="py-3 px-4 text-slate-600 dark:text-[#A7B4C8] max-w-xs truncate" title={req.remarks}>
                         {req.remarks || '-'}
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -585,18 +585,18 @@ export const BoostUpApprovalPage: React.FC = () => {
       {/* MODAL 1: NEW BOOST UP REQUEST */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1e151b] rounded-2xl shadow-xl border border-[#EADDE0] dark:border-[#38232c] w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#172338] rounded-2xl shadow-xl border border-[#E2E8F0] dark:border-[#29384D] w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#FFF8F6] dark:bg-[#140D11] border-b border-[#EADDE0] dark:border-[#38232c] flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#F5F7FB] dark:bg-[#111C2E] border-b border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <Plus className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Submit Attendance Boost Up Request
                   </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-[#a89aa1]">
+                  <p className="text-[11px] text-slate-500 dark:text-[#A7B4C8]">
                     Apply for condonation or shortage adjustment for a student.
                   </p>
                 </div>
@@ -616,7 +616,7 @@ export const BoostUpApprovalPage: React.FC = () => {
             <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
               {/* Step 1: Search & Pick Student */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
                   1. Select or Search Student *
                 </label>
                 <select
@@ -634,7 +634,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                       setStudentSearchQuery(`${st.registerNo} - ${st.fullName}`);
                     }
                   }}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium mb-2 cursor-pointer"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium mb-2 cursor-pointer"
                 >
                   <option value="">-- Choose Student from Directory --</option>
                   {allStudents?.map((st: any) => (
@@ -652,13 +652,13 @@ export const BoostUpApprovalPage: React.FC = () => {
                     placeholder="Or type to search (e.g. Deva, Chetan, BCA)..."
                     value={studentSearchQuery}
                     onChange={(e) => setStudentSearchQuery(e.target.value)}
-                    className="w-full text-xs pl-9 pr-3 py-2 bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
+                    className="w-full text-xs pl-9 pr-3 py-2 bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
                   />
                 </div>
 
                 {/* Search Results Dropdown List */}
                 {studentSearchResults && studentSearchResults.length > 0 && !selectedStudent && (
-                  <div className="mt-1 border border-[#EADDE0] dark:border-[#38232c] rounded-lg bg-white dark:bg-[#140D11] shadow-lg max-h-40 overflow-y-auto divide-y divide-slate-100 dark:divide-[#38232c]">
+                  <div className="mt-1 border border-[#E2E8F0] dark:border-[#29384D] rounded-lg bg-white dark:bg-[#111C2E] shadow-lg max-h-40 overflow-y-auto divide-y divide-slate-100 dark:divide-[#29384D]">
                     {studentSearchResults.map((st: any) => (
                       <button
                         key={st.id}
@@ -667,9 +667,9 @@ export const BoostUpApprovalPage: React.FC = () => {
                           setSelectedStudent(st);
                           setStudentSearchQuery(`${st.registerNo} - ${st.fullName}`);
                         }}
-                        className="w-full px-3 py-2 text-left hover:bg-[#FFF8F6] dark:hover:bg-[#291b24] flex items-center justify-between text-xs cursor-pointer"
+                        className="w-full px-3 py-2 text-left hover:bg-[#F5F7FB] dark:hover:bg-[#291b24] flex items-center justify-between text-xs cursor-pointer"
                       >
-                        <span className="font-mono font-bold text-brand-900 dark:text-[#f0abb9]">{st.registerNo}</span>
+                        <span className="font-mono font-bold text-brand-900 dark:text-[#60A5FA]">{st.registerNo}</span>
                         <span className="font-medium text-slate-800 dark:text-white">{st.fullName}</span>
                         <span className="text-[10px] text-slate-400">
                           {st.programme?.code} ({st.section?.name})
@@ -682,10 +682,10 @@ export const BoostUpApprovalPage: React.FC = () => {
 
               {/* Student Attendance Preview Card */}
               {selectedStudent && (
-                <div className="bg-[#fdf2f4]/60 dark:bg-[#400010]/30 border border-[#f0abb9] dark:border-[#800021] rounded-xl p-3.5 space-y-2">
+                <div className="bg-[#EFF6FF]/60 dark:bg-[#1E2E4A]/30 border border-[#60A5FA] dark:border-[#2563EB] rounded-xl p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-brand-950 dark:text-[#f0abb9] font-mono">
+                      <span className="text-xs font-bold text-brand-950 dark:text-[#60A5FA] font-mono">
                         {selectedStudent.registerNo}
                       </span>
                       <span className="text-xs font-semibold text-slate-700 dark:text-white ml-2">
@@ -705,22 +705,22 @@ export const BoostUpApprovalPage: React.FC = () => {
                   </div>
 
                   {studentPreviewData && (
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-brand-200/60 dark:border-[#800021]/40 text-center">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-brand-200/60 dark:border-[#2563EB]/40 text-center">
                       <div>
-                        <span className="text-[10px] text-slate-500 dark:text-[#a89aa1] uppercase block">Attended</span>
+                        <span className="text-[10px] text-slate-500 dark:text-[#A7B4C8] uppercase block">Attended</span>
                         <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono">
                           {studentPreviewData.attendance.presentHours} Hours
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 dark:text-[#a89aa1] uppercase block">ML/OD</span>
+                        <span className="text-[10px] text-slate-500 dark:text-[#A7B4C8] uppercase block">ML/OD</span>
                         <span className="text-xs font-bold text-blue-700 dark:text-blue-400 font-mono">
                           {studentPreviewData.attendance.mlodHours} Hours
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 dark:text-[#a89aa1] uppercase block">Current %</span>
-                        <span className="text-xs font-extrabold text-brand-800 dark:text-[#f0abb9] font-mono">
+                        <span className="text-[10px] text-slate-500 dark:text-[#A7B4C8] uppercase block">Current %</span>
+                        <span className="text-xs font-extrabold text-brand-800 dark:text-[#60A5FA] font-mono">
                           {studentPreviewData.attendance.currentPercentage}%
                         </span>
                       </div>
@@ -731,14 +731,14 @@ export const BoostUpApprovalPage: React.FC = () => {
 
               {/* Step 2: Target Proforma */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
                   2. Select Target Proforma *
                 </label>
                 <select
                   id="target-proforma-select"
                   value={targetProformaId}
                   onChange={(e) => handleProformaSelect(e.target.value)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
                 >
                   <option value="">Select Proforma Category</option>
                   {proformas.map((pf: any) => (
@@ -752,10 +752,10 @@ export const BoostUpApprovalPage: React.FC = () => {
               {/* Step 3: Requested Boost Up Percentage */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-[#d1c3cb]">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-[#A7B4C8]">
                     3. Boost Up Percentage to Add (%) *
                   </label>
-                  <span className="text-[11px] font-mono font-bold text-[#800021] dark:text-[#f0abb9]">
+                  <span className="text-[11px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
                     +{boostUpPercentage}%
                   </span>
                 </div>
@@ -767,13 +767,13 @@ export const BoostUpApprovalPage: React.FC = () => {
                   max="50"
                   value={boostUpPercentage}
                   onChange={(e) => setBoostUpPercentage(parseFloat(e.target.value) || 0)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium font-mono"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium font-mono"
                 />
               </div>
 
               {/* Step 4: Remarks / Justification */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
                   4. Staff Remarks / Justification *
                 </label>
                 <textarea
@@ -782,20 +782,20 @@ export const BoostUpApprovalPage: React.FC = () => {
                   placeholder="Detail the valid justification (e.g., Medical cert verified, university sports representation, etc.)..."
                   value={requestRemarks}
                   onChange={(e) => setRequestRemarks(e.target.value)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-3.5 bg-[#FFF8F6] dark:bg-[#140D11] border-t border-[#EADDE0] dark:border-[#38232c] flex items-center justify-end gap-2.5">
+            <div className="px-6 py-3.5 bg-[#F5F7FB] dark:bg-[#111C2E] border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setIsCreateModalOpen(false);
                   resetCreateForm();
                 }}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-[#c7b9c1] hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#291b24] rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-[#A7B4C8] hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#291b24] rounded-lg transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -810,7 +810,7 @@ export const BoostUpApprovalPage: React.FC = () => {
                   requestRemarks.trim().length < 3 ||
                   createMutation.isPending
                 }
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#800021] hover:bg-[#6d0722] active:bg-brand-800 rounded-lg transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-brand-800 rounded-lg transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {createMutation.isPending ? 'Submitting...' : 'Submit to Principal'}
               </button>
@@ -822,7 +822,7 @@ export const BoostUpApprovalPage: React.FC = () => {
       {/* MODAL 2: PRINCIPAL APPROVE / REJECT CONFIRMATION */}
       {actionModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1e151b] rounded-2xl shadow-xl border border-[#EADDE0] dark:border-[#38232c] w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#172338] rounded-2xl shadow-xl border border-[#E2E8F0] dark:border-[#29384D] w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div
               className={`px-6 py-4 border-b flex items-center justify-between ${
                 actionModal.type === 'APPROVE'
@@ -852,7 +852,7 @@ export const BoostUpApprovalPage: React.FC = () => {
             </div>
 
             <div className="p-6 space-y-4">
-              <div className="text-xs text-slate-600 dark:text-[#c7b9c1]">
+              <div className="text-xs text-slate-600 dark:text-[#A7B4C8]">
                 You are about to{' '}
                 <strong
                   className={actionModal.type === 'APPROVE' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}
@@ -860,18 +860,18 @@ export const BoostUpApprovalPage: React.FC = () => {
                   {actionModal.type.toLowerCase()}
                 </strong>{' '}
                 the attendance boost up request for:
-                <div className="mt-2 p-3 bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] rounded-xl space-y-1">
+                <div className="mt-2 p-3 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl space-y-1">
                   <div className="font-bold text-slate-800 dark:text-white font-mono">
                     {actionModal.request.student?.registerNo} - {actionModal.request.student?.fullName}
                   </div>
-                  <div className="text-slate-500 dark:text-[#a89aa1]">
+                  <div className="text-slate-500 dark:text-[#A7B4C8]">
                     Target: {actionModal.request.proforma?.name} (+{actionModal.request.percentage}%)
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#d1c3cb] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
                   {actionModal.type === 'APPROVE'
                     ? 'Principal Review Remarks (Optional)'
                     : 'Rejection Reason (Required) *'}
@@ -886,19 +886,19 @@ export const BoostUpApprovalPage: React.FC = () => {
                   }
                   value={actionRemarks}
                   onChange={(e) => setActionRemarks(e.target.value)}
-                  className="w-full text-xs bg-[#FFF8F6] dark:bg-[#140D11] border border-slate-300 dark:border-[#38232c] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
+                  className="w-full text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-slate-300 dark:border-[#29384D] rounded-lg px-3 py-2 text-slate-800 dark:text-white focus:ring-2 focus:ring-brand-500 font-medium"
                 />
               </div>
             </div>
 
-            <div className="px-6 py-3.5 bg-[#FFF8F6] dark:bg-[#140D11] border-t border-[#EADDE0] dark:border-[#38232c] flex items-center justify-end gap-2.5">
+            <div className="px-6 py-3.5 bg-[#F5F7FB] dark:bg-[#111C2E] border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setActionModal(null);
                   setActionRemarks('');
                 }}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-[#c7b9c1] hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#291b24] rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-[#A7B4C8] hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#291b24] rounded-lg transition-colors cursor-pointer"
               >
                 Cancel
               </button>

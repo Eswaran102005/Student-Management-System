@@ -156,7 +156,7 @@ export const LongAbsentPage: React.FC = () => {
       sortable: true,
       cell: (row: LongAbsentRecord) => (
         <div className="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
-          <Calendar className="w-3.5 h-3.5 text-[#800021]" />
+          <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>{new Date(row.date).toLocaleDateString(undefined, { dateStyle: 'medium' })}</span>
         </div>
       ),
@@ -193,7 +193,7 @@ export const LongAbsentPage: React.FC = () => {
       accessorKey: 'registerNo',
       sortable: true,
       cell: (row: StudentSearchResult) => (
-        <span className="font-mono font-bold text-xs text-[#800021] dark:text-[#C24366] bg-[#800021]/5 dark:bg-[#800021]/20 px-2 py-0.5 rounded border border-[#800021]/10">
+        <span className="font-mono font-bold text-xs text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/5 dark:bg-[#2563EB]/20 px-2 py-0.5 rounded border border-[#2563EB]/10">
           {row.registerNo}
         </span>
       ),
@@ -233,7 +233,7 @@ export const LongAbsentPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setSelectedStudent(row)}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#800021]/10 text-[#800021] dark:text-[#FFE4D8] dark:bg-[#800021]/30 hover:bg-[#800021] hover:text-white transition-colors cursor-pointer"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#2563EB]/10 text-[#2563EB] dark:text-[#DBEAFE] dark:bg-[#2563EB]/30 hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer"
           >
             View File
           </button>
@@ -295,7 +295,7 @@ export const LongAbsentPage: React.FC = () => {
       </div>
 
       {/* 3. SEARCH HERO BANNER */}
-      <div className="bg-white dark:bg-[#1e151b] p-5 rounded-2xl border border-[#EADDE0] dark:border-[#382630] shadow-xs space-y-3">
+      <div className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -311,7 +311,7 @@ export const LongAbsentPage: React.FC = () => {
                 setSelectedStudent(null);
                 setSearchQuery('');
               }}
-              className="text-xs font-semibold text-[#800021] dark:text-[#C24366] hover:underline self-start sm:self-center"
+              className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline self-start sm:self-center"
             >
               Clear Selection
             </button>
@@ -325,16 +325,16 @@ export const LongAbsentPage: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search student by name or register number..."
-            className="w-full pl-11 pr-10 py-2.5 bg-[#FFF8F6] dark:bg-[#281a24] border border-[#EADDE0] dark:border-[#382630] rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-[#1e151b] focus:ring-2 focus:ring-[#800021] transition-all"
+            className="w-full pl-11 pr-10 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-[#172338] focus:ring-2 focus:ring-[#2563EB] transition-all"
           />
           {isSearching && (
-            <RefreshCw className="w-4 h-4 text-[#800021] animate-spin absolute right-3.5 top-3.5" />
+            <RefreshCw className="w-4 h-4 text-[#2563EB] animate-spin absolute right-3.5 top-3.5" />
           )}
         </div>
 
         {/* Live Search Dropdown */}
         {searchResults && searchResults.length > 0 && (
-          <div className="border border-[#EADDE0] dark:border-[#382630] rounded-xl max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-[#1e151b] shadow-lg">
+          <div className="border border-[#E2E8F0] dark:border-[#29384D] rounded-xl max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-[#172338] shadow-lg">
             {searchResults.map((st) => (
               <div
                 key={st.id}
@@ -342,12 +342,12 @@ export const LongAbsentPage: React.FC = () => {
                   setSelectedStudent(st);
                   setSearchQuery('');
                 }}
-                className="p-3.5 hover:bg-[#FFF8F6] dark:hover:bg-[#281a24] cursor-pointer flex items-center justify-between transition-colors"
+                className="p-3.5 hover:bg-[#F5F7FB] dark:hover:bg-[#111C2E] cursor-pointer flex items-center justify-between transition-colors"
               >
                 <div>
                   <div className="font-bold text-sm text-slate-900 dark:text-white">{st.fullName}</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-0.5">
-                    <span className="font-mono font-bold text-[#800021] dark:text-[#C24366]">{st.registerNo}</span>
+                    <span className="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{st.registerNo}</span>
                     <span>•</span>
                     <span>{st.programme.code} - {st.batch.name} ({st.section.name})</span>
                   </div>
@@ -363,15 +363,15 @@ export const LongAbsentPage: React.FC = () => {
       {selectedStudent ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Column: Student Details Card */}
-          <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] shadow-xs overflow-hidden h-fit">
-            <div className="px-5 py-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/20 border-b border-[#EADDE0] dark:border-[#382630] flex items-center justify-between">
+          <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs overflow-hidden h-fit">
+            <div className="px-5 py-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/20 border-b border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center font-bold">
                   {selectedStudent.fullName.charAt(0)}
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 dark:text-white text-sm">Student Dossier</h3>
-                  <span className="font-mono text-xs font-bold text-[#800021] dark:text-[#C24366]">
+                  <span className="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]">
                     {selectedStudent.registerNo}
                   </span>
                 </div>
@@ -415,10 +415,10 @@ export const LongAbsentPage: React.FC = () => {
           {/* Right Column: Long Absent Form & History */}
           <div className="lg:col-span-2 space-y-6">
             {/* Form Card */}
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] shadow-xs overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6] dark:bg-[#281a24] border-b border-[#EADDE0] dark:border-[#382630] flex items-center justify-between">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB] dark:bg-[#111C2E] border-b border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-[#800021] text-white rounded-lg shadow-xs">
+                  <div className="p-2 bg-[#2563EB] text-white rounded-lg shadow-xs">
                     <UserMinus className="w-4 h-4" />
                   </div>
                   <div>
@@ -442,7 +442,7 @@ export const LongAbsentPage: React.FC = () => {
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       required
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#FFF8F6] dark:bg-[#281a24] border border-[#EADDE0] dark:border-[#382630] rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-[#1e151b] focus:ring-2 focus:ring-[#800021]"
+                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-[#172338] focus:ring-2 focus:ring-[#2563EB]"
                     />
                   </div>
                 </div>
@@ -457,7 +457,7 @@ export const LongAbsentPage: React.FC = () => {
                     onChange={(e) => setRemark(e.target.value)}
                     required
                     placeholder="e.g. Absent continuously for 12 working days without prior leave request. Class advisor attempted phone contact; registered notice dispatched to guardian on file."
-                    className="w-full px-3.5 py-2.5 bg-[#FFF8F6] dark:bg-[#281a24] border border-[#EADDE0] dark:border-[#382630] rounded-xl text-xs font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-[#1e151b] focus:ring-2 focus:ring-[#800021]"
+                    className="w-full px-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl text-xs font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-[#172338] focus:ring-2 focus:ring-[#2563EB]"
                   />
                 </div>
 
@@ -478,7 +478,7 @@ export const LongAbsentPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={saveMutation.isPending}
-                    className="px-6 py-2.5 bg-[#800021] hover:bg-[#66001a] text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
+                    className="px-6 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
                   >
                     {saveMutation.isPending ? (
                       <>
@@ -497,10 +497,10 @@ export const LongAbsentPage: React.FC = () => {
             </div>
 
             {/* History Table Card */}
-            <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] shadow-xs overflow-hidden">
-              <div className="px-6 py-4 bg-[#FFF8F6] dark:bg-[#281a24] border-b border-[#EADDE0] dark:border-[#382630] flex items-center justify-between">
+            <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs overflow-hidden">
+              <div className="px-6 py-4 bg-[#F5F7FB] dark:bg-[#111C2E] border-b border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#800021]" />
+                  <FileText className="w-4 h-4 text-[#2563EB]" />
                   <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                     Prior Long Absent History ({history.length})
                   </h3>
@@ -523,8 +523,8 @@ export const LongAbsentPage: React.FC = () => {
         </div>
       ) : (
         /* Currently Flagged Students Table */
-        <div className="bg-white dark:bg-[#1e151b] rounded-2xl border border-[#EADDE0] dark:border-[#382630] shadow-xs overflow-hidden">
-          <div className="px-6 py-4 bg-[#FFF8F6] dark:bg-[#281a24] border-b border-[#EADDE0] dark:border-[#382630] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs overflow-hidden">
+          <div className="px-6 py-4 bg-[#F5F7FB] dark:bg-[#111C2E] border-b border-[#E2E8F0] dark:border-[#29384D] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 Students Currently Flagged as Long Absent ({totalLongAbsentCount})

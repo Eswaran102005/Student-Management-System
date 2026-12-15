@@ -5,28 +5,28 @@
 @layer base {
   :root {
     /* Enterprise Light Theme Tokens */
-    --bg-page: #F4F7FB;
+    --bg-page: #F5F7FB;
     --bg-sidebar: #FFFFFF;
     --surface-card: #FFFFFF;
     --surface-elevated: #F8FAFC;
     --surface-hover: #F1F5F9;
     --surface-blush: #ECFEFF;
     --border-subtle: #E2E8F0;
-    --border-hover: #0891B2;
+    --border-hover: #2563EB;
     --text-primary: #172033;
     --text-secondary: #64748B;
     --text-muted: #64748B;
-    --accent-cyan: #0891B2;
-    --accent-turquoise: #0D9488;
+    --accent-cyan: #2563EB;
+    --accent-turquoise: #1D4ED8;
     --accent-blue: #2563EB;
     --status-success: #059669;
     --status-warning: #D97706;
     --status-error: #DC2626;
-    --status-info: #0891B2;
+    --status-info: #2563EB;
     --accent-glow: rgba(8, 145, 178, 0.10);
     /* Backward-compatible semantic aliases */
-    --brand-burgundy: #0891B2;
-    --brand-wine: #0D9488;
+    --brand-burgundy: #2563EB;
+    --brand-wine: #1D4ED8;
     --brand-slate: #172033;
   }
 
@@ -34,17 +34,17 @@
     /* Enterprise Dark Navy + Cyan + Turquoise Theme Tokens */
     --bg-page: #080F1D;
     --bg-sidebar: #111827;
-    --surface-card: #172438;
+    --surface-card: #172338;
     --surface-elevated: #1D2D43;
     --surface-hover: #1D2D43;
     --surface-blush: #132A3E;
-    --border-subtle: #304158;
-    --border-hover: #22B8E6;
+    --border-subtle: #29384D;
+    --border-hover: #60A5FA;
     --text-primary: #F8FAFC;
-    --text-secondary: #A7B4C5;
+    --text-secondary: #A7B4C8;
     --text-muted: #8FA1B8;
-    --accent-cyan: #22B8E6;
-    --accent-turquoise: #2DD4BF;
+    --accent-cyan: #60A5FA;
+    --accent-turquoise: #3B82F6;
     --accent-blue: #2495E8;
     --status-success: #34D399;
     --status-warning: #FBBF24;
@@ -52,8 +52,8 @@
     --status-info: #60A5FA;
     --accent-glow: rgba(34, 184, 230, 0.14);
     /* Backward-compatible semantic aliases */
-    --brand-burgundy: #22B8E6;
-    --brand-wine: #2DD4BF;
+    --brand-burgundy: #60A5FA;
+    --brand-wine: #3B82F6;
     --brand-slate: #2495E8;
   }
 
@@ -223,13 +223,13 @@ html.theme-transition *::after {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #304158;
+  background: #29384D;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0891B2;
+  background: #2563EB;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #22B8E6;
+  background: #60A5FA;
 }

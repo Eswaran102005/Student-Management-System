@@ -81,24 +81,24 @@ export const StatCard: React.FC<StatCardProps> = ({
 
   const colorConfig: Record<string, { border: string; iconBg: string; glow: string }> = {
     cyan: {
-      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0891B2]/50 dark:hover:border-[#22B8E6]/50',
-      iconBg: 'bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6]',
-      glow: 'group-hover:shadow-[0_10px_28px_rgba(34,184,230,0.14)]',
+      border: 'border-[#E2E8F0] dark:border-[#29384D] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]',
+      iconBg: 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA]',
+      glow: 'group-hover:shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
     },
     turquoise: {
-      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0D9488]/50 dark:hover:border-[#2DD4BF]/50',
-      iconBg: 'bg-[#0D9488]/10 dark:bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]',
-      glow: 'group-hover:shadow-[0_10px_28px_rgba(45,212,191,0.14)]',
+      border: 'border-[#E2E8F0] dark:border-[#29384D] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]',
+      iconBg: 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#1D4ED8] dark:text-[#60A5FA]',
+      glow: 'group-hover:shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
     },
     burgundy: {
-      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0891B2]/50 dark:hover:border-[#22B8E6]/50',
-      iconBg: 'bg-[#0891B2]/10 dark:bg-[#22B8E6]/15 text-[#0891B2] dark:text-[#22B8E6]',
-      glow: 'group-hover:shadow-[0_10px_28px_rgba(34,184,230,0.14)]',
+      border: 'border-[#E2E8F0] dark:border-[#29384D] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]',
+      iconBg: 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA]',
+      glow: 'group-hover:shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
     },
     wine: {
-      border: 'border-[#E2E8F0] dark:border-[#304158] hover:border-[#0D9488]/50 dark:hover:border-[#2DD4BF]/50',
-      iconBg: 'bg-[#0D9488]/10 dark:bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]',
-      glow: 'group-hover:shadow-[0_10px_28px_rgba(45,212,191,0.14)]',
+      border: 'border-[#E2E8F0] dark:border-[#29384D] hover:border-[#BFDBFE] dark:hover:border-[#3B82F6]',
+      iconBg: 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#1D4ED8] dark:text-[#60A5FA]',
+      glow: 'group-hover:shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
     },
     emerald: {
       border: 'border-emerald-100 dark:border-emerald-950/80 hover:border-emerald-300 dark:hover:border-emerald-800',
@@ -122,7 +122,7 @@ export const StatCard: React.FC<StatCardProps> = ({
     },
     slate: {
       border: 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700',
-      iconBg: 'bg-[#e8edf4] dark:bg-[#151f33] text-[#243A66] dark:text-[#9fb4d4]',
+      iconBg: 'bg-[#e8edf4] dark:bg-[#151f33] text-[#1D4ED8] dark:text-[#9fb4d4]',
       glow: 'group-hover:shadow-[0_8px_30px_rgb(36,58,102,0.08)]',
     },
   };
@@ -139,14 +139,14 @@ export const StatCard: React.FC<StatCardProps> = ({
     <motion.div
       variants={cardHoverVariants}
       initial="rest"
-      whileHover="hover"
+      whileHover={onClick ? 'hover' : 'rest'}
       onClick={onClick}
-      className={`group bg-white dark:bg-[#172438] p-5 sm:p-6 rounded-2xl border transition-all duration-200 text-left relative overflow-hidden ${
+      className={`group bg-white dark:bg-[#172338] p-5 sm:p-6 rounded-2xl border transition-all duration-150 text-left relative overflow-hidden ${
         scheme.border
-      } ${scheme.glow} ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      } ${onClick ? `${scheme.glow} cursor-pointer` : ''} ${className}`}
     >
       <div className="flex items-start justify-between gap-3 mb-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C5] truncate">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] truncate">
           {resolvedTitle}
         </span>
         <div
@@ -157,21 +157,21 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div className="flex items-baseline gap-1 mt-1">
-        {prefix && <span className="text-lg font-bold text-[#64748B] dark:text-[#A7B4C5]">{prefix}</span>}
+        {prefix && <span className="text-lg font-bold text-[#64748B] dark:text-[#A7B4C8]">{prefix}</span>}
         <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033] dark:text-[#F8FAFC] tnum">
           {displayValue}
         </span>
         {suffix && (
-          <span className="text-sm font-bold text-[#64748B] dark:text-[#A7B4C5] ml-0.5">
+          <span className="text-sm font-bold text-[#64748B] dark:text-[#A7B4C8] ml-0.5">
             {suffix}
           </span>
         )}
       </div>
 
       {(resolvedSubtitle || trend) && (
-        <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#304158] text-xs">
+        <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D] text-xs">
           {resolvedSubtitle && (
-            <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C5] truncate">
+            <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] truncate">
               {resolvedSubtitle}
             </span>
           )}

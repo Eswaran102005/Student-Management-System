@@ -169,7 +169,7 @@ export const StudentPortalPage: React.FC = () => {
       )}
 
       {/* Attendance Circular Ring Card */}
-      <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm flex flex-col sm:flex-row items-center justify-around gap-6 text-center sm:text-left">
+      <div className="bg-white dark:bg-[#172338] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-sm flex flex-col sm:flex-row items-center justify-around gap-6 text-center sm:text-left">
         <div className="relative w-36 h-36 flex items-center justify-center shrink-0">
           <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="40" className="text-slate-100 dark:text-slate-800 stroke-current" strokeWidth="10" fill="transparent" />
@@ -189,11 +189,11 @@ export const StudentPortalPage: React.FC = () => {
           </svg>
           <div className="absolute flex flex-col items-center">
             <span className="text-2xl font-bold text-slate-900 dark:text-white">{metrics.percentage}%</span>
-            <span className="text-[10px] uppercase font-bold text-[#53434B] dark:text-[#a89aa1]">Current</span>
+            <span className="text-[10px] uppercase font-bold text-[#64748B] dark:text-[#A7B4C8]">Current</span>
           </div>
         </div>
 
-        <div className="space-y-2 text-xs text-[#53434B] dark:text-[#d1c3cb] w-full sm:max-w-xs">
+        <div className="space-y-2 text-xs text-[#64748B] dark:text-[#A7B4C8] w-full sm:max-w-xs">
           <div className="flex justify-between py-1 border-b border-[#f4eaec] dark:border-[#2d1e26]">
             <span>Eligibility Status:</span>
             <Badge variant={metrics.percentage >= 75 ? 'success' : 'danger'}>
@@ -216,14 +216,14 @@ export const StudentPortalPage: React.FC = () => {
       </div>
 
       {/* Online Leave Tracker */}
-      <div className="bg-white dark:bg-[#1e151b] p-6 rounded-2xl border border-[#EADDE0] dark:border-[#38232c] shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#172338] p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-sm space-y-4">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-[#f4eaec] dark:border-[#2d1e26] pb-2">
           Your Submitted Leave Applications & Medical Proof
         </h3>
 
         <div className="divide-y divide-[#f4eaec] dark:divide-[#2d1e26] text-xs">
           {leaveRequests.length === 0 ? (
-            <p className="text-[#53434B] dark:text-[#a89aa1] py-6 text-center italic">No online leave requests applied yet.</p>
+            <p className="text-[#64748B] dark:text-[#A7B4C8] py-6 text-center italic">No online leave requests applied yet.</p>
           ) : (
             leaveRequests.map((req: any) => (
               <div key={req.id} className="py-3 flex items-start justify-between gap-3">
@@ -234,7 +234,7 @@ export const StudentPortalPage: React.FC = () => {
                     </Badge>
                     <span className="font-semibold text-slate-800 dark:text-slate-200">{req.reason}</span>
                   </div>
-                  <span className="text-[11px] text-[#53434B] dark:text-[#a89aa1] block">
+                  <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] block">
                     {new Date(req.fromDate).toLocaleDateString()} &bull; {req.session} session
                   </span>
                   {req.documentUrl && (
@@ -287,7 +287,7 @@ export const StudentPortalPage: React.FC = () => {
                     className={`py-2 text-xs font-semibold rounded-lg border transition-all ${
                       leaveType === t
                         ? 'bg-indigo-600 dark:bg-indigo-700 text-white border-indigo-600 shadow-sm'
-                        : 'bg-white dark:bg-[#1e151b] text-slate-700 dark:text-slate-200 border-slate-300 dark:border-[#38232c] hover:bg-slate-50 dark:hover:bg-[#271a21]'
+                        : 'bg-white dark:bg-[#172338] text-slate-700 dark:text-slate-200 border-slate-300 dark:border-[#29384D] hover:bg-slate-50 dark:hover:bg-[#1D2D43]'
                     }`}
                   >
                     {t === 'ML' ? 'Medical Leave (ML)' : 'On Duty (OD)'}
@@ -302,7 +302,7 @@ export const StudentPortalPage: React.FC = () => {
                 <select
                   value={noOfDays}
                   onChange={(e) => handleDaysChange(parseFloat(e.target.value))}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 >
                   <option value={0.5}>0.5 Days (Half Day)</option>
                   <option value={1.0}>1.0 Day (Full Day)</option>
@@ -315,13 +315,13 @@ export const StudentPortalPage: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Session
-                  {noOfDays >= 2 && <span className="text-[#53434B] dark:text-[#a89aa1] font-normal"> (Locked to FULL)</span>}
+                  {noOfDays >= 2 && <span className="text-[#64748B] dark:text-[#A7B4C8] font-normal"> (Locked to FULL)</span>}
                 </label>
                 <select
                   value={session}
                   disabled={noOfDays >= 2}
                   onChange={(e) => setSession(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:opacity-50"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:opacity-50"
                 >
                   {noOfDays === 0.5 ? (
                     <>
@@ -343,7 +343,7 @@ export const StudentPortalPage: React.FC = () => {
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
               <div>
@@ -353,7 +353,7 @@ export const StudentPortalPage: React.FC = () => {
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
             </div>
@@ -368,7 +368,7 @@ export const StudentPortalPage: React.FC = () => {
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
@@ -381,15 +381,15 @@ export const StudentPortalPage: React.FC = () => {
                   type="text"
                   value={docUrl}
                   onChange={(e) => setDocUrl(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-white dark:bg-[#172338] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
-              <span className="text-[10px] text-[#53434B] dark:text-[#a89aa1] mt-1 block">
+              <span className="text-[10px] text-[#64748B] dark:text-[#A7B4C8] mt-1 block">
                 PDF or JPG accepted (Max 5MB)
               </span>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#38232c]">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#29384D]">
               <Button variant="secondary" size="sm" type="button" onClick={() => setIsApplyModalOpen(false)}>
                 Cancel
               </Button>

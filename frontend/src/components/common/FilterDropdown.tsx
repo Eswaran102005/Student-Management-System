@@ -30,12 +30,12 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="px-3 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] text-xs font-bold text-[#53434B] dark:text-[#d1c3cb] flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+        className="px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
       >
-        <Filter className="w-3.5 h-3.5 text-[#800021] dark:text-[#f0abb9]" />
+        <Filter className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
         <span>
           {label}:{' '}
-          <strong className="text-[#292126] dark:text-white">
+          <strong className="text-[#172033] dark:text-white">
             {currentOption?.label || 'All'}
           </strong>
         </span>
@@ -45,7 +45,7 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
       {isOpen && (
         <>
           <div className="fixed inset-0 z-20" onClick={() => setIsOpen(false)} />
-          <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-[#1e151b] rounded-2xl shadow-xl border border-[#EADDE0] dark:border-[#38232c] p-1.5 z-30">
+          <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-[#172338] rounded-2xl shadow-xl border border-[#E2E8F0] dark:border-[#29384D] p-1.5 z-30">
             {options.map((opt) => {
               const isSelected = opt.value === selectedValue;
               return (
@@ -58,8 +58,8 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
                   }}
                   className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] font-bold'
-                      : 'text-[#292126] dark:text-white hover:bg-[#FFF8F6] dark:hover:bg-[#271a21]'
+                      ? 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] font-bold'
+                      : 'text-[#172033] dark:text-white hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43]'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>

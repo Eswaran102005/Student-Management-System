@@ -30,11 +30,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeInOut' }}
-          className="fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center bg-gradient-to-br from-[#800021] via-[#6d0722] to-[#243A66] text-white"
+          className="fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#1D4ED8] text-white"
         >
           {/* Ambient Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-[#881144]/40 blur-3xl pointer-events-none -top-10 -left-10" />
-          <div className="absolute w-72 h-72 rounded-full bg-[#243A66]/50 blur-3xl pointer-events-none -bottom-10 -right-10" />
+          <div className="absolute w-72 h-72 rounded-full bg-[#1D4ED8]/50 blur-3xl pointer-events-none -bottom-10 -right-10" />
 
           {/* Central Logo Container */}
           <motion.div
@@ -45,7 +45,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           >
             <div className="relative mb-6">
               <div className="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
-                <GraduationCap className="w-10 h-10 text-[#FFE4D8]" />
+                <GraduationCap className="w-10 h-10 text-[#DBEAFE]" />
               </div>
               <motion.div
                 animate={{ rotate: 360 }}
@@ -59,7 +59,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1">
               Apex University
             </h1>
-            <p className="text-xs sm:text-sm text-[#FFE4D8]/80 font-medium tracking-wide uppercase">
+            <p className="text-xs sm:text-sm text-[#DBEAFE]/80 font-medium tracking-wide uppercase">
               Student Attendance & Campus SaaS
             </p>
 
@@ -69,7 +69,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
                 initial={{ x: '-100%' }}
                 animate={{ x: '100%' }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-1/2 h-full bg-gradient-to-r from-transparent via-[#FFE4D8] to-transparent"
+                className="w-1/2 h-full bg-gradient-to-r from-transparent via-[#DBEAFE] to-transparent"
               />
             </div>
           </motion.div>

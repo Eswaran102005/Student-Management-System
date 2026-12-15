@@ -520,7 +520,7 @@ export const UserManagementPage: React.FC = () => {
         subtitle="Admin & Principal centralized user lifecycle management: role-specific invitations, single-use token activation, and status governance."
         breadcrumbs={[{ label: 'Administration' }, { label: 'User Management' }]}
         badge={
-          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fbe6e9] dark:bg-[#400010] text-[#800021] dark:text-[#f0abb9] border border-[#f0abb9] dark:border-[#800021] flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#FF69B4]" />
             <span>Enterprise RBAC</span>
           </span>
@@ -530,7 +530,7 @@ export const UserManagementPage: React.FC = () => {
             <button
               type="button"
               onClick={fetchUsers}
-              className="px-3.5 py-2 rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-xs font-bold text-[#81747A] dark:text-[#c7b9c1] hover:text-[#800021] dark:hover:text-[#f0abb9] hover:border-[#800021] flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:border-[#2563EB] flex items-center gap-2 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
@@ -541,7 +541,7 @@ export const UserManagementPage: React.FC = () => {
                 handleRoleTabChange('Faculty');
                 setIsInviteModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold flex items-center gap-2 transition-all shadow-md cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold flex items-center gap-2 transition-all shadow-md cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Create / Invite User</span>
@@ -583,7 +583,7 @@ export const UserManagementPage: React.FC = () => {
       </div>
 
       {/* 3. Role Filter Tabs */}
-      <div className="border-b border-[#EADDE0] dark:border-[#38232c] overflow-x-auto scrollbar-none">
+      <div className="border-b border-[#E2E8F0] dark:border-[#29384D] overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-2 sm:gap-3 min-w-max pb-2">
           {tabs.map((t) => {
             const Icon = t.icon;
@@ -595,8 +595,8 @@ export const UserManagementPage: React.FC = () => {
                 onClick={() => setActiveTab(t.key)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#800021] text-white shadow-xs'
-                    : 'bg-white dark:bg-[#1e151b] text-[#53434B] dark:text-[#c7b9c1] hover:bg-[#FFF8F6] dark:hover:bg-[#271a21] border border-[#EADDE0] dark:border-[#38232c]'
+                    ? 'bg-[#2563EB] text-white shadow-xs'
+                    : 'bg-white dark:bg-[#172338] text-[#64748B] dark:text-[#A7B4C8] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] border border-[#E2E8F0] dark:border-[#29384D]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -604,7 +604,7 @@ export const UserManagementPage: React.FC = () => {
                 {t.count !== undefined && (
                   <span
                     className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-[#FFF0F3] dark:bg-[#38232c] text-[#800021] dark:text-[#f0abb9]'
+                      isActive ? 'bg-white/20 text-white' : 'bg-[#FFF0F3] dark:bg-[#29384D] text-[#2563EB] dark:text-[#60A5FA]'
                     }`}
                   >
                     {t.count}
@@ -617,17 +617,17 @@ export const UserManagementPage: React.FC = () => {
       </div>
 
       {/* 4. Search and Filters Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1e151b] p-3.5 rounded-2xl border border-[#EADDE0] dark:border-[#38232c]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#172338] p-3.5 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
         {/* Quick Search Input */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#81747A] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchUsers()}
             placeholder="Search by user name, official email, or contact number..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
           />
         </div>
 
@@ -636,7 +636,7 @@ export const UserManagementPage: React.FC = () => {
           <select
             value={departmentFilter}
             onChange={(e) => setDepartmentFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none"
+            className="px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none"
           >
             <option value="ALL">All Departments</option>
             {departmentsList.map((d) => (
@@ -650,7 +650,7 @@ export const UserManagementPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-[#FFF8F6] dark:bg-[#140D11] text-[#292126] dark:text-white focus:outline-none"
+            className="px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -662,10 +662,10 @@ export const UserManagementPage: React.FC = () => {
       </div>
 
       {/* 5. User Roster Table */}
-      <div className="bg-white dark:bg-[#1e151b] border border-[#EADDE0] dark:border-[#38232c] rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D] rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FFF8F6] dark:bg-[#140D11] border-b border-[#EADDE0] dark:border-[#38232c] text-[#81747A] dark:text-[#a89aa1] font-bold">
+            <thead className="bg-[#F5F7FB] dark:bg-[#111C2E] border-b border-[#E2E8F0] dark:border-[#29384D] text-[#64748B] dark:text-[#A7B4C8] font-bold">
               <tr>
                 <th className="py-3.5 px-4">User Identity</th>
                 <th className="py-3.5 px-4">Institutional Role</th>
@@ -679,18 +679,18 @@ export const UserManagementPage: React.FC = () => {
             <tbody className="divide-y divide-[#f4eaec] dark:divide-[#2d1e26]">
               {isLoading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#81747A]">
+                  <td colSpan={7} className="py-12 text-center text-[#64748B]">
                     <div className="flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin text-[#800021]" />
+                      <RefreshCw className="w-4 h-4 animate-spin text-[#2563EB]" />
                       <span>Loading institutional user roster...</span>
                     </div>
                   </td>
                 </tr>
               ) : displayedRows.users.length === 0 && displayedRows.invitations.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#81747A] dark:text-[#a89aa1]">
-                    <Users className="w-8 h-8 text-[#800021]/30 mx-auto mb-2" />
-                    <p className="font-bold text-[#292126] dark:text-white">No users found</p>
+                  <td colSpan={7} className="py-12 text-center text-[#64748B] dark:text-[#A7B4C8]">
+                    <Users className="w-8 h-8 text-[#2563EB]/30 mx-auto mb-2" />
+                    <p className="font-bold text-[#172033] dark:text-white">No users found</p>
                     <p className="text-[11px] mt-0.5">Try adjusting your role tab or search filters.</p>
                   </td>
                 </tr>
@@ -704,29 +704,29 @@ export const UserManagementPage: React.FC = () => {
                     return (
                       <tr
                         key={u.id}
-                        className="hover:bg-[#FFF8F6]/50 dark:hover:bg-[#271a21]/50 transition-colors"
+                        className="hover:bg-[#F5F7FB]/50 dark:hover:bg-[#1D2D43]/50 transition-colors"
                       >
                         {/* User Identity */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#800021] to-[#881144] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                               {u.fullName.charAt(0).toUpperCase()}
                             </div>
                             <div className="min-w-0">
-                              <p className="font-extrabold text-[#292126] dark:text-white truncate flex items-center gap-1.5">
+                              <p className="font-extrabold text-[#172033] dark:text-white truncate flex items-center gap-1.5">
                                 <span>{u.fullName}</span>
                                 {isSelf && (
-                                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#800021]/10 text-[#800021] dark:text-[#f0abb9]">
+                                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]">
                                     You
                                   </span>
                                 )}
                               </p>
-                              <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1] truncate font-mono">
+                              <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] truncate font-mono">
                                 {u.email}
                               </p>
                               {u.contactNo && (
-                                <p className="text-[10px] text-[#81747A] dark:text-[#a89aa1] flex items-center gap-1 mt-0.5">
-                                  <Phone className="w-3 h-3 text-[#800021]/60" />
+                                <p className="text-[10px] text-[#64748B] dark:text-[#A7B4C8] flex items-center gap-1 mt-0.5">
+                                  <Phone className="w-3 h-3 text-[#2563EB]/60" />
                                   <span>{u.contactNo}</span>
                                 </p>
                               )}
@@ -757,11 +757,11 @@ export const UserManagementPage: React.FC = () => {
 
                         {/* Department / Placement */}
                         <td className="py-3.5 px-4">
-                          <p className="font-bold text-[#292126] dark:text-white truncate">
+                          <p className="font-bold text-[#172033] dark:text-white truncate">
                             {u.department || 'Institutional Faculty'}
                           </p>
                           {u.designation && (
-                            <p className="text-[11px] text-[#81747A] dark:text-[#a89aa1] truncate">
+                            <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] truncate">
                               {u.designation}
                             </p>
                           )}
@@ -799,15 +799,15 @@ export const UserManagementPage: React.FC = () => {
                               <span>Enrolled</span>
                             </span>
                           ) : (
-                            <span className="text-[11px] text-[#81747A] flex items-center gap-1">
-                              <Shield className="w-3.5 h-3.5 text-[#81747A]/50" />
+                            <span className="text-[11px] text-[#64748B] flex items-center gap-1">
+                              <Shield className="w-3.5 h-3.5 text-[#64748B]/50" />
                               <span>Standard</span>
                             </span>
                           )}
                         </td>
 
                         {/* Joined Date */}
-                        <td className="py-3.5 px-4 text-[#81747A] dark:text-[#a89aa1] text-[11px]">
+                        <td className="py-3.5 px-4 text-[#64748B] dark:text-[#A7B4C8] text-[11px]">
                           {new Date(u.createdAt).toLocaleDateString()}
                         </td>
 
@@ -831,7 +831,7 @@ export const UserManagementPage: React.FC = () => {
                               type="button"
                               onClick={() => handleAdminResetPassword(u.id, u.email)}
                               title="Initiate password reset"
-                              className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] hover:border-[#800021] text-[#81747A] hover:text-[#800021] transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] hover:border-[#2563EB] text-[#64748B] hover:text-[#2563EB] transition-colors cursor-pointer"
                             >
                               <KeyRound className="w-3.5 h-3.5" />
                             </button>
@@ -841,7 +841,7 @@ export const UserManagementPage: React.FC = () => {
                               type="button"
                               onClick={() => openEditModal(u)}
                               title="Edit user details"
-                              className="p-1.5 rounded-lg border border-[#EADDE0] dark:border-[#38232c] hover:border-[#800021] text-[#81747A] hover:text-[#800021] transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] hover:border-[#2563EB] text-[#64748B] hover:text-[#2563EB] transition-colors cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -886,10 +886,10 @@ export const UserManagementPage: React.FC = () => {
                             <Clock className="w-4 h-4 text-amber-600" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-extrabold text-[#292126] dark:text-white truncate">
+                            <p className="font-extrabold text-[#172033] dark:text-white truncate">
                               Invited User
                             </p>
-                            <p className="text-[11px] text-[#81747A] font-mono truncate">
+                            <p className="text-[11px] text-[#64748B] font-mono truncate">
                               {inv.email}
                             </p>
                           </div>
@@ -901,10 +901,10 @@ export const UserManagementPage: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-[#292126] dark:text-white truncate">
+                        <p className="font-bold text-[#172033] dark:text-white truncate">
                           {inv.department || 'Department Unassigned'}
                         </p>
-                        <p className="text-[11px] text-[#81747A]">
+                        <p className="text-[11px] text-[#64748B]">
                           {inv.designation || 'Pending Setup'}
                         </p>
                       </td>
@@ -914,10 +914,10 @@ export const UserManagementPage: React.FC = () => {
                           <span>Invitation Dispatched</span>
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-[11px] text-[#81747A]">
+                      <td className="py-3.5 px-4 text-[11px] text-[#64748B]">
                         Setup on Accept
                       </td>
-                      <td className="py-3.5 px-4 text-[11px] text-[#81747A]">
+                      <td className="py-3.5 px-4 text-[11px] text-[#64748B]">
                         Expires {new Date(inv.expiresAt).toLocaleDateString()}
                       </td>
                       <td className="py-3.5 px-4 text-right">
@@ -947,12 +947,12 @@ export const UserManagementPage: React.FC = () => {
         maxWidth="2xl"
       >
         <div className="space-y-5">
-          <p className="text-xs text-[#53434B] dark:text-[#c7b9c1]">
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
             Create and dispatch a cryptographically secure single-use invitation. Only Admin and Principal can provision institutional roles.
           </p>
 
           {/* Role Selection Tabs */}
-          <div className="flex border border-[#EADDE0] dark:border-[#38232c] rounded-xl p-1 bg-[#FFF8F6] dark:bg-[#140D11] gap-1 overflow-x-auto">
+          <div className="flex border border-[#E2E8F0] dark:border-[#29384D] rounded-xl p-1 bg-[#F5F7FB] dark:bg-[#111C2E] gap-1 overflow-x-auto">
             {(currentUser?.role === 'Super Admin'
               ? (['Faculty', 'HOD', 'Staff', 'Student', 'Admin'] as const)
               : (['Faculty', 'HOD', 'Staff', 'Student'] as const)
@@ -963,8 +963,8 @@ export const UserManagementPage: React.FC = () => {
                 onClick={() => handleRoleTabChange(r)}
                 className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                   inviteRoleTab === r
-                    ? 'bg-[#800021] text-white shadow-xs'
-                    : 'text-[#53434B] dark:text-[#c7b9c1] hover:text-[#800021]'
+                    ? 'bg-[#2563EB] text-white shadow-xs'
+                    : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB]'
                 }`}
               >
                 {r}
@@ -976,7 +976,7 @@ export const UserManagementPage: React.FC = () => {
             {/* Common Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                   Full Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -985,12 +985,12 @@ export const UserManagementPage: React.FC = () => {
                   value={inviteForm.fullName}
                   onChange={(e) => setInviteForm({ ...inviteForm, fullName: e.target.value })}
                   placeholder="e.g. Dr. Rajesh Kumar"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                   Official Email Address <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -999,12 +999,12 @@ export const UserManagementPage: React.FC = () => {
                   value={inviteForm.email}
                   onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
                   placeholder="name@eduattend.edu"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                   Mobile Number <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -1013,14 +1013,14 @@ export const UserManagementPage: React.FC = () => {
                   value={inviteForm.contactNo}
                   onChange={(e) => setInviteForm({ ...inviteForm, contactNo: e.target.value })}
                   placeholder="9876543210"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                 />
               </div>
 
               {/* Role Specific: HOD, Faculty, Staff Employee ID */}
               {inviteRoleTab !== 'Student' && (
                 <div>
-                  <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                  <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                     Employee ID
                   </label>
                   <input
@@ -1028,21 +1028,21 @@ export const UserManagementPage: React.FC = () => {
                     value={inviteForm.employeeId}
                     onChange={(e) => setInviteForm({ ...inviteForm, employeeId: e.target.value })}
                     placeholder="EMP-2026-0042"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                   />
                 </div>
               )}
 
               {/* Department Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                   Department <span className="text-rose-500">*</span>
                 </label>
                 <select
                   required
                   value={inviteForm.department}
                   onChange={(e) => handleDepartmentChange(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-medium"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-medium"
                 >
                   <option value="">-- Select Department --</option>
                   {departmentsList.map((d) => (
@@ -1056,7 +1056,7 @@ export const UserManagementPage: React.FC = () => {
               {/* Designation */}
               {inviteRoleTab !== 'Student' && (
                 <div>
-                  <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                  <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                     Designation
                   </label>
                   <input
@@ -1064,7 +1064,7 @@ export const UserManagementPage: React.FC = () => {
                     value={inviteForm.designation}
                     onChange={(e) => setInviteForm({ ...inviteForm, designation: e.target.value })}
                     placeholder="e.g. Assistant Professor / Head of Department"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                   />
                 </div>
               )}
@@ -1074,9 +1074,9 @@ export const UserManagementPage: React.FC = () => {
 
             {/* A. Faculty Specifics */}
             {inviteRoleTab === 'Faculty' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#EADDE0] dark:border-[#38232c]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
                 <div>
-                  <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                  <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                     Assigned Subjects (comma-separated)
                   </label>
                   <input
@@ -1084,11 +1084,11 @@ export const UserManagementPage: React.FC = () => {
                     value={inviteForm.assignedSubjects}
                     onChange={(e) => setInviteForm({ ...inviteForm, assignedSubjects: e.target.value })}
                     placeholder="e.g. Data Structures, Cloud Computing"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                  <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                     Assigned Classes (comma-separated)
                   </label>
                   <input
@@ -1096,7 +1096,7 @@ export const UserManagementPage: React.FC = () => {
                     value={inviteForm.assignedClasses}
                     onChange={(e) => setInviteForm({ ...inviteForm, assignedClasses: e.target.value })}
                     placeholder="e.g. BCA Sec A, BSC_CS Sec B"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -1104,25 +1104,25 @@ export const UserManagementPage: React.FC = () => {
 
             {/* B. HOD / Staff Joining Date */}
             {(inviteRoleTab === 'HOD' || inviteRoleTab === 'Staff') && (
-              <div className="pt-2 border-t border-[#EADDE0] dark:border-[#38232c]">
-                <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+              <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
+                <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                   Joining Date
                 </label>
                 <input
                   type="date"
                   value={inviteForm.joiningDate}
                   onChange={(e) => setInviteForm({ ...inviteForm, joiningDate: e.target.value })}
-                  className="w-full sm:w-1/2 px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none"
+                  className="w-full sm:w-1/2 px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none"
                 />
               </div>
             )}
 
             {/* C. Student Specifics (Cascading Flow: Department -> Programme -> Batch -> Section) */}
             {inviteRoleTab === 'Student' && (
-              <div className="space-y-3.5 pt-2 border-t border-[#EADDE0] dark:border-[#38232c]">
+              <div className="space-y-3.5 pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                    <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                       Register Number <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1131,12 +1131,12 @@ export const UserManagementPage: React.FC = () => {
                       value={inviteForm.registerNo}
                       onChange={(e) => setInviteForm({ ...inviteForm, registerNo: e.target.value.toUpperCase() })}
                       placeholder="e.g. 2024-BCA-0042"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-mono font-bold"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-mono font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                    <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                       Academic Programme (Course) <span className="text-rose-500">*</span>
                     </label>
                     <select
@@ -1144,7 +1144,7 @@ export const UserManagementPage: React.FC = () => {
                       disabled={!inviteForm.department || isMastersLoading}
                       value={inviteForm.programmeId}
                       onChange={(e) => handleProgrammeChange(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-medium disabled:opacity-50"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-medium disabled:opacity-50"
                     >
                       {!inviteForm.department ? (
                         <option value="">-- First Select Department Above --</option>
@@ -1164,7 +1164,7 @@ export const UserManagementPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                    <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                       Batch <span className="text-rose-500">*</span>
                     </label>
                     <select
@@ -1172,7 +1172,7 @@ export const UserManagementPage: React.FC = () => {
                       disabled={!inviteForm.programmeId || isMastersLoading}
                       value={inviteForm.batchId}
                       onChange={(e) => handleBatchChange(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-medium disabled:opacity-50"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-medium disabled:opacity-50"
                     >
                       {!inviteForm.programmeId ? (
                         <option value="">-- First Select Academic Programme --</option>
@@ -1192,7 +1192,7 @@ export const UserManagementPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+                    <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
                       Section <span className="text-rose-500">*</span>
                     </label>
                     <select
@@ -1200,7 +1200,7 @@ export const UserManagementPage: React.FC = () => {
                       disabled={!inviteForm.batchId || isMastersLoading}
                       value={inviteForm.sectionId}
                       onChange={(e) => setInviteForm({ ...inviteForm, sectionId: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-medium disabled:opacity-50"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-medium disabled:opacity-50"
                     >
                       {!inviteForm.batchId ? (
                         <option value="">-- First Select Batch --</option>
@@ -1226,18 +1226,18 @@ export const UserManagementPage: React.FC = () => {
             )}
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#EADDE0] dark:border-[#38232c]">
+            <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E2E8F0] dark:border-[#29384D]">
               <button
                 type="button"
                 onClick={() => setIsInviteModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-[#81747A] hover:text-[#292126] dark:hover:text-white"
+                className="px-4 py-2 text-xs font-bold text-[#64748B] hover:text-[#172033] dark:hover:text-white"
               >
                 Cancel
               </button>
               <LoadingButton
                 type="submit"
                 isLoading={isSubmitting}
-                className="px-5 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md cursor-pointer"
               >
                 Dispatch Invitation Email
               </LoadingButton>
@@ -1255,7 +1255,7 @@ export const UserManagementPage: React.FC = () => {
       >
         <form onSubmit={handleEditSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+            <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
               Full Name
             </label>
             <input
@@ -1263,30 +1263,30 @@ export const UserManagementPage: React.FC = () => {
               required
               value={editForm.fullName}
               onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+            <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
               Contact Number
             </label>
             <input
               type="tel"
               value={editForm.contactNo}
               onChange={(e) => setEditForm({ ...editForm, contactNo: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+            <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
               Department
             </label>
             <select
               value={editForm.department}
               onChange={(e) => setEditForm({ ...editForm, department: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#800021]/20 font-medium"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 font-medium"
             >
               <option value="">-- Select Department --</option>
               {departmentsList.map((d) => (
@@ -1298,29 +1298,29 @@ export const UserManagementPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+            <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
               Designation
             </label>
             <input
               type="text"
               value={editForm.designation}
               onChange={(e) => setEditForm({ ...editForm, designation: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsEditModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>
             <LoadingButton
               type="submit"
               isLoading={isSubmitting}
-              className="px-5 py-2 rounded-xl bg-[#800021] text-white text-xs font-bold cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold cursor-pointer"
             >
               Save Changes
             </LoadingButton>
@@ -1336,8 +1336,8 @@ export const UserManagementPage: React.FC = () => {
         maxWidth="md"
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#53434B] dark:text-[#c7b9c1]">
-            Are you sure you want to change the status of <strong>{statusActionUser?.fullName}</strong> ({statusActionUser?.email}) to <strong className="text-[#800021]">{targetStatus}</strong>?
+          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
+            Are you sure you want to change the status of <strong>{statusActionUser?.fullName}</strong> ({statusActionUser?.email}) to <strong className="text-[#2563EB]">{targetStatus}</strong>?
           </p>
 
           {targetStatus === 'SUSPENDED' && (
@@ -1353,7 +1353,7 @@ export const UserManagementPage: React.FC = () => {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-[#292126] dark:text-white mb-1">
+            <label className="block text-xs font-bold text-[#172033] dark:text-white mb-1">
               Reason for Status Change (Recorded in Audit Log)
             </label>
             <textarea
@@ -1361,15 +1361,15 @@ export const UserManagementPage: React.FC = () => {
               value={statusReason}
               onChange={(e) => setStatusReason(e.target.value)}
               placeholder="e.g. Sabbatical leave, policy violation, or reinstatement"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#EADDE0] dark:border-[#38232c] bg-white dark:bg-[#1e151b] text-[#292126] dark:text-white focus:outline-none"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-[#172033] dark:text-white focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#EADDE0] dark:border-[#38232c]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
             <button
               type="button"
               onClick={() => setIsStatusModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#81747A]"
+              className="px-4 py-2 text-xs font-bold text-[#64748B]"
             >
               Cancel
             </button>

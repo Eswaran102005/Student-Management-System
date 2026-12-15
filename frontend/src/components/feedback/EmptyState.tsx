@@ -20,16 +20,16 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl sm:rounded-3xl border border-dashed border-[#EADDE0] dark:border-[#38232c] bg-white/50 dark:bg-[#1e151b]/40 ${className}`}
+      className={`flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl sm:rounded-3xl border border-dashed border-[#E2E8F0] dark:border-[#29384D] bg-white/50 dark:bg-[#172338]/40 ${className}`}
     >
-      <div className="w-14 h-14 rounded-2xl bg-[#FFF8F6] dark:bg-[#140D11] border border-[#EADDE0] dark:border-[#38232c] flex items-center justify-center text-[#800021] dark:text-[#f0abb9] mb-4 shadow-xs">
+      <div className="w-14 h-14 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-4 shadow-xs">
         <Icon className="w-7 h-7" />
       </div>
 
-      <h3 className="text-sm sm:text-base font-bold text-[#292126] dark:text-[#fcf6f8]">
+      <h3 className="text-sm sm:text-base font-bold text-[#172033] dark:text-[#F8FAFC]">
         {title}
       </h3>
-      <p className="text-xs sm:text-sm text-[#81747A] dark:text-[#a89aa1] mt-1.5 max-w-sm leading-relaxed">
+      <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#A7B4C8] mt-1.5 max-w-sm leading-relaxed">
         {description}
       </p>
 
@@ -37,9 +37,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 px-4 py-2 rounded-xl bg-[#800021] hover:bg-[#6d0722] text-white text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+          className="mt-5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-1.5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#FFE4D8]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#DBEAFE]" />
           <span>{actionLabel}</span>
         </button>
       )}
