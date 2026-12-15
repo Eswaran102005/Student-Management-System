@@ -241,7 +241,7 @@ export const StudentRegistrationPage: React.FC = () => {
       header: 'Register No',
       sortable: true,
       render: (s) => (
-        <span className="font-mono font-bold text-xs text-[#2563EB] dark:text-[#60A5FA]">
+        <span className="font-mono font-bold text-xs text-[#DC0208] dark:text-[#FFEF93]">
           {s.registerNo}
         </span>
       ),
@@ -252,10 +252,10 @@ export const StudentRegistrationPage: React.FC = () => {
       sortable: true,
       render: (s) => (
         <div>
-          <div className="font-extrabold text-xs text-[#172033] dark:text-white">
+          <div className="font-extrabold text-xs text-[#100001] dark:text-white">
             {s.fullName}
           </div>
-          <div className="text-[10px] text-[#64748B] dark:text-[#A7B4C8]">
+          <div className="text-[10px] text-[#6B5557] dark:text-[#D4B4B6]">
             App: {s.applicationId} • {s.gender || 'Not specified'}
           </div>
         </div>
@@ -266,10 +266,10 @@ export const StudentRegistrationPage: React.FC = () => {
       header: 'Programme & Section',
       render: (s) => (
         <div>
-          <span className="font-semibold text-xs text-[#172033] dark:text-white">
+          <span className="font-semibold text-xs text-[#100001] dark:text-white">
             {s.programme?.code}
           </span>
-          <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] ml-1.5">
+          <span className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6] ml-1.5">
             Sec {s.section?.name} ({s.batch?.name})
           </span>
         </div>
@@ -282,7 +282,7 @@ export const StudentRegistrationPage: React.FC = () => {
         <div>
           <span className="text-xs font-mono">{s.contactNo}</span>
           {s.parentEmail && (
-            <span className="block text-[10px] text-[#64748B] dark:text-[#A7B4C8] truncate max-w-[140px]">
+            <span className="block text-[10px] text-[#6B5557] dark:text-[#D4B4B6] truncate max-w-[140px]">
               {s.parentEmail}
             </span>
           )}
@@ -304,7 +304,7 @@ export const StudentRegistrationPage: React.FC = () => {
           <select
             value={s.status}
             onChange={(e) => statusMutation.mutate({ id: s.id, status: e.target.value })}
-            className="text-[11px] font-bold py-1 px-2 rounded-lg border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none"
+            className="text-[11px] font-bold py-1 px-2 rounded-lg border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none"
           >
             <option value="ACTIVE">Active</option>
             <option value="INACTIVE">Inactive</option>
@@ -313,7 +313,7 @@ export const StudentRegistrationPage: React.FC = () => {
           </select>
           <Link
             to={`/students/profile-360/${s.id}`}
-            className="p-1 text-[#64748B] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+            className="p-1 text-[#6B5557] hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors"
             title="View Student 360"
           >
             <ExternalLink className="w-4 h-4" />
@@ -331,19 +331,19 @@ export const StudentRegistrationPage: React.FC = () => {
         subtitle="Manage student enrolment with sequential register numbers and institutional profiles."
         breadcrumbs={[{ label: 'Students', href: '/students/registration' }, { label: activeTab === 'directory' ? 'Directory' : 'New Registration' }]}
         actions={
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D]">
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518]">
             <button
               type="button"
               onClick={() => setActiveTab('directory')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 activeTab === 'directory'
-                  ? 'bg-white dark:bg-[#172338] text-[#2563EB] dark:text-[#60A5FA] shadow-xs'
-                  : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033]'
+                  ? 'bg-white dark:bg-[#1D0709] text-[#DC0208] dark:text-[#FFEF93] shadow-xs'
+                  : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
               <span>Student Directory</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#EFF6FF] text-[#2563EB] font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#FFF5F5] text-[#DC0208] font-bold">
                 {studentsList.length}
               </span>
             </button>
@@ -352,8 +352,8 @@ export const StudentRegistrationPage: React.FC = () => {
               onClick={() => setActiveTab('new-student')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 activeTab === 'new-student'
-                  ? 'bg-white dark:bg-[#172338] text-[#2563EB] dark:text-[#60A5FA] shadow-xs'
-                  : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033]'
+                  ? 'bg-white dark:bg-[#1D0709] text-[#DC0208] dark:text-[#FFEF93] shadow-xs'
+                  : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001]'
               }`}
             >
               <UserPlus className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export const StudentRegistrationPage: React.FC = () => {
                     setFilterBatch('');
                     setFilterSec('');
                   }}
-                  className="py-2 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#111C2E] text-xs font-bold text-[#172033] dark:text-white"
+                  className="py-2 px-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#160405] text-xs font-bold text-[#100001] dark:text-white"
                 >
                   <option value="">All Programmes</option>
                   {filterCascade?.programmes?.map((p) => (
@@ -400,7 +400,7 @@ export const StudentRegistrationPage: React.FC = () => {
                     setFilterBatch(e.target.value);
                     setFilterSec('');
                   }}
-                  className="py-2 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#111C2E] text-xs font-bold text-[#172033] dark:text-white disabled:opacity-50"
+                  className="py-2 px-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#160405] text-xs font-bold text-[#100001] dark:text-white disabled:opacity-50"
                 >
                   <option value="">All Batches</option>
                   {filterCascade?.batches?.map((b) => (
@@ -414,7 +414,7 @@ export const StudentRegistrationPage: React.FC = () => {
                   value={filterSec}
                   disabled={!filterBatch}
                   onChange={(e) => setFilterSec(e.target.value)}
-                  className="py-2 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#111C2E] text-xs font-bold text-[#172033] dark:text-white disabled:opacity-50"
+                  className="py-2 px-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#160405] text-xs font-bold text-[#100001] dark:text-white disabled:opacity-50"
                 >
                   <option value="">All Sections</option>
                   {filterCascade?.sections?.map((sec) => (
@@ -427,7 +427,7 @@ export const StudentRegistrationPage: React.FC = () => {
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="py-2 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#111C2E] text-xs font-bold text-[#172033] dark:text-white"
+                  className="py-2 px-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#160405] text-xs font-bold text-[#100001] dark:text-white"
                 >
                   <option value="">All Statuses</option>
                   <option value="ACTIVE">Active</option>
@@ -446,27 +446,27 @@ export const StudentRegistrationPage: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-6"
+            className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs space-y-6"
           >
             {/* Live Sequential Register Number Banner */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#EFF6FF] via-[#EFF6FF] to-white dark:from-[#1E2E4A]/50 dark:to-[#172338] border border-[#60A5FA] dark:border-[#2563EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#FFF5F5] via-[#FFF5F5] to-white dark:from-[#270B0E]/50 dark:to-[#1D0709] border border-[#FFEF93] dark:border-[#DC0208] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#DC0208] text-white flex items-center justify-center font-bold">
                   <Hash className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA] block">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#DC0208] dark:text-[#FFEF93] block">
                     Sequential Register Number Generator
                   </span>
-                  <div className="text-sm font-extrabold text-[#172033] dark:text-white font-mono">
+                  <div className="text-sm font-extrabold text-[#100001] dark:text-white font-mono">
                     {isPreviewLoading ? (
-                      <span className="text-[#64748B] animate-pulse">Calculating sequence...</span>
+                      <span className="text-[#6B5557] animate-pulse">Calculating sequence...</span>
                     ) : regNoPreview ? (
                       <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                         {regNoPreview}
                       </span>
                     ) : (
-                      <span className="text-[#64748B] text-xs font-normal">
+                      <span className="text-[#6B5557] text-xs font-normal">
                         Select Programme, Batch, and Section below to preview auto-generated number
                       </span>
                     )}
@@ -483,17 +483,17 @@ export const StudentRegistrationPage: React.FC = () => {
 
             {/* Section 1: Academic Enrollment */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8F0] dark:border-[#29384D]">
-                <GraduationCap className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E8DFDF] dark:border-[#3D1518]">
+                <GraduationCap className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                   1. Academic Allocation
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Programme <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Programme <span className="text-[#DC0208]">*</span>
                   </label>
                   <select
                     value={formData.programmeId}
@@ -505,7 +505,7 @@ export const StudentRegistrationPage: React.FC = () => {
                         sectionId: '',
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-bold"
                     required
                   >
                     <option value="">-- Choose Programme --</option>
@@ -518,8 +518,8 @@ export const StudentRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Batch <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Batch <span className="text-[#DC0208]">*</span>
                   </label>
                   <select
                     value={formData.batchId}
@@ -527,7 +527,7 @@ export const StudentRegistrationPage: React.FC = () => {
                       setFormData((p) => ({ ...p, batchId: e.target.value, sectionId: '' }))
                     }
                     disabled={!formData.programmeId}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold disabled:opacity-40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-bold disabled:opacity-40"
                     required
                   >
                     <option value="">-- Choose Batch --</option>
@@ -540,14 +540,14 @@ export const StudentRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Section <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Section <span className="text-[#DC0208]">*</span>
                   </label>
                   <select
                     value={formData.sectionId}
                     onChange={(e) => setFormData((p) => ({ ...p, sectionId: e.target.value }))}
                     disabled={!formData.batchId}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold disabled:opacity-40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-bold disabled:opacity-40"
                     required
                   >
                     <option value="">-- Choose Section --</option>
@@ -563,16 +563,16 @@ export const StudentRegistrationPage: React.FC = () => {
 
             {/* Section 2: Student Details */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8F0] dark:border-[#29384D]">
-                <User className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E8DFDF] dark:border-[#3D1518]">
+                <User className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                   2. Student Personal Information
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Register Number
                   </label>
                   <input
@@ -582,46 +582,46 @@ export const StudentRegistrationPage: React.FC = () => {
                       setFormData((p) => ({ ...p, registerNo: e.target.value.toUpperCase() }))
                     }
                     placeholder={regNoPreview ? `Auto: ${regNoPreview}` : 'e.g. 1P25MC011 (optional)'}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-mono font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Application ID <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Application ID <span className="text-[#DC0208]">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.applicationId}
                     onChange={(e) => setFormData((p) => ({ ...p, applicationId: e.target.value }))}
                     placeholder="e.g. APP-2026-0042"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Full Name <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Full Name <span className="text-[#DC0208]">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.fullName}
                     onChange={(e) => setFormData((p) => ({ ...p, fullName: e.target.value }))}
                     placeholder="e.g. Aarav Sundaram"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-bold"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Gender
                   </label>
                   <select
                     value={formData.gender}
                     onChange={(e) => setFormData((p) => ({ ...p, gender: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -630,21 +630,21 @@ export const StudentRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
-                    Student Mobile <span className="text-[#2563EB]">*</span>
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
+                    Student Mobile <span className="text-[#DC0208]">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.contactNo}
                     onChange={(e) => setFormData((p) => ({ ...p, contactNo: e.target.value }))}
                     placeholder="+91 9876543210"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     School Last Studied
                   </label>
                   <input
@@ -654,18 +654,18 @@ export const StudentRegistrationPage: React.FC = () => {
                       setFormData((p) => ({ ...p, schoolLastStudied: e.target.value }))
                     }
                     placeholder="e.g. Apex High School"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Initial Status
                   </label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData((p) => ({ ...p, status: e.target.value as any }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white font-bold"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive</option>
@@ -676,16 +676,16 @@ export const StudentRegistrationPage: React.FC = () => {
 
             {/* Section 3: Parent & Contact Details */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#E2E8F0] dark:border-[#29384D]">
-                <Phone className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E8DFDF] dark:border-[#3D1518]">
+                <Phone className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                   3. Guardian Communication
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Student / Guardian Email
                   </label>
                   <input
@@ -693,12 +693,12 @@ export const StudentRegistrationPage: React.FC = () => {
                     value={formData.parentEmail}
                     onChange={(e) => setFormData((p) => ({ ...p, parentEmail: e.target.value }))}
                     placeholder="student@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Portal Login Password (Optional)
                   </label>
                   <div className="relative">
@@ -707,12 +707,12 @@ export const StudentRegistrationPage: React.FC = () => {
                       value={formData.password}
                       onChange={(e) => setFormData((p) => ({ ...p, password: e.target.value }))}
                       placeholder="Min 8 chars (1 uppercase, 1 number)"
-                      className="w-full px-3.5 py-2.5 pr-9 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                      className="w-full px-3.5 py-2.5 pr-9 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPortalPassword(!showPortalPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B5557]"
                     >
                       {showPortalPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -720,7 +720,7 @@ export const StudentRegistrationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Parent / Guardian Mobile
                   </label>
                   <input
@@ -730,25 +730,25 @@ export const StudentRegistrationPage: React.FC = () => {
                       setFormData((p) => ({ ...p, parentContactNo: e.target.value }))
                     }
                     placeholder="+91 9988776655"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white"
                   />
                 </div>
               </div>
             </div>
 
             {/* Submit Bar */}
-            <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-end gap-3">
+            <div className="pt-4 border-t border-[#E8DFDF] dark:border-[#3D1518] flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setActiveTab('directory')}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold text-[#64748B] hover:text-[#172033] dark:hover:text-white cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-bold text-[#6B5557] hover:text-[#100001] dark:hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={registerMutation.isPending}
-                className="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-lg transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#DC0208] hover:bg-[#B80207] text-white text-xs font-bold shadow-lg transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
               >
                 {registerMutation.isPending ? (
                   <>

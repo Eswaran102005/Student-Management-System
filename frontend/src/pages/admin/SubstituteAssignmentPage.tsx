@@ -106,14 +106,14 @@ export const SubstituteAssignmentPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1D0709] p-6 rounded-2xl border border-slate-200 dark:border-[#3D1518] shadow-sm">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl">
             <UserCheck className="w-6 h-6" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">Proxy & Substitute Faculty Assignments</h1>
-            <p className="text-xs text-slate-500 dark:text-[#A7B4C8] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#D4B4B6] mt-0.5">
               Assign substitute faculty for specific calendar dates and hour slots with automated schedule conflict detection
             </p>
           </div>
@@ -148,22 +148,22 @@ export const SubstituteAssignmentPage: React.FC = () => {
       )}
 
       {/* Date Filter Bar */}
-      <div className="bg-white dark:bg-[#172338] p-4 rounded-xl border border-slate-200 dark:border-[#29384D] shadow-sm flex items-center justify-between">
+      <div className="bg-white dark:bg-[#1D0709] p-4 rounded-xl border border-slate-200 dark:border-[#3D1518] shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-slate-400" />
-          <span className="text-xs font-semibold text-slate-700 dark:text-[#A7B4C8]">Filter by Date:</span>
+          <span className="text-xs font-semibold text-slate-700 dark:text-[#D4B4B6]">Filter by Date:</span>
           <input
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           />
         </div>
       </div>
 
       {/* Assignments List */}
-      <div className="bg-white dark:bg-[#172338] rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm overflow-hidden">
-        <div className="divide-y divide-slate-100 dark:divide-[#29384D] text-xs">
+      <div className="bg-white dark:bg-[#1D0709] rounded-2xl border border-slate-200 dark:border-[#3D1518] shadow-sm overflow-hidden">
+        <div className="divide-y divide-slate-100 dark:divide-[#3D1518] text-xs">
           {substitutes.length === 0 ? (
             <div className="p-8 text-center text-slate-400">
               No substitute assignments found for {selectedDate}.
@@ -183,10 +183,10 @@ export const SubstituteAssignmentPage: React.FC = () => {
                       {s.substituteStaff?.fullName} (Proxy)
                     </span>
                     <span className="text-slate-400">&larr; substituting for &rarr;</span>
-                    <span className="font-semibold text-slate-700 dark:text-[#A7B4C8]">{s.originalStaff?.fullName}</span>
+                    <span className="font-semibold text-slate-700 dark:text-[#D4B4B6]">{s.originalStaff?.fullName}</span>
                   </div>
                   {s.reason && (
-                    <p className="text-[11px] text-slate-500 dark:text-[#A7B4C8] italic">Reason: {s.reason}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#D4B4B6] italic">Reason: {s.reason}</p>
                   )}
                 </div>
 
@@ -215,7 +215,7 @@ export const SubstituteAssignmentPage: React.FC = () => {
           <form onSubmit={handleCreate} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                   Assignment Date
                 </label>
                 <input
@@ -223,18 +223,18 @@ export const SubstituteAssignmentPage: React.FC = () => {
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                   Target Hour Slot
                 </label>
                 <select
                   value={hour}
                   onChange={(e) => setHour(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 >
                   {[1, 2, 3, 4, 5, 6].map((h) => (
                     <option key={h} value={h}>
@@ -246,14 +246,14 @@ export const SubstituteAssignmentPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                 Original Regular Faculty
               </label>
               <select
                 value={originalStaffId}
                 onChange={(e) => setOriginalStaffId(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               >
                 <option value="">Select regular faculty...</option>
                 {facultyUsers.map((u: any) => (
@@ -265,14 +265,14 @@ export const SubstituteAssignmentPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                 Assigned Substitute Faculty
               </label>
               <select
                 value={substituteStaffId}
                 onChange={(e) => setSubstituteStaffId(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               >
                 <option value="">Select substitute faculty...</option>
                 {facultyUsers
@@ -286,7 +286,7 @@ export const SubstituteAssignmentPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                 Assignment Reason (Optional)
               </label>
               <textarea
@@ -294,11 +294,11 @@ export const SubstituteAssignmentPage: React.FC = () => {
                 placeholder="e.g. Leave, External evaluation, Symposium escort"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#29384D]">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#3D1518]">
               <Button variant="secondary" size="sm" type="button" onClick={() => setIsAddModalOpen(false)}>
                 Cancel
               </Button>

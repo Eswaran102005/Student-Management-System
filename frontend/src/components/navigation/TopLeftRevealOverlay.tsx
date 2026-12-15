@@ -45,7 +45,7 @@ export const TopLeftRevealOverlay: React.FC<TopLeftRevealOverlayProps> = ({
               initial={{ width: 0, height: 0, opacity: 0.95 }}
               animate={{ width: '240vmax', height: '240vmax', opacity: 0 }}
               transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -top-[120vmax] -left-[120vmax] rounded-full border-2 border-[#DBEAFE]/80 shadow-[0_0_80px_rgba(255,105,180,0.6)]"
+              className="absolute -top-[120vmax] -left-[120vmax] rounded-full border-2 border-[#FFE3E3]/80 shadow-[0_0_80px_rgba(255,105,180,0.6)]"
             />
             {/* Ring 2 - Master Burgundy Shockwave */}
             <motion.div
@@ -74,12 +74,12 @@ export const TopLeftRevealOverlay: React.FC<TopLeftRevealOverlayProps> = ({
             transition={{ duration: 0.82, times: [0, 0.35, 0.7, 1], ease: 'easeOut' }}
             className="absolute top-6 left-6 z-20 flex items-center gap-3.5"
           >
-            <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/80 backdrop-blur-xl border border-white/40 flex items-center justify-center text-white shadow-2xl ring-4 ring-[#FF69B4]/20">
-              <GraduationCap className="w-8 h-8 text-[#DBEAFE]" />
+            <div className="w-14 h-14 rounded-2xl bg-[#DC0208]/80 backdrop-blur-xl border border-white/40 flex items-center justify-center text-white shadow-2xl ring-4 ring-[#FF69B4]/20">
+              <GraduationCap className="w-8 h-8 text-[#FFE3E3]" />
             </div>
             <div className="text-left text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
               <span className="font-extrabold text-base tracking-tight block">Apex University</span>
-              <span className="text-[11px] text-[#DBEAFE] font-bold tracking-wider uppercase block flex items-center gap-1.5">
+              <span className="text-[11px] text-[#FFE3E3] font-bold tracking-wider uppercase block flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#FF69B4] animate-spin" /> Entering Dashboard...
               </span>
             </div>

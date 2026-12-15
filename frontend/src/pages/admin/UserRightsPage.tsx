@@ -232,12 +232,12 @@ export const UserRightsPage: React.FC = () => {
       sortable: true,
       render: (u) => (
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] font-bold text-xs flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[#FFF5F5] dark:bg-[#270B0E] text-[#DC0208] dark:text-[#FFEF93] font-bold text-xs flex items-center justify-center shrink-0">
             {u.fullName?.charAt(0) || 'U'}
           </div>
           <div>
-            <div className="font-extrabold text-xs text-[#172033] dark:text-white">{u.fullName}</div>
-            <div className="text-[10px] text-[#64748B] dark:text-[#A7B4C8]">{u.email}</div>
+            <div className="font-extrabold text-xs text-[#100001] dark:text-white">{u.fullName}</div>
+            <div className="text-[10px] text-[#6B5557] dark:text-[#D4B4B6]">{u.email}</div>
           </div>
         </div>
       ),
@@ -247,7 +247,7 @@ export const UserRightsPage: React.FC = () => {
       header: 'Assigned Role',
       sortable: true,
       render: (u) => (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB]">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF5F5] dark:bg-[#270B0E] text-[#DC0208] dark:text-[#FFEF93] border border-[#FFEF93] dark:border-[#DC0208]">
           {u.role?.name || 'Staff'}
         </span>
       ),
@@ -271,8 +271,8 @@ export const UserRightsPage: React.FC = () => {
       header: 'Role Name',
       sortable: true,
       render: (r) => (
-        <div className="font-bold text-xs text-[#172033] dark:text-white flex items-center gap-2">
-          <Shield className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+        <div className="font-bold text-xs text-[#100001] dark:text-white flex items-center gap-2">
+          <Shield className="w-3.5 h-3.5 text-[#DC0208] dark:text-[#FFEF93]" />
           <span>{r.name}</span>
         </div>
       ),
@@ -280,7 +280,7 @@ export const UserRightsPage: React.FC = () => {
     {
       key: 'description',
       header: 'Role Scope & Description',
-      render: (r) => <span className="text-xs text-[#64748B] dark:text-[#A7B4C8]">{r.description || 'Institutional access role'}</span>,
+      render: (r) => <span className="text-xs text-[#6B5557] dark:text-[#D4B4B6]">{r.description || 'Institutional access role'}</span>,
     },
     {
       key: 'usersCount',
@@ -288,7 +288,7 @@ export const UserRightsPage: React.FC = () => {
       render: (r) => {
         const count = users.filter((u) => u.roleId === r.id || u.role?.id === r.id).length;
         return (
-          <span className="font-bold text-xs tnum text-[#2563EB] dark:text-[#60A5FA]">
+          <span className="font-bold text-xs tnum text-[#DC0208] dark:text-[#FFEF93]">
             {count} {count === 1 ? 'user' : 'users'}
           </span>
         );
@@ -304,8 +304,8 @@ export const UserRightsPage: React.FC = () => {
       sortable: true,
       render: (m) => (
         <div>
-          <div className="font-bold text-xs text-[#172033] dark:text-white">{m.name}</div>
-          <div className="text-[10px] font-mono text-[#64748B]">{m.code}</div>
+          <div className="font-bold text-xs text-[#100001] dark:text-white">{m.name}</div>
+          <div className="text-[10px] font-mono text-[#6B5557]">{m.code}</div>
         </div>
       ),
     },
@@ -318,7 +318,7 @@ export const UserRightsPage: React.FC = () => {
     {
       key: 'icon',
       header: 'Icon Code',
-      render: (m) => <span className="font-mono text-[11px] text-[#64748B]">{m.icon || 'LayoutDashboard'}</span>,
+      render: (m) => <span className="font-mono text-[11px] text-[#6B5557]">{m.icon || 'LayoutDashboard'}</span>,
     },
   ];
 
@@ -330,8 +330,8 @@ export const UserRightsPage: React.FC = () => {
         subtitle="Configure system modules, custom institutional roles, user credentials, and fine-grained RBAC matrix permissions."
         breadcrumbs={[{ label: 'Administration' }, { label: 'User Rights Matrix' }]}
         badge={
-          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] border border-[#60A5FA] dark:border-[#2563EB] flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#881144] dark:text-[#60A5FA]" />
+          <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFF5F5] dark:bg-[#270B0E] text-[#DC0208] dark:text-[#FFEF93] border border-[#FFEF93] dark:border-[#DC0208] flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#881144] dark:text-[#FFEF93]" />
             <span>RBAC Protected</span>
           </span>
         }
@@ -340,7 +340,7 @@ export const UserRightsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAddUserOpen(true)}
-              className="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#DC0208] hover:bg-[#B80207] text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add User</span>
@@ -348,7 +348,7 @@ export const UserRightsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAddRoleOpen(true)}
-              className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:border-[#2563EB] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#DC0208] dark:hover:text-[#FFEF93] hover:border-[#DC0208] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Role</span>
@@ -356,7 +356,7 @@ export const UserRightsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAddModuleOpen(true)}
-              className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:border-[#2563EB] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#DC0208] dark:hover:text-[#FFEF93] hover:border-[#DC0208] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Add Module</span>
@@ -412,16 +412,16 @@ export const UserRightsPage: React.FC = () => {
       {/* 4. Tab Contents */}
       {/* TAB 1: PERMISSION MATRIX */}
       {activeTab === 'matrix' && (
-        <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0] dark:border-[#29384D]">
+        <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E8DFDF] dark:border-[#3D1518]">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6]">
                 Target Role:
               </label>
               <select
                 value={selectedRoleId}
                 onChange={(e) => setSelectedRoleId(e.target.value)}
-                className="rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] px-3.5 py-2 text-xs font-bold text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] px-3.5 py-2 text-xs font-bold text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -442,9 +442,9 @@ export const UserRightsPage: React.FC = () => {
             </LoadingButton>
           </div>
 
-          <div className="overflow-x-auto border border-[#E2E8F0] dark:border-[#29384D] rounded-2xl">
+          <div className="overflow-x-auto border border-[#E8DFDF] dark:border-[#3D1518] rounded-2xl">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F5F7FB] dark:bg-[#111C2E] text-[#64748B] dark:text-[#A7B4C8] font-bold uppercase tracking-wider border-b border-[#E2E8F0] dark:border-[#29384D]">
+              <thead className="bg-[#FAF7F5] dark:bg-[#160405] text-[#6B5557] dark:text-[#D4B4B6] font-bold uppercase tracking-wider border-b border-[#E8DFDF] dark:border-[#3D1518]">
                 <tr>
                   <th className="py-3.5 px-4">Module Name</th>
                   {['canView', 'canCreate', 'canEdit', 'canDelete', 'canExport', 'canApprove'].map((action) => {
@@ -453,7 +453,7 @@ export const UserRightsPage: React.FC = () => {
                       <th
                         key={action}
                         onClick={() => handleToggleAllForAction(action)}
-                        className="py-3.5 px-4 text-center cursor-pointer hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+                        className="py-3.5 px-4 text-center cursor-pointer hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors"
                         title={`Click to toggle all ${label}`}
                       >
                         {label}
@@ -463,12 +463,12 @@ export const UserRightsPage: React.FC = () => {
                   <th className="py-3.5 px-4">Other Rights</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]/60 dark:divide-[#29384D]/60 text-[#172033] dark:text-white">
+              <tbody className="divide-y divide-[#E8DFDF]/60 dark:divide-[#3D1518]/60 text-[#100001] dark:text-white">
                 {permissions.map((p, idx) => (
-                  <tr key={p.moduleId} className="hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors">
+                  <tr key={p.moduleId} className="hover:bg-[#FAF7F5]/60 dark:hover:bg-[#270B0E]/50 transition-colors">
                     <td className="py-3.5 px-4 font-bold">
                       <div>{p.moduleName}</div>
-                      <span className="text-[10px] text-[#64748B] dark:text-[#A7B4C8] font-mono">{p.moduleCode}</span>
+                      <span className="text-[10px] text-[#6B5557] dark:text-[#D4B4B6] font-mono">{p.moduleCode}</span>
                     </td>
                     {['canView', 'canCreate', 'canEdit', 'canDelete', 'canExport', 'canApprove'].map((action) => (
                       <td key={action} className="py-3.5 px-4 text-center">
@@ -476,7 +476,7 @@ export const UserRightsPage: React.FC = () => {
                           type="checkbox"
                           checked={!!p[action]}
                           onChange={() => handlePermissionToggle(idx, action)}
-                          className="w-4 h-4 text-[#2563EB] rounded border-[#E2E8F0] focus:ring-[#2563EB] cursor-pointer"
+                          className="w-4 h-4 text-[#DC0208] rounded border-[#E8DFDF] focus:ring-[#DC0208] cursor-pointer"
                         />
                       </td>
                     ))}
@@ -493,7 +493,7 @@ export const UserRightsPage: React.FC = () => {
                           });
                         }}
                         placeholder="e.g. override_lock"
-                        className="px-2.5 py-1 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                        className="px-2.5 py-1 text-xs rounded-lg border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] focus:outline-none focus:ring-1 focus:ring-[#DC0208]"
                       />
                     </td>
                   </tr>
@@ -575,11 +575,11 @@ export const UserRightsPage: React.FC = () => {
             onChange={(e) => setNewUser({ ...newUser, contactNo: e.target.value })}
             placeholder="+91 98765 43210"
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E8DFDF] dark:border-[#3D1518]">
             <button
               type="button"
               onClick={() => setIsAddUserOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#64748B]"
+              className="px-4 py-2 text-xs font-bold text-[#6B5557]"
             >
               Cancel
             </button>
@@ -604,11 +604,11 @@ export const UserRightsPage: React.FC = () => {
             onChange={(e) => setNewRole({ ...newRole, description: e.target.value })}
             placeholder="Full view & edit access for department roster"
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E8DFDF] dark:border-[#3D1518]">
             <button
               type="button"
               onClick={() => setIsAddRoleOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#64748B]"
+              className="px-4 py-2 text-xs font-bold text-[#6B5557]"
             >
               Cancel
             </button>
@@ -640,11 +640,11 @@ export const UserRightsPage: React.FC = () => {
             value={newModule.menuOrder}
             onChange={(e) => setNewModule({ ...newModule, menuOrder: Number(e.target.value) })}
           />
-          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
+          <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E8DFDF] dark:border-[#3D1518]">
             <button
               type="button"
               onClick={() => setIsAddModuleOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#64748B]"
+              className="px-4 py-2 text-xs font-bold text-[#6B5557]"
             >
               Cancel
             </button>

@@ -34,11 +34,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       {/* Breadcrumb Navigation */}
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-2.5">
-          <ol className="flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#A7B4C8]">
+          <ol className="flex items-center gap-1.5 text-xs text-[#6B5557] dark:text-[#D4B4B6]">
             <li>
               <Link
                 to="/"
-                className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors flex items-center"
+                className="hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors flex items-center"
               >
                 <Home className="w-3.5 h-3.5" />
               </Link>
@@ -47,15 +47,15 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               const isLast = idx === breadcrumbs.length - 1;
               return (
                 <li key={idx} className="flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-[#CBD5E1] dark:text-[#29384D]" />
+                  <ChevronRight className="w-3 h-3 text-[#CBD5E1] dark:text-[#3D1518]" />
                   {isLast || !crumb.href ? (
-                    <span className="font-semibold text-[#172033] dark:text-[#F8FAFC] truncate max-w-[200px]">
+                    <span className="font-semibold text-[#100001] dark:text-[#FFF7F5] truncate max-w-[200px]">
                       {crumb.label}
                     </span>
                   ) : (
                     <Link
                       to={crumb.href}
-                      className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors truncate max-w-[180px]"
+                      className="hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors truncate max-w-[180px]"
                     >
                       {crumb.label}
                     </Link>
@@ -74,7 +74,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             <LineReveal
               text={title}
               as="h1"
-              lineClassName="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033] dark:text-[#F8FAFC]"
+              lineClassName="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#100001] dark:text-[#FFF7F5]"
             />
             {displayBadge && <div>{displayBadge}</div>}
           </div>
@@ -83,7 +83,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               text={subtitle}
               as="p"
               delay={0.12}
-              lineClassName="text-xs sm:text-sm text-[#64748B] dark:text-[#A7B4C8] mt-1 font-medium leading-relaxed"
+              lineClassName="text-xs sm:text-sm text-[#6B5557] dark:text-[#D4B4B6] mt-1 font-medium leading-relaxed"
             />
           )}
         </div>

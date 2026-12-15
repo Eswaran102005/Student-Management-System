@@ -24,7 +24,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMenu }) 
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#111C2E] border-t border-[#E2E8F0] dark:border-[#29384D] px-2 py-1.5 flex items-center justify-around shadow-xl"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#160405] border-t border-[#E8DFDF] dark:border-[#3D1518] px-2 py-1.5 flex items-center justify-around shadow-xl"
     >
       {navItems.map((item) => {
         const Icon = item.icon;
@@ -35,8 +35,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMenu }) 
             className={({ isActive }) =>
               `relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-colors duration-150 ${
                 isActive
-                  ? 'text-[#2563EB] dark:text-[#60A5FA] font-bold'
-                  : 'text-[#64748B] hover:text-[#172033] dark:text-[#A7B4C8]'
+                  ? 'text-[#DC0208] dark:text-[#FFEF93] font-bold'
+                  : 'text-[#6B5557] hover:text-[#100001] dark:text-[#D4B4B6]'
               }`
             }
           >
@@ -47,7 +47,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMenu }) 
                 {isActive && (
                   <motion.div
                     layoutId="mobile-nav-active-pill"
-                    className="absolute -top-1.5 w-6 h-0.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"
+                    className="absolute -top-1.5 w-6 h-0.5 rounded-full bg-[#DC0208] dark:bg-[#FFEF93]"
                     transition={{ duration: 0.24, ease: [0.65, 0, 0.35, 1] }}
                   />
                 )}
@@ -60,7 +60,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenMenu }) 
       <button
         type="button"
         onClick={onOpenMenu}
-        className="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[#64748B] hover:text-[#2563EB] dark:text-[#A7B4C8] dark:hover:text-[#60A5FA] focus:outline-none"
+        className="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[#6B5557] hover:text-[#DC0208] dark:text-[#D4B4B6] dark:hover:text-[#FFEF93] focus:outline-none"
       >
         <Menu className="w-5 h-5 mb-0.5" />
         <span className="text-[10px] tracking-tight">More</span>

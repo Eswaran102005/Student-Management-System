@@ -532,7 +532,7 @@ export const MessagingCenterPage: React.FC = () => {
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#EFF6FF] text-[#2563EB] dark:bg-[#1E2E4A] dark:text-[#60A5FA]">
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#FFF5F5] text-[#DC0208] dark:bg-[#270B0E] dark:text-[#FFEF93]">
             Normal
           </span>
         );
@@ -580,12 +580,12 @@ export const MessagingCenterPage: React.FC = () => {
       />
 
       {/* TOP HEADER & LIVE CONNECTION STATUS */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#1D4ED8] rounded-3xl text-white shadow-xl relative overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-gradient-to-r from-[#DC0208] via-[#B80207] to-[#B80207] rounded-3xl text-white shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-[#DBEAFE] border border-white/10 flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-[#FFE3E3] border border-white/10 flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-[#FF69B4]" />
               Role-Based Messaging Center
             </span>
@@ -616,7 +616,7 @@ export const MessagingCenterPage: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-black leading-none">{unreadCount}</p>
-              <p className="text-[11px] text-[#DBEAFE] uppercase tracking-wider font-semibold mt-1">
+              <p className="text-[11px] text-[#FFE3E3] uppercase tracking-wider font-semibold mt-1">
                 Unread Messages
               </p>
             </div>
@@ -625,21 +625,21 @@ export const MessagingCenterPage: React.FC = () => {
       </div>
 
       {/* NAVIGATION TABS */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#29384D] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8DFDF] dark:border-[#3D1518] pb-3">
         <div className="flex items-center gap-2 bg-[#f4eaec] dark:bg-[#20151c] p-1.5 rounded-2xl">
           <button
             type="button"
             onClick={() => setActiveTab('INBOX')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'INBOX'
-                ? 'bg-[#2563EB] text-white shadow-md'
-                : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-[#DC0208] text-white shadow-md'
+                : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white'
             }`}
           >
             <Inbox className="w-4 h-4" />
             <span>Inbox</span>
             {unreadCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-white text-[#2563EB]">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-white text-[#DC0208]">
                 {unreadCount}
               </span>
             )}
@@ -650,8 +650,8 @@ export const MessagingCenterPage: React.FC = () => {
             onClick={() => setActiveTab('COMPOSE')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'COMPOSE'
-                ? 'bg-[#2563EB] text-white shadow-md'
-                : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-[#DC0208] text-white shadow-md'
+                : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white'
             }`}
           >
             <Send className="w-4 h-4" />
@@ -663,8 +663,8 @@ export const MessagingCenterPage: React.FC = () => {
             onClick={() => setActiveTab('SENT')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'SENT'
-                ? 'bg-[#2563EB] text-white shadow-md'
-                : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-[#DC0208] text-white shadow-md'
+                : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white'
             }`}
           >
             <SendHorizontal className="w-4 h-4" />
@@ -677,8 +677,8 @@ export const MessagingCenterPage: React.FC = () => {
               onClick={() => setActiveTab('ANNOUNCEMENTS')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'ANNOUNCEMENTS'
-                  ? 'bg-[#2563EB] text-white shadow-md'
-                  : 'text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white'
+                  ? 'bg-[#DC0208] text-white shadow-md'
+                  : 'text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white'
               }`}
             >
               <Megaphone className="w-4 h-4" />
@@ -694,7 +694,7 @@ export const MessagingCenterPage: React.FC = () => {
             if (activeTab === 'SENT') fetchSent();
             refreshUnreadCount();
           }}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D] shadow-xs cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white bg-white dark:bg-[#1D0709] border border-[#E8DFDF] dark:border-[#3D1518] shadow-xs cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -707,7 +707,7 @@ export const MessagingCenterPage: React.FC = () => {
       {activeTab === 'INBOX' && (
         <div className="space-y-4">
           {/* Filters Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-xs">
             {/* Filter Pills */}
             <div className="flex flex-wrap items-center gap-2">
               {(['ALL', 'UNREAD', 'ANNOUNCEMENTS', 'ARCHIVED'] as const).map((filter) => (
@@ -717,8 +717,8 @@ export const MessagingCenterPage: React.FC = () => {
                   onClick={() => setInboxFilter(filter)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     inboxFilter === filter
-                      ? 'bg-[#2563EB] text-white'
-                      : 'bg-[#f4eaec] dark:bg-[#2a1b23] text-[#64748B] dark:text-[#A7B4C8] hover:bg-black/5 dark:hover:bg-white/5'
+                      ? 'bg-[#DC0208] text-white'
+                      : 'bg-[#f4eaec] dark:bg-[#2a1b23] text-[#6B5557] dark:text-[#D4B4B6] hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
                   {filter === 'ALL' && 'All Messages'}
@@ -734,7 +734,7 @@ export const MessagingCenterPage: React.FC = () => {
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               >
                 <option value="ALL">All Categories</option>
                 {MESSAGE_CATEGORIES.map((cat) => (
@@ -745,14 +745,14 @@ export const MessagingCenterPage: React.FC = () => {
               </select>
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#64748B] dark:text-[#A7B4C8] absolute left-3 top-2.5" />
+                <Search className="w-3.5 h-3.5 text-[#6B5557] dark:text-[#D4B4B6] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   placeholder="Search subject or sender..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && fetchInbox()}
-                  className="pl-8 pr-3 py-1.5 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] w-48 sm:w-60"
+                  className="pl-8 pr-3 py-1.5 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208] w-48 sm:w-60"
                 />
               </div>
             </div>
@@ -760,32 +760,32 @@ export const MessagingCenterPage: React.FC = () => {
 
           {/* Inbox Messages List */}
           {isLoading ? (
-            <div className="p-12 text-center bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
-              <RefreshCw className="w-8 h-8 text-[#2563EB] dark:text-[#60A5FA] animate-spin mx-auto mb-3" />
-              <p className="text-xs font-bold text-[#64748B] dark:text-[#A7B4C8]">
+            <div className="p-12 text-center bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518]">
+              <RefreshCw className="w-8 h-8 text-[#DC0208] dark:text-[#FFEF93] animate-spin mx-auto mb-3" />
+              <p className="text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6]">
                 Loading institutional communications...
               </p>
             </div>
           ) : inboxMessages.length === 0 ? (
-            <div className="p-12 text-center bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
-              <Inbox className="w-12 h-12 text-[#2563EB]/30 dark:text-[#60A5FA]/30 mx-auto mb-3" />
-              <h3 className="text-sm font-black text-[#172033] dark:text-white">
+            <div className="p-12 text-center bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518]">
+              <Inbox className="w-12 h-12 text-[#DC0208]/30 dark:text-[#FFEF93]/30 mx-auto mb-3" />
+              <h3 className="text-sm font-black text-[#100001] dark:text-white">
                 No Messages in this view
               </h3>
-              <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-1 max-w-sm mx-auto">
+              <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mt-1 max-w-sm mx-auto">
                 All messages and departmental announcements will appear here when dispatched.
               </p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-[#2e1d27] shadow-xs">
+            <div className="bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] overflow-hidden divide-y divide-[#E8DFDF] dark:divide-[#2e1d27] shadow-xs">
               {inboxMessages.map((item) => {
                 const msg = item.message;
                 return (
                   <div
                     key={item.id}
                     onClick={() => handleOpenMessage(item)}
-                    className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F5F7FB] dark:hover:bg-[#261821] transition-colors cursor-pointer ${
-                      !item.isRead ? 'bg-[#EFF6FF]/50 dark:bg-[#1E2E4A]/20 font-semibold' : ''
+                    className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF7F5] dark:hover:bg-[#261821] transition-colors cursor-pointer ${
+                      !item.isRead ? 'bg-[#FFF5F5]/50 dark:bg-[#270B0E]/20 font-semibold' : ''
                     }`}
                   >
                     <div className="flex items-start gap-3.5 flex-1 min-w-0">
@@ -793,8 +793,8 @@ export const MessagingCenterPage: React.FC = () => {
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${
                           msg.isAnnouncement
-                            ? 'bg-[#1D4ED8] text-white shadow-xs'
-                            : 'bg-[#2563EB] text-white shadow-xs'
+                            ? 'bg-[#B80207] text-white shadow-xs'
+                            : 'bg-[#DC0208] text-white shadow-xs'
                         }`}
                       >
                         {msg.isAnnouncement ? (
@@ -807,29 +807,29 @@ export const MessagingCenterPage: React.FC = () => {
                       {/* Content details */}
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="text-xs font-black text-[#172033] dark:text-white truncate">
+                          <span className="text-xs font-black text-[#100001] dark:text-white truncate">
                             {msg.sender?.fullName || 'Institutional Authority'}
                           </span>
-                          <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#f4eaec] dark:bg-[#34202b] text-[#2563EB] dark:text-[#60A5FA]">
+                          <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#f4eaec] dark:bg-[#34202b] text-[#DC0208] dark:text-[#FFEF93]">
                             {msg.senderRole}
                           </span>
                           {msg.isAnnouncement && (
-                            <span className="px-2 py-0.2 rounded-full text-[10px] font-black bg-[#1D4ED8] text-white uppercase tracking-wider">
+                            <span className="px-2 py-0.2 rounded-full text-[10px] font-black bg-[#B80207] text-white uppercase tracking-wider">
                               Broadcast
                             </span>
                           )}
                           {renderPriorityBadge(msg.priority)}
                         </div>
 
-                        <p className="text-sm font-bold text-[#172033] dark:text-white truncate">
+                        <p className="text-sm font-bold text-[#100001] dark:text-white truncate">
                           {msg.subject}
                         </p>
-                        <p className="text-xs text-[#64748B] dark:text-[#c2b5bc] line-clamp-1 mt-0.5">
+                        <p className="text-xs text-[#6B5557] dark:text-[#c2b5bc] line-clamp-1 mt-0.5">
                           {msg.content}
                         </p>
 
-                        <div className="flex items-center gap-3 mt-2 text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
-                          <span className="font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                        <div className="flex items-center gap-3 mt-2 text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
+                          <span className="font-medium text-[#DC0208] dark:text-[#FFEF93]">
                             {msg.category}
                           </span>
                           <span>•</span>
@@ -837,7 +837,7 @@ export const MessagingCenterPage: React.FC = () => {
                           {msg.attachments && msg.attachments.length > 0 && (
                             <>
                               <span>•</span>
-                              <span className="flex items-center gap-1 font-bold text-[#1D4ED8] dark:text-sky-300">
+                              <span className="flex items-center gap-1 font-bold text-[#B80207] dark:text-sky-300">
                                 <Paperclip className="w-3 h-3" />
                                 {msg.attachments.length} file(s)
                               </span>
@@ -853,12 +853,12 @@ export const MessagingCenterPage: React.FC = () => {
                         type="button"
                         onClick={(e) => handleToggleRead(item.id, item.isRead, e)}
                         title={item.isRead ? 'Mark Unread' : 'Mark Read'}
-                        className="p-1.5 rounded-lg text-[#64748B] hover:text-[#2563EB] hover:bg-[#f4eaec] dark:hover:bg-[#34202b] transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#6B5557] hover:text-[#DC0208] hover:bg-[#f4eaec] dark:hover:bg-[#34202b] transition-colors cursor-pointer"
                       >
                         {item.isRead ? (
                           <Mail className="w-4 h-4" />
                         ) : (
-                          <CheckCircle2 className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+                          <CheckCircle2 className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
                         )}
                       </button>
 
@@ -866,7 +866,7 @@ export const MessagingCenterPage: React.FC = () => {
                         type="button"
                         onClick={(e) => handleArchive(item.id, e)}
                         title="Archive Message"
-                        className="p-1.5 rounded-lg text-[#64748B] hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#6B5557] hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer"
                       >
                         <Archive className="w-4 h-4" />
                       </button>
@@ -874,7 +874,7 @@ export const MessagingCenterPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleOpenMessage(item)}
-                        className="px-3 py-1.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold hover:bg-[#1D4ED8] transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[#DC0208] text-white text-xs font-bold hover:bg-[#B80207] transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>
@@ -894,21 +894,21 @@ export const MessagingCenterPage: React.FC = () => {
       {activeTab === 'COMPOSE' && (
         <form
           onSubmit={handleSendMessage}
-          className="bg-white dark:bg-[#172338] p-6 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-md space-y-6 max-w-4xl mx-auto"
+          className="bg-white dark:bg-[#1D0709] p-6 rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-md space-y-6 max-w-4xl mx-auto"
         >
-          <div className="border-b border-[#E2E8F0] dark:border-[#29384D] pb-4">
-            <h2 className="text-lg font-black text-[#172033] dark:text-white flex items-center gap-2">
-              <Send className="w-5 h-5 text-[#2563EB]" />
+          <div className="border-b border-[#E8DFDF] dark:border-[#3D1518] pb-4">
+            <h2 className="text-lg font-black text-[#100001] dark:text-white flex items-center gap-2">
+              <Send className="w-5 h-5 text-[#DC0208]" />
               Compose Role-Authorized Message
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-0.5">
+            <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mt-0.5">
               Strict RBAC limits recipient selection to authorized institutional contacts.
             </p>
           </div>
 
           {/* Recipient Selection (Server Filtered) */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Authorized Recipient *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -920,14 +920,14 @@ export const MessagingCenterPage: React.FC = () => {
                   setRecipientSearch(e.target.value);
                   fetchRecipients(e.target.value);
                 }}
-                className="px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="px-3.5 py-2.5 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               />
 
               <select
                 required
                 value={selectedRecipientId}
                 onChange={(e) => setSelectedRecipientId(e.target.value)}
-                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               >
                 <option value="">-- Choose Recipient ({recipientsList.length} Available) --</option>
                 {recipientsList.map((rec) => (
@@ -947,13 +947,13 @@ export const MessagingCenterPage: React.FC = () => {
           {/* Category & Priority Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                 Message Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as MessageCategory)}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               >
                 {MESSAGE_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -964,7 +964,7 @@ export const MessagingCenterPage: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                 Institutional Priority
               </label>
               <div className="grid grid-cols-4 gap-1.5">
@@ -979,8 +979,8 @@ export const MessagingCenterPage: React.FC = () => {
                           ? 'bg-red-600 text-white shadow-xs'
                           : p === 'HIGH'
                           ? 'bg-amber-600 text-white shadow-xs'
-                          : 'bg-[#2563EB] text-white shadow-xs'
-                        : 'bg-[#f4eaec] dark:bg-[#271922] text-[#64748B] dark:text-[#A7B4C8] hover:bg-black/5'
+                          : 'bg-[#DC0208] text-white shadow-xs'
+                        : 'bg-[#f4eaec] dark:bg-[#271922] text-[#6B5557] dark:text-[#D4B4B6] hover:bg-black/5'
                     }`}
                   >
                     {p}
@@ -992,7 +992,7 @@ export const MessagingCenterPage: React.FC = () => {
 
           {/* Subject Field */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Subject *
             </label>
             <input
@@ -1001,13 +1001,13 @@ export const MessagingCenterPage: React.FC = () => {
               placeholder="e.g. Request for OD Approval / Regarding Mid-Term Schedule"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] font-semibold"
+              className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208] font-semibold"
             />
           </div>
 
           {/* Content Field */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Message Content *
             </label>
             <textarea
@@ -1016,18 +1016,18 @@ export const MessagingCenterPage: React.FC = () => {
               placeholder="Type your message with full academic or administrative details..."
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="w-full p-4 rounded-2xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] leading-relaxed resize-y font-sans"
+              className="w-full p-4 rounded-2xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208] leading-relaxed resize-y font-sans"
             />
           </div>
 
           {/* Attachment Box */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white flex items-center justify-between">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Paperclip className="w-3.5 h-3.5" />
                 Institutional Attachment (Max 10MB)
               </span>
-              <span className="text-[10px] text-[#64748B]">PDF, DOCX, XLSX, PNG, JPG</span>
+              <span className="text-[10px] text-[#6B5557]">PDF, DOCX, XLSX, PNG, JPG</span>
             </label>
 
             <div className="flex items-center gap-3">
@@ -1036,7 +1036,7 @@ export const MessagingCenterPage: React.FC = () => {
                 type="file"
                 onChange={handleFileChange}
                 accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
-                className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#f4eaec] file:text-[#2563EB] hover:file:bg-[#eadde0] dark:file:bg-[#34202b] dark:file:text-[#60A5FA] cursor-pointer"
+                className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#f4eaec] file:text-[#DC0208] hover:file:bg-[#eadde0] dark:file:bg-[#34202b] dark:file:text-[#FFEF93] cursor-pointer"
               />
               {attachedFile && (
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs">
@@ -1062,7 +1062,7 @@ export const MessagingCenterPage: React.FC = () => {
           </div>
 
           {/* Submit Action */}
-          <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#E8DFDF] dark:border-[#3D1518] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={() => {
@@ -1072,7 +1072,7 @@ export const MessagingCenterPage: React.FC = () => {
                 setAttachedFile(null);
                 if (fileInputRef.current) fileInputRef.current.value = '';
               }}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#64748B] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#6B5557] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
             >
               Reset
             </button>
@@ -1080,7 +1080,7 @@ export const MessagingCenterPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting || !selectedRecipientId}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white text-xs font-black shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#DC0208] to-[#B80207] text-white text-xs font-black shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               <span>{isSubmitting ? 'Sealing & Dispatching...' : 'Dispatch Message (With Seal)'}</span>
@@ -1094,33 +1094,33 @@ export const MessagingCenterPage: React.FC = () => {
       {/* ========================================================================= */}
       {activeTab === 'SENT' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] shadow-xs">
-            <h2 className="text-sm font-black text-[#172033] dark:text-white flex items-center gap-2">
-              <SendHorizontal className="w-4 h-4 text-[#2563EB]" />
+          <div className="flex items-center justify-between p-4 bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-xs">
+            <h2 className="text-sm font-black text-[#100001] dark:text-white flex items-center gap-2">
+              <SendHorizontal className="w-4 h-4 text-[#DC0208]" />
               Dispatched Outbox & Delivery Tracking
             </h2>
-            <div className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
+            <div className="text-xs text-[#6B5557] dark:text-[#D4B4B6]">
               Total Dispatched: <span className="font-bold">{sentMessages.length}</span>
             </div>
           </div>
 
           {isLoading ? (
-            <div className="p-12 text-center bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
-              <RefreshCw className="w-8 h-8 text-[#2563EB] animate-spin mx-auto mb-3" />
-              <p className="text-xs font-bold text-[#64748B]">Loading dispatched messages...</p>
+            <div className="p-12 text-center bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518]">
+              <RefreshCw className="w-8 h-8 text-[#DC0208] animate-spin mx-auto mb-3" />
+              <p className="text-xs font-bold text-[#6B5557]">Loading dispatched messages...</p>
             </div>
           ) : sentMessages.length === 0 ? (
-            <div className="p-12 text-center bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
-              <SendHorizontal className="w-12 h-12 text-[#2563EB]/30 mx-auto mb-3" />
-              <h3 className="text-sm font-black text-[#172033] dark:text-white">
+            <div className="p-12 text-center bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518]">
+              <SendHorizontal className="w-12 h-12 text-[#DC0208]/30 mx-auto mb-3" />
+              <h3 className="text-sm font-black text-[#100001] dark:text-white">
                 No Dispatched Messages
               </h3>
-              <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-1">
+              <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mt-1">
                 Messages you compose and send will be archived here with delivery receipts.
               </p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#172338] rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-[#2e1d27] shadow-xs">
+            <div className="bg-white dark:bg-[#1D0709] rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] overflow-hidden divide-y divide-[#E8DFDF] dark:divide-[#2e1d27] shadow-xs">
               {sentMessages.map((msg: any) => {
                 const sentId = msg.messageId || msg.id;
                 const totalRecipients = msg.recipientCount ?? msg.recipients?.length ?? 0;
@@ -1130,12 +1130,12 @@ export const MessagingCenterPage: React.FC = () => {
                   <div
                     key={sentId}
                     onClick={() => handleOpenSentMessage(msg)}
-                    className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F5F7FB] dark:hover:bg-[#261821] transition-colors cursor-pointer"
+                    className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF7F5] dark:hover:bg-[#261821] transition-colors cursor-pointer"
                   >
                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#2563EB]/10 dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center font-black shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#DC0208]/10 dark:bg-[#270B0E] text-[#DC0208] dark:text-[#FFEF93] flex items-center justify-center font-black shrink-0">
                         {msg.isAnnouncement ? (
-                          <Megaphone className="w-5 h-5 text-[#1D4ED8]" />
+                          <Megaphone className="w-5 h-5 text-[#B80207]" />
                         ) : (
                           <Mail className="w-5 h-5" />
                         )}
@@ -1143,7 +1143,7 @@ export const MessagingCenterPage: React.FC = () => {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="text-xs font-black text-[#172033] dark:text-white truncate">
+                          <span className="text-xs font-black text-[#100001] dark:text-white truncate">
                             {msg.isAnnouncement
                               ? `Broadcast Scope: ${msg.targetScope || 'INSTITUTIONAL'}`
                               : msg.primaryRecipient
@@ -1156,15 +1156,15 @@ export const MessagingCenterPage: React.FC = () => {
                           {renderPriorityBadge(msg.priority)}
                         </div>
 
-                        <p className="text-sm font-bold text-[#172033] dark:text-white truncate">
+                        <p className="text-sm font-bold text-[#100001] dark:text-white truncate">
                           {msg.subject}
                         </p>
-                        <p className="text-xs text-[#64748B] dark:text-[#c2b5bc] line-clamp-1 mt-0.5">
+                        <p className="text-xs text-[#6B5557] dark:text-[#c2b5bc] line-clamp-1 mt-0.5">
                           {msg.content || msg.contentPreview}
                         </p>
 
-                        <div className="flex items-center gap-3 mt-2 text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
-                          <span className="font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                        <div className="flex items-center gap-3 mt-2 text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
+                          <span className="font-semibold text-[#DC0208] dark:text-[#FFEF93]">
                             {msg.category}
                           </span>
                           <span>•</span>
@@ -1184,7 +1184,7 @@ export const MessagingCenterPage: React.FC = () => {
                           e.stopPropagation();
                           handleOpenSentMessage(msg);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold hover:bg-[#1D4ED8] transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[#DC0208] text-white text-xs font-bold hover:bg-[#B80207] transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Inspect Receipts</span>
@@ -1204,18 +1204,18 @@ export const MessagingCenterPage: React.FC = () => {
       {activeTab === 'ANNOUNCEMENTS' && canBroadcast && (
         <form
           onSubmit={handleSendAnnouncement}
-          className="bg-white dark:bg-[#172338] p-6 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-md space-y-6 max-w-4xl mx-auto"
+          className="bg-white dark:bg-[#1D0709] p-6 rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-md space-y-6 max-w-4xl mx-auto"
         >
-          <div className="border-b border-[#E2E8F0] dark:border-[#29384D] pb-4">
+          <div className="border-b border-[#E8DFDF] dark:border-[#3D1518] pb-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[#B80207] text-white flex items-center justify-center">
                 <Megaphone className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-lg font-black text-[#172033] dark:text-white">
+                <h2 className="text-lg font-black text-[#100001] dark:text-white">
                   Institutional Announcement & Circular Broadcast
                 </h2>
-                <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
+                <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6]">
                   Dispatches verified official circulars to students and faculty matching the target scope.
                 </p>
               </div>
@@ -1224,7 +1224,7 @@ export const MessagingCenterPage: React.FC = () => {
 
           {/* Scope Selector */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Broadcast Targeting Scope *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1234,8 +1234,8 @@ export const MessagingCenterPage: React.FC = () => {
                   onClick={() => setAnnouncementScope('ALL')}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     announcementScope === 'ALL'
-                      ? 'border-[#2563EB] bg-[#EFF6FF] dark:bg-[#1E2E4A]/30 text-[#2563EB] dark:text-[#60A5FA]'
-                      : 'border-[#E2E8F0] dark:border-[#29384D] hover:bg-black/5 dark:hover:bg-white/5'
+                      ? 'border-[#DC0208] bg-[#FFF5F5] dark:bg-[#270B0E]/30 text-[#DC0208] dark:text-[#FFEF93]'
+                      : 'border-[#E8DFDF] dark:border-[#3D1518] hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
                   <Building className="w-5 h-5 mb-1.5" />
@@ -1249,8 +1249,8 @@ export const MessagingCenterPage: React.FC = () => {
                 onClick={() => setAnnouncementScope('DEPARTMENT')}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                   announcementScope === 'DEPARTMENT'
-                    ? 'border-[#2563EB] bg-[#EFF6FF] dark:bg-[#1E2E4A]/30 text-[#2563EB] dark:text-[#60A5FA]'
-                    : 'border-[#E2E8F0] dark:border-[#29384D] hover:bg-black/5 dark:hover:bg-white/5'
+                    ? 'border-[#DC0208] bg-[#FFF5F5] dark:bg-[#270B0E]/30 text-[#DC0208] dark:text-[#FFEF93]'
+                    : 'border-[#E8DFDF] dark:border-[#3D1518] hover:bg-black/5 dark:hover:bg-white/5'
                 }`}
               >
                 <Layers className="w-5 h-5 mb-1.5" />
@@ -1263,8 +1263,8 @@ export const MessagingCenterPage: React.FC = () => {
                 onClick={() => setAnnouncementScope('CLASS')}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                   announcementScope === 'CLASS'
-                    ? 'border-[#2563EB] bg-[#EFF6FF] dark:bg-[#1E2E4A]/30 text-[#2563EB] dark:text-[#60A5FA]'
-                    : 'border-[#E2E8F0] dark:border-[#29384D] hover:bg-black/5 dark:hover:bg-white/5'
+                    ? 'border-[#DC0208] bg-[#FFF5F5] dark:bg-[#270B0E]/30 text-[#DC0208] dark:text-[#FFEF93]'
+                    : 'border-[#E8DFDF] dark:border-[#3D1518] hover:bg-black/5 dark:hover:bg-white/5'
                 }`}
               >
                 <User className="w-5 h-5 mb-1.5" />
@@ -1277,13 +1277,13 @@ export const MessagingCenterPage: React.FC = () => {
           {/* Department Specification if needed */}
           {announcementScope === 'DEPARTMENT' && (
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                 Target Department Name
               </label>
               <select
                 value={announcementDept}
                 onChange={(e) => setAnnouncementDept(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               >
                 <option value="">
                   {user?.department
@@ -1296,7 +1296,7 @@ export const MessagingCenterPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
+              <p className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
                 Select a department from the dropdown or keep default to target your assigned department ({user?.department || 'Default'}).
               </p>
             </div>
@@ -1304,7 +1304,7 @@ export const MessagingCenterPage: React.FC = () => {
 
           {/* Subject Field */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Circular / Announcement Title *
             </label>
             <input
@@ -1313,20 +1313,20 @@ export const MessagingCenterPage: React.FC = () => {
               placeholder="e.g. Circular: End Semester Examination Schedule & Hall Ticket Issuance"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
             />
           </div>
 
           {/* Category & Priority */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                 Announcement Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as MessageCategory)}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]"
               >
                 <option value="Examination Announcement">Examination Announcement</option>
                 <option value="Academic Information">Academic Information</option>
@@ -1338,7 +1338,7 @@ export const MessagingCenterPage: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
                 Urgency Level
               </label>
               <div className="grid grid-cols-4 gap-1.5">
@@ -1353,8 +1353,8 @@ export const MessagingCenterPage: React.FC = () => {
                           ? 'bg-red-600 text-white shadow-xs'
                           : p === 'HIGH'
                           ? 'bg-amber-600 text-white shadow-xs'
-                          : 'bg-[#2563EB] text-white shadow-xs'
-                        : 'bg-[#f4eaec] dark:bg-[#271922] text-[#64748B] dark:text-[#A7B4C8]'
+                          : 'bg-[#DC0208] text-white shadow-xs'
+                        : 'bg-[#f4eaec] dark:bg-[#271922] text-[#6B5557] dark:text-[#D4B4B6]'
                     }`}
                   >
                     {p}
@@ -1366,7 +1366,7 @@ export const MessagingCenterPage: React.FC = () => {
 
           {/* Content Field */}
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white">
               Circular Body *
             </label>
             <textarea
@@ -1375,18 +1375,18 @@ export const MessagingCenterPage: React.FC = () => {
               placeholder="Paste the full text of the circular, guidelines, dates, and instructions..."
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="w-full p-4 rounded-2xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] leading-relaxed resize-y font-sans"
+              className="w-full p-4 rounded-2xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208] leading-relaxed resize-y font-sans"
             />
           </div>
 
           {/* Attachment Box */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-white flex items-center justify-between">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-white flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Paperclip className="w-3.5 h-3.5" />
                 Upload Official PDF / Notice Copy
               </span>
-              <span className="text-[10px] text-[#64748B]">Max 10MB</span>
+              <span className="text-[10px] text-[#6B5557]">Max 10MB</span>
             </label>
 
             <div className="flex items-center gap-3">
@@ -1395,7 +1395,7 @@ export const MessagingCenterPage: React.FC = () => {
                 type="file"
                 onChange={handleFileChange}
                 accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
-                className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#f4eaec] file:text-[#2563EB] hover:file:bg-[#eadde0] dark:file:bg-[#34202b] dark:file:text-[#60A5FA] cursor-pointer"
+                className="text-xs file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#f4eaec] file:text-[#DC0208] hover:file:bg-[#eadde0] dark:file:bg-[#34202b] dark:file:text-[#FFEF93] cursor-pointer"
               />
               {attachedFile && (
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 text-emerald-800 dark:text-emerald-300 text-xs">
@@ -1418,11 +1418,11 @@ export const MessagingCenterPage: React.FC = () => {
           </div>
 
           {/* Dispatch Button */}
-          <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-end">
+          <div className="pt-4 border-t border-[#E8DFDF] dark:border-[#3D1518] flex items-center justify-end">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#1b2b4d] to-[#2563EB] text-white text-xs font-black shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#B80207] via-[#1b2b4d] to-[#DC0208] text-white text-xs font-black shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Megaphone className="w-4 h-4" />
               <span>{isSubmitting ? 'Dispatching Broadcast...' : 'Broadcast Announcement (With Seal)'}</span>
@@ -1441,12 +1441,12 @@ export const MessagingCenterPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="w-full max-w-3xl bg-white dark:bg-[#172338] rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+              className="w-full max-w-3xl bg-white dark:bg-[#1D0709] rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
             >
               {/* Header */}
-              <div className="p-5 border-b border-[#E2E8F0] dark:border-[#29384D] bg-gradient-to-r from-[#F5F7FB] to-white dark:from-[#20151c] dark:to-[#172338] flex items-center justify-between">
+              <div className="p-5 border-b border-[#E8DFDF] dark:border-[#3D1518] bg-gradient-to-r from-[#FAF7F5] to-white dark:from-[#20151c] dark:to-[#1D0709] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-xl bg-[#DC0208] text-white flex items-center justify-center font-black">
                     {selectedMessage.isAnnouncement ? (
                       <Megaphone className="w-5 h-5 text-white" />
                     ) : (
@@ -1455,13 +1455,13 @@ export const MessagingCenterPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-black text-[#172033] dark:text-white">
+                      <h3 className="text-base font-black text-[#100001] dark:text-white">
                         {selectedMessage.subject}
                       </h3>
                       {renderPriorityBadge(selectedMessage.priority)}
                     </div>
-                    <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
-                      From: <span className="font-bold text-[#2563EB] dark:text-[#60A5FA]">{selectedMessage.sender?.fullName}</span> ({selectedMessage.senderRole}) • {new Date(selectedMessage.createdAt).toLocaleString()}
+                    <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6]">
+                      From: <span className="font-bold text-[#DC0208] dark:text-[#FFEF93]">{selectedMessage.sender?.fullName}</span> ({selectedMessage.senderRole}) • {new Date(selectedMessage.createdAt).toLocaleString()}
                     </p>
                   </div>
                 </div>
@@ -1469,7 +1469,7 @@ export const MessagingCenterPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedMessage(null)}
-                  className="p-2 rounded-xl text-[#64748B] hover:text-[#172033] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-[#6B5557] hover:text-[#100001] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1478,12 +1478,12 @@ export const MessagingCenterPage: React.FC = () => {
               {/* Body */}
               <div className="p-6 overflow-y-auto space-y-6 flex-1 text-left">
                 {/* Meta Tags */}
-                <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E2E8F0] dark:border-[#29384D] text-xs">
-                  <span className="px-2.5 py-1 rounded-xl bg-[#f4eaec] dark:bg-[#34202b] text-[#2563EB] dark:text-[#60A5FA] font-bold">
+                <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E8DFDF] dark:border-[#3D1518] text-xs">
+                  <span className="px-2.5 py-1 rounded-xl bg-[#f4eaec] dark:bg-[#34202b] text-[#DC0208] dark:text-[#FFEF93] font-bold">
                     Category: {selectedMessage.category}
                   </span>
                   {selectedMessage.isAnnouncement && (
-                    <span className="px-2.5 py-1 rounded-xl bg-[#1D4ED8] text-white font-bold">
+                    <span className="px-2.5 py-1 rounded-xl bg-[#B80207] text-white font-bold">
                       Target Scope: {selectedMessage.targetScope}
                     </span>
                   )}
@@ -1493,15 +1493,15 @@ export const MessagingCenterPage: React.FC = () => {
                 </div>
 
                 {/* Message Content */}
-                <div className="text-xs text-[#172033] dark:text-[#e4dbe0] leading-relaxed whitespace-pre-wrap font-sans bg-[#F5F7FB] dark:bg-[#111C2E] p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D]">
+                <div className="text-xs text-[#100001] dark:text-[#e4dbe0] leading-relaxed whitespace-pre-wrap font-sans bg-[#FAF7F5] dark:bg-[#160405] p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518]">
                   {selectedMessage.content}
                 </div>
 
                 {/* Attachments */}
                 {selectedMessage.attachments && selectedMessage.attachments.length > 0 && (
                   <div className="space-y-2">
-                    <p className="text-xs font-black uppercase tracking-wider text-[#172033] dark:text-white flex items-center gap-1.5">
-                      <Paperclip className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <p className="text-xs font-black uppercase tracking-wider text-[#100001] dark:text-white flex items-center gap-1.5">
+                      <Paperclip className="w-3.5 h-3.5 text-[#DC0208]" />
                       Attached Documents ({selectedMessage.attachments.length})
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1510,20 +1510,20 @@ export const MessagingCenterPage: React.FC = () => {
                           key={att.id}
                           type="button"
                           onClick={() => handleDownloadAttachment(att)}
-                          className="flex items-center justify-between p-3 rounded-xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] hover:border-[#2563EB] transition-all group text-left cursor-pointer w-full"
+                          className="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] hover:border-[#DC0208] transition-all group text-left cursor-pointer w-full"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <FileText className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
+                            <FileText className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93] shrink-0" />
                             <div className="truncate">
-                              <p className="text-xs font-bold text-[#172033] dark:text-white truncate">
+                              <p className="text-xs font-bold text-[#100001] dark:text-white truncate">
                                 {att.originalName || att.fileName}
                               </p>
-                              <p className="text-[10px] text-[#64748B]">
+                              <p className="text-[10px] text-[#6B5557]">
                                 {(att.fileSize / 1024).toFixed(1)} KB
                               </p>
                             </div>
                           </div>
-                          <Download className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] shrink-0" />
+                          <Download className="w-4 h-4 text-[#6B5557] group-hover:text-[#DC0208] shrink-0" />
                         </button>
                       ))}
                     </div>
@@ -1533,22 +1533,22 @@ export const MessagingCenterPage: React.FC = () => {
                 {/* Recipients Audit (Sent Messages View) */}
                 {selectedMessage.recipients && selectedMessage.recipients.length > 0 && (
                   <div className="space-y-2">
-                    <p className="text-xs font-black uppercase tracking-wider text-[#172033] dark:text-white flex items-center gap-1.5">
+                    <p className="text-xs font-black uppercase tracking-wider text-[#100001] dark:text-white flex items-center gap-1.5">
                       <CheckCheck className="w-3.5 h-3.5 text-emerald-600" />
                       Recipient Delivery & Read Audit ({selectedMessage.recipients.length})
                     </p>
-                    <div className="max-h-36 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-[#2e1d27] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl">
+                    <div className="max-h-36 overflow-y-auto divide-y divide-[#E8DFDF] dark:divide-[#2e1d27] border border-[#E8DFDF] dark:border-[#3D1518] rounded-xl">
                       {selectedMessage.recipients.map((rec) => (
                         <div
                           key={rec.id}
                           className="p-2.5 flex items-center justify-between text-xs hover:bg-black/5 dark:hover:bg-white/5"
                         >
                           <div className="flex items-center gap-2">
-                            <User className="w-3.5 h-3.5 text-[#64748B]" />
-                            <span className="font-bold text-[#172033] dark:text-white">
+                            <User className="w-3.5 h-3.5 text-[#6B5557]" />
+                            <span className="font-bold text-[#100001] dark:text-white">
                               {rec.recipient?.fullName}
                             </span>
-                            <span className="text-[10px] text-[#64748B]">({rec.recipientRole})</span>
+                            <span className="text-[10px] text-[#6B5557]">({rec.recipientRole})</span>
                           </div>
                           <div className="flex items-center gap-2">
                             {rec.isRead ? (
@@ -1569,24 +1569,24 @@ export const MessagingCenterPage: React.FC = () => {
 
                 {/* Past Thread Replies */}
                 {selectedMessage.replies && selectedMessage.replies.length > 0 && (
-                  <div className="space-y-3 pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
-                    <p className="text-xs font-black uppercase tracking-wider text-[#172033] dark:text-white">
+                  <div className="space-y-3 pt-2 border-t border-[#E8DFDF] dark:border-[#3D1518]">
+                    <p className="text-xs font-black uppercase tracking-wider text-[#100001] dark:text-white">
                       Conversation Thread ({selectedMessage.replies.length} Replies)
                     </p>
                     {selectedMessage.replies.map((rep) => (
                       <div
                         key={rep.id}
-                        className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] space-y-1"
+                        className="p-3.5 rounded-xl bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] space-y-1"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-black text-[#2563EB] dark:text-[#60A5FA]">
+                          <span className="font-black text-[#DC0208] dark:text-[#FFEF93]">
                             {rep.sender?.fullName} ({rep.senderRole})
                           </span>
-                          <span className="text-[10px] text-[#64748B]">
+                          <span className="text-[10px] text-[#6B5557]">
                             {new Date(rep.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <p className="text-xs text-[#172033] dark:text-[#e4dbe0] leading-relaxed whitespace-pre-wrap">
+                        <p className="text-xs text-[#100001] dark:text-[#e4dbe0] leading-relaxed whitespace-pre-wrap">
                           {rep.content}
                         </p>
                       </div>
@@ -1596,9 +1596,9 @@ export const MessagingCenterPage: React.FC = () => {
 
                 {/* In-line Reply Field (If Allow Reply is True) */}
                 {selectedMessage.allowReply && !selectedMessage.isAnnouncement && (
-                  <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#29384D] space-y-2">
-                    <label className="text-xs font-black uppercase tracking-wider text-[#172033] dark:text-white flex items-center gap-1.5">
-                      <Reply className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <div className="pt-2 border-t border-[#E8DFDF] dark:border-[#3D1518] space-y-2">
+                    <label className="text-xs font-black uppercase tracking-wider text-[#100001] dark:text-white flex items-center gap-1.5">
+                      <Reply className="w-3.5 h-3.5 text-[#DC0208]" />
                       Post Direct Response
                     </label>
                     <div className="flex gap-2">
@@ -1607,13 +1607,13 @@ export const MessagingCenterPage: React.FC = () => {
                         placeholder="Write your official response to this conversation..."
                         value={replyContent}
                         onChange={(e) => setReplyContent(e.target.value)}
-                        className="flex-1 p-3 rounded-xl text-xs bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] text-[#172033] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] resize-none"
+                        className="flex-1 p-3 rounded-xl text-xs bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] text-[#100001] dark:text-white placeholder:text-[#6B5557] focus:outline-none focus:ring-2 focus:ring-[#DC0208] resize-none"
                       />
                       <button
                         type="button"
                         disabled={isReplying || !replyContent.trim()}
                         onClick={handleSendReply}
-                        className="px-4 rounded-xl bg-[#2563EB] text-white text-xs font-bold hover:bg-[#1D4ED8] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+                        className="px-4 rounded-xl bg-[#DC0208] text-white text-xs font-bold hover:bg-[#B80207] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>{isReplying ? 'Posting...' : 'Reply'}</span>

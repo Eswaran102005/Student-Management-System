@@ -94,11 +94,11 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ isOpen
           required
         />
 
-        <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2E8F0] dark:border-[#29384D]">
+        <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E8DFDF] dark:border-[#3D1518]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold text-[#64748B] hover:text-[#172033] dark:hover:text-white"
+            className="px-4 py-2 text-xs font-bold text-[#6B5557] hover:text-[#100001] dark:hover:text-white"
           >
             Cancel
           </button>

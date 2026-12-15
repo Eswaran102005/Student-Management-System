@@ -100,27 +100,27 @@ export const NotificationTemplatesPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#172338] p-6 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-[#1D0709] p-6 rounded-2xl border border-slate-200 dark:border-[#3D1518] shadow-sm">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-xl">
             <Bell className="w-6 h-6" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">Notification Center & Templates</h1>
-            <p className="text-xs text-slate-500 dark:text-[#A7B4C8] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#D4B4B6] mt-0.5">
               Manage automated guardian alert templates, placeholders, and multi-channel delivery audit logs
             </p>
           </div>
         </div>
 
         {/* Tab Toggle */}
-        <div className="flex items-center bg-slate-100 dark:bg-[#111C2E] p-1 rounded-xl border border-transparent dark:border-[#29384D]">
+        <div className="flex items-center bg-slate-100 dark:bg-[#160405] p-1 rounded-xl border border-transparent dark:border-[#3D1518]">
           <button
             onClick={() => setActiveTab('TEMPLATES')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
               activeTab === 'TEMPLATES'
                 ? 'bg-white dark:bg-[#2a1b24] text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-[#A7B4C8] hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-[#D4B4B6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Message Templates
@@ -130,7 +130,7 @@ export const NotificationTemplatesPage: React.FC = () => {
             className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
               activeTab === 'LOGS'
                 ? 'bg-white dark:bg-[#2a1b24] text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-[#A7B4C8] hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-[#D4B4B6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Delivery Logs
@@ -162,7 +162,7 @@ export const NotificationTemplatesPage: React.FC = () => {
           {templates.map((tmpl: any) => (
             <div
               key={tmpl.id}
-              className="bg-white dark:bg-[#172338] p-5 rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-[#1D0709] p-5 rounded-2xl border border-slate-200 dark:border-[#3D1518] shadow-sm flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -171,19 +171,19 @@ export const NotificationTemplatesPage: React.FC = () => {
                     {tmpl.channels}
                   </Badge>
                 </div>
-                <div className="text-xs font-medium text-indigo-700 dark:text-[#60A5FA] bg-indigo-50/60 dark:bg-[#1E2E4A]/40 p-2 rounded-lg mb-2">
+                <div className="text-xs font-medium text-indigo-700 dark:text-[#FFEF93] bg-indigo-50/60 dark:bg-[#270B0E]/40 p-2 rounded-lg mb-2">
                   <span className="font-bold">Subject:</span> {tmpl.subject}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-[#A7B4C8] line-clamp-3 bg-slate-50 dark:bg-[#111C2E] p-3 rounded-xl border border-slate-100 dark:border-[#29384D]">
+                <p className="text-xs text-slate-600 dark:text-[#D4B4B6] line-clamp-3 bg-slate-50 dark:bg-[#160405] p-3 rounded-xl border border-slate-100 dark:border-[#3D1518]">
                   {tmpl.bodyText}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#29384D] flex justify-end">
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#3D1518] flex justify-end">
                 <Button
                   variant="outline"
                   size="sm"
-                  icon={<Edit className="w-3.5 h-3.5 text-indigo-600 dark:text-[#60A5FA]" />}
+                  icon={<Edit className="w-3.5 h-3.5 text-indigo-600 dark:text-[#FFEF93]" />}
                   onClick={() => openEditModal(tmpl)}
                 >
                   Edit Template
@@ -196,10 +196,10 @@ export const NotificationTemplatesPage: React.FC = () => {
 
       {/* TAB 2: DELIVERY LOGS */}
       {activeTab === 'LOGS' && (
-        <div className="bg-white dark:bg-[#172338] rounded-2xl border border-slate-200 dark:border-[#29384D] shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-[#1D0709] rounded-2xl border border-slate-200 dark:border-[#3D1518] shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-[#111C2E] text-slate-600 dark:text-[#A7B4C8] font-semibold border-b border-slate-200 dark:border-[#29384D]">
+              <thead className="bg-slate-50 dark:bg-[#160405] text-slate-600 dark:text-[#D4B4B6] font-semibold border-b border-slate-200 dark:border-[#3D1518]">
                 <tr>
                   <th className="py-3 px-4">Recipient</th>
                   <th className="py-3 px-4">Channel</th>
@@ -210,7 +210,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-[#29384D] text-slate-700 dark:text-[#A7B4C8]">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#3D1518] text-slate-700 dark:text-[#D4B4B6]">
                 {logs.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -226,10 +226,10 @@ export const NotificationTemplatesPage: React.FC = () => {
                           {log.channel}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500 dark:text-[#A7B4C8]">
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500 dark:text-[#D4B4B6]">
                         {log.templateCode}
                       </td>
-                      <td className="py-3 px-4 max-w-xs truncate text-slate-500 dark:text-[#A7B4C8]" title={log.content}>
+                      <td className="py-3 px-4 max-w-xs truncate text-slate-500 dark:text-[#D4B4B6]" title={log.content}>
                         {log.content}
                       </td>
                       <td className="py-3 px-4">
@@ -244,7 +244,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                         <Button
                           variant="ghost"
                           size="sm"
-                          icon={<RotateCw className="w-3.5 h-3.5 text-slate-500 dark:text-[#A7B4C8]" />}
+                          icon={<RotateCw className="w-3.5 h-3.5 text-slate-500 dark:text-[#D4B4B6]" />}
                           onClick={() => retryMutation.mutate(log.id)}
                         >
                           Retry
@@ -269,32 +269,32 @@ export const NotificationTemplatesPage: React.FC = () => {
         >
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                 Email Subject Line
               </label>
               <input
                 type="text"
                 value={subjectInput}
                 onChange={(e) => setSubjectInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A7B4C8] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#D4B4B6] mb-1">
                 Message Body
               </label>
               <textarea
                 rows={5}
                 value={bodyInput}
                 onChange={(e) => setBodyInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed"
               />
             </div>
 
             {/* Placeholder Chips */}
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-[#A7B4C8] block mb-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-[#D4B4B6] block mb-1">
                 Available Dynamic Placeholders (Click to Insert):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -303,7 +303,7 @@ export const NotificationTemplatesPage: React.FC = () => {
                     key={p.tag}
                     type="button"
                     onClick={() => handleInsertTag(p.tag)}
-                    className="px-2 py-1 bg-indigo-50 dark:bg-[#1E2E4A] text-indigo-700 dark:text-[#60A5FA] hover:bg-indigo-100 dark:hover:bg-[#2563EB] dark:hover:text-white rounded-md text-[11px] font-mono transition-colors"
+                    className="px-2 py-1 bg-indigo-50 dark:bg-[#270B0E] text-indigo-700 dark:text-[#FFEF93] hover:bg-indigo-100 dark:hover:bg-[#DC0208] dark:hover:text-white rounded-md text-[11px] font-mono transition-colors"
                   >
                     + {p.tag}
                   </button>
@@ -312,9 +312,9 @@ export const NotificationTemplatesPage: React.FC = () => {
             </div>
 
             {/* Live Preview Box */}
-            <div className="p-3 bg-slate-50 dark:bg-[#111C2E] border border-slate-200 dark:border-[#29384D] rounded-xl text-xs text-slate-700 dark:text-[#A7B4C8]">
+            <div className="p-3 bg-slate-50 dark:bg-[#160405] border border-slate-200 dark:border-[#3D1518] rounded-xl text-xs text-slate-700 dark:text-[#D4B4B6]">
               <span className="font-bold text-slate-900 dark:text-white block mb-1">Live Sample Preview:</span>
-              <p className="italic text-slate-600 dark:text-[#A7B4C8]">
+              <p className="italic text-slate-600 dark:text-[#D4B4B6]">
                 {bodyInput
                   .replace(/{studentName}/g, 'Aarav Sundaram')
                   .replace(/{registerNo}/g, 'BCA-2024-A-0001')
@@ -324,7 +324,7 @@ export const NotificationTemplatesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#29384D]">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#3D1518]">
               <Button variant="secondary" size="sm" onClick={() => setEditingTemplate(null)}>
                 Cancel
               </Button>

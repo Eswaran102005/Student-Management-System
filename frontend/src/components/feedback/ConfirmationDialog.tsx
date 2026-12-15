@@ -40,9 +40,9 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
       buttonBg: 'bg-amber-600 hover:bg-amber-700 text-white',
     },
     info: {
-      icon: <Info className="w-6 h-6 text-[#2563EB] dark:text-[#60A5FA]" />,
-      iconBg: 'bg-[#EFF6FF] dark:bg-[#1E2E4A]',
-      buttonBg: 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white',
+      icon: <Info className="w-6 h-6 text-[#DC0208] dark:text-[#FFEF93]" />,
+      iconBg: 'bg-[#FFF5F5] dark:bg-[#270B0E]',
+      buttonBg: 'bg-[#DC0208] hover:bg-[#B80207] text-white',
     },
     success: {
       icon: <Check className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />,
@@ -61,7 +61,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           animate="visible"
           exit="exit"
           onClick={isLoading ? undefined : onClose}
-          className="fixed inset-0 bg-[#172033]/60 backdrop-blur-xs"
+          className="fixed inset-0 bg-[#100001]/60 backdrop-blur-xs"
         />
 
         {/* Modal Card */}
@@ -70,7 +70,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="relative bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-2xl max-w-md w-full p-6 text-left z-10"
+          className="relative bg-white dark:bg-[#1D0709] rounded-2xl sm:rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-2xl max-w-md w-full p-6 text-left z-10"
         >
           <div className="flex items-start gap-4">
             <div
@@ -80,21 +80,21 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <h3 className="text-base font-bold text-[#172033] dark:text-[#F8FAFC]">
+              <h3 className="text-base font-bold text-[#100001] dark:text-[#FFF7F5]">
                 {title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#A7B4C8] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#6B5557] dark:text-[#D4B4B6] mt-1.5 leading-relaxed">
                 {message}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#E2E8F0]/60 dark:border-[#29384D]">
+          <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#E8DFDF]/60 dark:border-[#3D1518]">
             <button
               type="button"
               disabled={isLoading}
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-[#64748B] hover:text-[#172033] dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-[#6B5557] hover:text-[#100001] dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
             >
               {cancelLabel}
             </button>

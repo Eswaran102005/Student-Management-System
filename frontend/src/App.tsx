@@ -149,8 +149,8 @@ export const App: React.FC = () => {
                       <Route
                         path="*"
                         element={
-                          <div className="p-8 text-center text-[#64748B] dark:text-[#A7B4C8]">
-                            <h2 className="text-xl font-bold text-[#172033] dark:text-white mb-2">Module Active</h2>
+                          <div className="p-8 text-center text-[#6B5557] dark:text-[#D4B4B6]">
+                            <h2 className="text-xl font-bold text-[#100001] dark:text-white mb-2">Module Active</h2>
                             <p className="text-sm">Please select a module from the navigation sidebar or menu.</p>
                           </div>
                         }

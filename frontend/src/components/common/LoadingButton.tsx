@@ -30,17 +30,17 @@ export const LoadingButton: React.FC<LoadingButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-md hover:shadow-lg shadow-[#2563EB]/20',
+      'bg-[#DC0208] hover:bg-[#B80207] text-white shadow-md hover:shadow-lg shadow-[#DC0208]/20',
     secondary:
-      'bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] dark:bg-[#1E2E4A] dark:hover:bg-[#1D4ED8] dark:text-[#60A5FA]',
+      'bg-[#FFF5F5] hover:bg-[#FFE3E3] text-[#DC0208] dark:bg-[#270B0E] dark:hover:bg-[#B80207] dark:text-[#FFEF93]',
     outline:
-      'border border-[#E2E8F0] dark:border-[#29384D] hover:border-[#2563EB] bg-white dark:bg-[#172338] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] text-[#172033] dark:text-white',
+      'border border-[#E8DFDF] dark:border-[#3D1518] hover:border-[#DC0208] bg-white dark:bg-[#1D0709] hover:bg-[#FAF7F5] dark:hover:bg-[#270B0E] text-[#100001] dark:text-white',
     danger:
       'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20',
     success:
       'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20',
     ghost:
-      'text-[#64748B] hover:text-[#172033] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43] dark:hover:text-white',
+      'text-[#6B5557] hover:text-[#100001] hover:bg-[#FAF7F5] dark:hover:bg-[#270B0E] dark:hover:text-white',
   }[variant];
 
   return (

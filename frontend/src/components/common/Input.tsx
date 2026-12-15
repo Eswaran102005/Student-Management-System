@@ -19,13 +19,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full text-left">
         {label && (
-          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
+          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1.5">
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 text-[#64748B] dark:text-[#A7B4C8] pointer-events-none flex items-center justify-center">
+            <div className="absolute left-3.5 text-[#6B5557] dark:text-[#D4B4B6] pointer-events-none flex items-center justify-center">
               {leftIcon}
             </div>
           )}
@@ -33,12 +33,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             type={resolvedType}
-            className={`w-full rounded-xl border bg-white dark:bg-[#172338] px-3.5 py-2.5 text-xs sm:text-sm text-[#172033] dark:text-[#F8FAFC] placeholder-[#64748B] dark:placeholder-[#A7B4C8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] ${
+            className={`w-full rounded-xl border bg-white dark:bg-[#1D0709] px-3.5 py-2.5 text-xs sm:text-sm text-[#100001] dark:text-[#FFF7F5] placeholder-[#6B5557] dark:placeholder-[#D4B4B6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208] ${
               leftIcon ? 'pl-10' : ''
             } ${isPassword ? 'pr-10' : ''} ${
               error
                 ? 'border-rose-400 dark:border-rose-700 focus:border-rose-500 focus:ring-rose-400/20'
-                : 'border-[#E2E8F0] dark:border-[#29384D]'
+                : 'border-[#E8DFDF] dark:border-[#3D1518]'
             } ${className}`}
             {...props}
           />
@@ -46,7 +46,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 text-[#64748B] dark:text-[#A7B4C8] hover:text-[#172033] dark:hover:text-white p-1 focus:outline-none cursor-pointer"
+              className="absolute right-3 text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#100001] dark:hover:text-white p-1 focus:outline-none cursor-pointer"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -56,7 +56,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {error ? (
           <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400 font-medium">{error}</p>
         ) : helperText ? (
-          <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#A7B4C8]">{helperText}</p>
+          <p className="mt-1.5 text-xs text-[#6B5557] dark:text-[#D4B4B6]">{helperText}</p>
         ) : null}
       </div>
     );

@@ -537,8 +537,8 @@ export const DashboardPage: React.FC = () => {
           subtitle={roleHeaderInfo.subtitle}
           breadcrumbs={[{ label: 'Dashboard' }]}
           badge={
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE] dark:border-[#29384D] flex items-center gap-1.5 tnum">
-              <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#FFEF93]/45 dark:bg-[#FFEF93]/12 text-[#100001] dark:text-[#FFEF93] border border-[#E5C94C]/60 dark:border-[#FFEF93]/30 flex items-center gap-1.5 tnum">
+              <Sparkles className="w-3.5 h-3.5 text-[#9A6B00] dark:text-[#FFEF93]" />
               <span>{user?.role || 'Campus'} • AY 2026–2027</span>
             </span>
           }
@@ -547,7 +547,7 @@ export const DashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReplayOpening}
-                className="px-3.5 py-2 rounded-xl border border-[#BFDBFE] dark:border-[#29384D] bg-[#EFF6FF] dark:bg-[#1E2E4A] text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#2563EB] hover:text-white dark:hover:bg-[#2563EB] dark:hover:text-white flex items-center gap-1.5 transition-[background-color,color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] cursor-pointer group"
+                className="px-3.5 py-2 rounded-xl border border-[#FFB8BA] dark:border-[#3D1518] bg-[#FFF5F5] dark:bg-[#270B0E] text-xs font-bold text-[#B80207] dark:text-[#FFEF93] hover:bg-[#DC0208] hover:text-white dark:hover:bg-[#DC0208] dark:hover:text-white flex items-center gap-1.5 transition-[background-color,color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] cursor-pointer group"
                 title="Replay Left-Top Opening Animation"
               >
                 <Sparkles className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />
@@ -561,7 +561,7 @@ export const DashboardPage: React.FC = () => {
                   queryClient.invalidateQueries({ queryKey: ['dashboard-live-trend'] });
                   queryClient.invalidateQueries({ queryKey: ['dashboard-live-programmes'] });
                 }}
-                className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:border-[#2563EB] dark:hover:border-[#3B82F6] flex items-center gap-2 transition-[border-color,color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#DC0208] dark:hover:text-[#FFEF93] hover:border-[#DC0208] dark:hover:border-[#DC0208] flex items-center gap-2 transition-[border-color,color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Refresh Telemetry</span>
@@ -579,30 +579,30 @@ export const DashboardPage: React.FC = () => {
         >
           {canViewAnalytics && (
             <>
-              <div className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] flex items-center justify-between">
+              <div className="p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6]">
                     Campus Active Students
                   </span>
-                  <div className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tnum mt-0.5">
+                  <div className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5] tnum mt-0.5">
                     {liveKpisResp?.totalActiveStudents ?? 0}
                   </div>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-[#2563EB]/10 dark:bg-[#60A5FA]/15 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#DC0208]/10 dark:bg-[#FFEF93]/15 text-[#DC0208] dark:text-[#FFEF93] flex items-center justify-center">
                   <Users className="w-4 h-4" />
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] flex items-center justify-between">
+              <div className="p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6]">
                     Today Marked / Pending
                   </span>
-                  <div className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tnum mt-0.5">
+                  <div className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5] tnum mt-0.5">
                     {liveKpisResp?.markedHoursToday ?? 0} / {liveKpisResp?.pendingHoursToday ?? 0}
                   </div>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-[#1D4ED8]/10 dark:bg-[#3B82F6]/15 text-[#1D4ED8] dark:text-[#3B82F6] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#B80207]/10 dark:bg-[#DC0208]/15 text-[#B80207] dark:text-[#DC0208] flex items-center justify-center">
                   <Clock className="w-4 h-4" />
                 </div>
               </div>
@@ -612,13 +612,13 @@ export const DashboardPage: React.FC = () => {
           {canApproveBoostUp && (
             <Link
               to="/approvals/boost-up"
-              className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] hover:border-[#2563EB] dark:hover:border-[#60A5FA] flex items-center justify-between transition-colors"
+              className="p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] hover:border-[#DC0208] dark:hover:border-[#FFEF93] flex items-center justify-between transition-colors"
             >
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6]">
                   Boost-Up Review Queue
                 </span>
-                <div className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tnum mt-0.5">
+                <div className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5] tnum mt-0.5">
                   {boostUpPendingCount ?? 0} Pending
                 </div>
               </div>
@@ -631,17 +631,17 @@ export const DashboardPage: React.FC = () => {
           {canApproveRegs && (
             <Link
               to="/admin/security"
-              className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] hover:border-[#2563EB] dark:hover:border-[#60A5FA] flex items-center justify-between transition-colors"
+              className="p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] hover:border-[#DC0208] dark:hover:border-[#FFEF93] flex items-center justify-between transition-colors"
             >
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6]">
                   Student Registrations
                 </span>
-                <div className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tnum mt-0.5">
+                <div className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5] tnum mt-0.5">
                   {pendingRegsCount ?? 0} Pending
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-[#DC0208] dark:text-[#FFEF93] flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4" />
               </div>
             </Link>
@@ -652,18 +652,18 @@ export const DashboardPage: React.FC = () => {
       {/* 2. Cascading Classroom Filter Toolbar */}
       <motion.div
         variants={dashboardItemVariants}
-        className="p-5 sm:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs"
+        className="p-5 sm:p-6 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs"
       >
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E2E8F0] dark:border-[#29384D]">
+        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E8DFDF] dark:border-[#3D1518]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#2563EB]/10 dark:bg-[#60A5FA]/15 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-[#DC0208]/10 dark:bg-[#FFEF93]/15 text-[#DC0208] dark:text-[#FFEF93] flex items-center justify-center font-bold">
               <SlidersHorizontal className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] block">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] block">
                 Classroom & Timetable Filter
               </span>
-              <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
+              <span className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
                 Select Programme, Batch, and Section to load student attendance
               </span>
             </div>
@@ -675,7 +675,7 @@ export const DashboardPage: React.FC = () => {
               className={`px-3 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1.5 ${
                 hoursStatusData?.isNonWorkingDay
                   ? 'bg-amber-500/15 text-[#D97706] dark:text-[#FBBF24] border border-amber-500/30'
-                  : 'bg-[#2563EB] text-white shadow-xs'
+                  : 'bg-[#DC0208] text-white shadow-xs'
               }`}
             >
               <CalendarIcon className="w-3.5 h-3.5" />
@@ -697,13 +697,13 @@ export const DashboardPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           {/* Programme */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1.5">
               1. Programme <span className="text-[#DC2626] dark:text-[#F87171]">*</span>
             </label>
             <select
               value={selectedProg}
               onChange={(e) => handleProgChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl font-bold text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] dark:focus:border-[#60A5FA] transition-[border-color,box-shadow] duration-150"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] rounded-xl font-bold text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208] dark:focus:border-[#FFEF93] transition-[border-color,box-shadow] duration-150"
             >
               <option value="">-- Select Programme --</option>
               {programmes.map((p) => (
@@ -716,14 +716,14 @@ export const DashboardPage: React.FC = () => {
 
           {/* Batch */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1.5">
               2. Batch <span className="text-[#DC2626] dark:text-[#F87171]">*</span>
             </label>
             <select
               value={selectedBatch}
               onChange={(e) => handleBatchChange(e.target.value)}
               disabled={!selectedProg}
-              className="w-full px-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl font-bold text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] dark:focus:border-[#60A5FA] transition-[border-color,box-shadow] duration-150 disabled:opacity-40"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] rounded-xl font-bold text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208] dark:focus:border-[#FFEF93] transition-[border-color,box-shadow] duration-150 disabled:opacity-40"
             >
               <option value="">-- Select Batch --</option>
               {batches.map((b) => (
@@ -736,14 +736,14 @@ export const DashboardPage: React.FC = () => {
 
           {/* Section */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1.5">
               3. Section <span className="text-[#DC2626] dark:text-[#F87171]">*</span>
             </label>
             <select
               value={selectedSec}
               onChange={(e) => setSelectedSec(e.target.value)}
               disabled={!selectedBatch}
-              className="w-full px-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl font-bold text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] dark:focus:border-[#60A5FA] transition-[border-color,box-shadow] duration-150 disabled:opacity-40"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] rounded-xl font-bold text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208] dark:focus:border-[#FFEF93] transition-[border-color,box-shadow] duration-150 disabled:opacity-40"
             >
               <option value="">-- Select Section --</option>
               {sections.map((s) => {
@@ -759,7 +759,7 @@ export const DashboardPage: React.FC = () => {
 
           {/* Date Picker */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1.5">
               4. Attendance Date <span className="text-[#DC2626] dark:text-[#F87171]">*</span>
             </label>
             <input
@@ -768,7 +768,7 @@ export const DashboardPage: React.FC = () => {
               max={todayStr}
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D] rounded-xl font-bold text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] dark:focus:border-[#60A5FA] transition-[border-color,box-shadow] duration-150"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518] rounded-xl font-bold text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208] dark:focus:border-[#FFEF93] transition-[border-color,box-shadow] duration-150"
             />
           </div>
         </div>
@@ -822,29 +822,29 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left (2/3): Timetable Hour Cards */}
         <motion.div variants={dashboardItemVariants} className="lg:col-span-2 space-y-4">
-          <div className="p-5 sm:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs space-y-4">
+          <div className="p-5 sm:p-6 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#172033] dark:text-[#F8FAFC]">
+                <h3 className="text-base font-extrabold text-[#100001] dark:text-[#FFF7F5]">
                   Timetable Hour Schedule
                 </h3>
-                <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-0.5">
+                <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mt-0.5">
                   Tap any hour card to launch the Attendance Marking Sheet
                 </p>
               </div>
-              <span className="text-[11px] font-bold text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#60A5FA]/15 px-2.5 py-1 rounded-full border border-[#2563EB]/25 dark:border-[#60A5FA]/35">
+              <span className="text-[11px] font-bold text-[#DC0208] dark:text-[#FFEF93] bg-[#DC0208]/10 dark:bg-[#FFEF93]/15 px-2.5 py-1 rounded-full border border-[#DC0208]/25 dark:border-[#FFEF93]/35">
                 {hoursList.length || 6} Hourly Slots
               </span>
             </div>
 
             {/* Missing dropdown selection empty state ("No Records Found") */}
             {!isAllDropdownsSelected ? (
-              <div className="p-8 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-dashed border-[#E2E8F0] dark:border-[#29384D] text-center space-y-2">
-                <Users className="w-8 h-8 text-[#2563EB]/40 dark:text-[#60A5FA]/40 mx-auto" />
-                <h4 className="font-extrabold text-sm text-[#172033] dark:text-white">
+              <div className="p-8 rounded-2xl bg-[#FAF7F5] dark:bg-[#160405] border border-dashed border-[#E8DFDF] dark:border-[#3D1518] text-center space-y-2">
+                <Users className="w-8 h-8 text-[#DC0208]/40 dark:text-[#FFEF93]/40 mx-auto" />
+                <h4 className="font-extrabold text-sm text-[#100001] dark:text-white">
                   No Records Found
                 </h4>
-                <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] max-w-md mx-auto">
+                <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] max-w-md mx-auto">
                   Please select Programme, Batch, Section, and Date from the filter bar above to load hourly attendance.
                 </p>
               </div>
@@ -878,7 +878,7 @@ export const DashboardPage: React.FC = () => {
                   Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
-                      className="h-28 rounded-2xl bg-[#E2E8F0]/60 dark:bg-[#1D2D43]/60 animate-pulse"
+                      className="h-28 rounded-2xl bg-[#E8DFDF]/60 dark:bg-[#270B0E]/60 animate-pulse"
                     />
                   ))
                 ) : hoursList.length === 0 ? (
@@ -889,23 +889,23 @@ export const DashboardPage: React.FC = () => {
                       whileHover={{ scale: 1.015, y: -2 }}
                       whileTap={{ scale: 0.985 }}
                       onClick={() => setActiveHour(hourNum)}
-                      className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111827] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-all cursor-pointer group hover:shadow-md"
+                      className="p-4 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] hover:border-[#DC0208] dark:hover:border-[#FFEF93] transition-all cursor-pointer group hover:shadow-md"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] dark:from-[#60A5FA] dark:to-[#3B82F6] text-white dark:text-[#080F1D] flex items-center justify-center font-extrabold text-xs">
+                          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#DC0208] to-[#B80207] dark:from-[#FFEF93] dark:to-[#DC0208] text-white dark:text-[#100001] flex items-center justify-center font-extrabold text-xs">
                             H{hourNum}
                           </span>
-                          <span className="font-bold text-xs text-[#172033] dark:text-[#F8FAFC]">
+                          <span className="font-bold text-xs text-[#100001] dark:text-[#FFF7F5]">
                             Hour {hourNum}
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2563EB]/10 dark:bg-[#60A5FA]/15 text-[#2563EB] dark:text-[#60A5FA]">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#DC0208]/10 dark:bg-[#FFEF93]/15 text-[#DC0208] dark:text-[#FFEF93]">
                           {hourNum <= 3 ? 'FN' : 'AN'}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] dark:text-[#A7B4C8] mb-2.5">
-                        <Clock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#6B5557] dark:text-[#D4B4B6] mb-2.5">
+                        <Clock className="w-3.5 h-3.5 text-[#B80207] dark:text-[#DC0208]" />
                         <span>
                           {hourNum === 1
                             ? '09:00 - 10:00'
@@ -920,9 +920,9 @@ export const DashboardPage: React.FC = () => {
                             : '15:00 - 16:00'}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E8DFDF] dark:border-[#3D1518]">
                         <StatusBadge status="PENDING" label="Tap to Mark" size="sm" />
-                        <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-x-0.5 transition-transform">
+                        <span className="text-xs font-bold text-[#DC0208] dark:text-[#FFEF93] group-hover:translate-x-0.5 transition-transform">
                           Attendance &rarr;
                         </span>
                       </div>
@@ -937,32 +937,32 @@ export const DashboardPage: React.FC = () => {
                       onClick={() => setActiveHour(hour.hourNumber)}
                       className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer group hover:shadow-md ${
                         hour.isMarked
-                          ? 'bg-[#F5F7FB] dark:bg-[#111827] border-[#E2E8F0] dark:border-[#29384D] hover:border-[#2563EB] dark:hover:border-[#60A5FA]'
-                          : 'bg-white dark:bg-[#172338] border-[#E2E8F0] dark:border-[#29384D] hover:border-[#1D4ED8] dark:hover:border-[#3B82F6]'
+                          ? 'bg-[#FAF7F5] dark:bg-[#160405] border-[#E8DFDF] dark:border-[#3D1518] hover:border-[#DC0208] dark:hover:border-[#FFEF93]'
+                          : 'bg-white dark:bg-[#1D0709] border-[#E8DFDF] dark:border-[#3D1518] hover:border-[#B80207] dark:hover:border-[#DC0208]'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] dark:from-[#60A5FA] dark:to-[#3B82F6] text-white dark:text-[#080F1D] flex items-center justify-center font-extrabold text-xs">
+                          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#DC0208] to-[#B80207] dark:from-[#FFEF93] dark:to-[#DC0208] text-white dark:text-[#100001] flex items-center justify-center font-extrabold text-xs">
                             H{hour.hourNumber}
                           </span>
-                          <span className="font-bold text-xs text-[#172033] dark:text-[#F8FAFC]">
+                          <span className="font-bold text-xs text-[#100001] dark:text-[#FFF7F5]">
                             {hour.name}
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2563EB]/10 dark:bg-[#60A5FA]/15 text-[#2563EB] dark:text-[#60A5FA]">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#DC0208]/10 dark:bg-[#FFEF93]/15 text-[#DC0208] dark:text-[#FFEF93]">
                           {hour.sessionType}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] dark:text-[#A7B4C8] mb-2.5">
-                        <Clock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#6B5557] dark:text-[#D4B4B6] mb-2.5">
+                        <Clock className="w-3.5 h-3.5 text-[#B80207] dark:text-[#DC0208]" />
                         <span className="tnum font-medium">
                           {hour.startTime} – {hour.endTime}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E8DFDF] dark:border-[#3D1518]">
                         {hour.isMarked ? (
                           <div className="flex items-center gap-1.5 text-xs font-bold text-[#059669] dark:text-[#34D399]">
                             <CheckCircle2 className="w-4 h-4" />
@@ -973,7 +973,7 @@ export const DashboardPage: React.FC = () => {
                         ) : (
                           <StatusBadge status="PENDING" label="Pending" size="sm" />
                         )}
-                        <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                        <span className="text-xs font-bold text-[#DC0208] dark:text-[#FFEF93] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
                           Attendance &rarr;
                         </span>
                       </div>
@@ -985,25 +985,25 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 7-Day Weekly Attendance Area Chart */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs">
+          <div className="p-5 sm:p-6 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-extrabold text-[#172033] dark:text-[#F8FAFC]">
+                <h3 className="text-sm font-extrabold text-[#100001] dark:text-[#FFF7F5]">
                   Attendance Trajectory
                 </h3>
-                <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mt-0.5">
+                <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mt-0.5">
                   Percentage rate across active lecture sessions
                 </p>
               </div>
               {weeklyAvgRate !== null && (
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#1D4ED8]/10 dark:bg-[#3B82F6]/15 text-[#1D4ED8] dark:text-[#3B82F6] border border-[#1D4ED8]/25 dark:border-[#3B82F6]/30 tnum">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#B80207]/10 dark:bg-[#DC0208]/15 text-[#B80207] dark:text-[#DC0208] border border-[#B80207]/25 dark:border-[#DC0208]/30 tnum">
                   Avg: {weeklyAvgRate}%
                 </span>
               )}
             </div>
 
             {weeklyTrendData.length === 0 ? (
-              <div className="h-56 flex items-center justify-center text-xs text-[#64748B] dark:text-[#A7B4C8] border border-dashed border-[#E2E8F0] dark:border-[#29384D] rounded-xl">
+              <div className="h-56 flex items-center justify-center text-xs text-[#6B5557] dark:text-[#D4B4B6] border border-dashed border-[#E8DFDF] dark:border-[#3D1518] rounded-xl">
                 No marked attendance trajectory data available yet.
               </div>
             ) : (
@@ -1012,21 +1012,21 @@ export const DashboardPage: React.FC = () => {
                   <AreaChart data={weeklyTrendData}>
                     <defs>
                       <linearGradient id="attendanceGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2563EB" stopOpacity={0.32} />
-                        <stop offset="95%" stopColor="#2563EB" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#DC0208" stopOpacity={0.32} />
+                        <stop offset="95%" stopColor="#DC0208" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#29384D" opacity={0.22} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#3D1518" opacity={0.22} />
                     <XAxis
                       dataKey="day"
-                      stroke="#64748B"
+                      stroke="#6B5557"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      stroke="#64748B"
+                      stroke="#6B5557"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
@@ -1035,16 +1035,16 @@ export const DashboardPage: React.FC = () => {
                     <Tooltip
                       contentStyle={{
                         backgroundColor: '#0F172A',
-                        borderColor: '#29384D',
+                        borderColor: '#3D1518',
                         borderRadius: '12px',
-                        color: '#F8FAFC',
+                        color: '#FFF7F5',
                         fontSize: '12px',
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="attendance"
-                      stroke="#2563EB"
+                      stroke="#DC0208"
                       strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#attendanceGradient)"
@@ -1062,28 +1062,28 @@ export const DashboardPage: React.FC = () => {
         {/* Right (1/3): Programme Breakdown & Quick Actions */}
         <motion.div variants={dashboardItemVariants} className="space-y-6">
           {/* Programme Comparison BarChart */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs">
-            <h3 className="text-sm font-extrabold text-[#172033] dark:text-[#F8FAFC] mb-1">
+          <div className="p-5 sm:p-6 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs">
+            <h3 className="text-sm font-extrabold text-[#100001] dark:text-[#FFF7F5] mb-1">
               Department & Programme Benchmarks
             </h3>
-            <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mb-4">
+            <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mb-4">
               Attendance rate across active sections
             </p>
 
             {programmeComparisonData.length === 0 ? (
-              <div className="h-44 flex items-center justify-center text-xs text-[#64748B] dark:text-[#A7B4C8] border border-dashed border-[#E2E8F0] dark:border-[#29384D] rounded-xl">
+              <div className="h-44 flex items-center justify-center text-xs text-[#6B5557] dark:text-[#D4B4B6] border border-dashed border-[#E8DFDF] dark:border-[#3D1518] rounded-xl">
                 No programme benchmark data yet.
               </div>
             ) : (
               <div className="h-44 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={programmeComparisonData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#29384D" opacity={0.18} />
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#3D1518" opacity={0.18} />
                     <XAxis type="number" domain={[0, 100]} hide />
                     <YAxis
                       type="category"
                       dataKey="name"
-                      stroke="#64748B"
+                      stroke="#6B5557"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
@@ -1091,16 +1091,16 @@ export const DashboardPage: React.FC = () => {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#172338',
-                        borderColor: '#29384D',
+                        backgroundColor: '#1D0709',
+                        borderColor: '#3D1518',
                         borderRadius: '12px',
-                        color: '#F8FAFC',
+                        color: '#FFF7F5',
                         fontSize: '12px',
                       }}
                     />
                     <Bar
                       dataKey="rate"
-                      fill="#2563EB"
+                      fill="#DC0208"
                       radius={[0, 6, 6, 0]}
                       isAnimationActive={true}
                       animationDuration={850}
@@ -1113,53 +1113,53 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Quick Action Shortcuts */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] shadow-xs">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-3">
+          <div className="p-5 sm:p-6 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] shadow-xs">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-3">
               Operational Shortcuts
             </h3>
             <div className="space-y-2 text-xs">
               <Link
                 to="/leaves/mlod"
-                className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111827] hover:bg-[#2563EB]/5 dark:hover:bg-[#1D2D43] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-all flex items-center justify-between text-[#172033] dark:text-[#F8FAFC] font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] hover:bg-[#DC0208]/5 dark:hover:bg-[#270B0E] hover:border-[#DC0208] dark:hover:border-[#FFEF93] transition-all flex items-center justify-between text-[#100001] dark:text-[#FFF7F5] font-bold"
               >
                 <div className="flex items-center gap-2.5">
-                  <Clock className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+                  <Clock className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
                   <span>Submit ML / OD Application</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#6B5557]" />
               </Link>
 
               <Link
                 to="/reports/daily"
-                className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111827] hover:bg-[#2563EB]/5 dark:hover:bg-[#1D2D43] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-all flex items-center justify-between text-[#172033] dark:text-[#F8FAFC] font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] hover:bg-[#DC0208]/5 dark:hover:bg-[#270B0E] hover:border-[#DC0208] dark:hover:border-[#FFEF93] transition-all flex items-center justify-between text-[#100001] dark:text-[#FFF7F5] font-bold"
               >
                 <div className="flex items-center gap-2.5">
-                  <FileBarChart className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+                  <FileBarChart className="w-4 h-4 text-[#DC0208] dark:text-[#FFEF93]" />
                   <span>Daily PDF & Excel Reports</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#6B5557]" />
               </Link>
 
               <Link
                 to="/students/registration"
-                className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111827] hover:bg-[#2563EB]/5 dark:hover:bg-[#1D2D43] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-all flex items-center justify-between text-[#172033] dark:text-[#F8FAFC] font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] hover:bg-[#DC0208]/5 dark:hover:bg-[#270B0E] hover:border-[#DC0208] dark:hover:border-[#FFEF93] transition-all flex items-center justify-between text-[#100001] dark:text-[#FFF7F5] font-bold"
               >
                 <div className="flex items-center gap-2.5">
                   <Users className="w-4 h-4 text-[#059669] dark:text-[#34D399]" />
                   <span>Student Directory & Onboarding</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-[#64748B]" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#6B5557]" />
               </Link>
             </div>
           </div>
 
           {/* Institutional Compliance Notice */}
-          <div className="p-5 rounded-2xl border border-[#2563EB]/25 dark:border-[#60A5FA]/30 bg-[#2563EB]/5 dark:bg-[#172338] text-xs space-y-2">
-            <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#60A5FA] font-bold">
+          <div className="p-5 rounded-2xl border border-[#DC0208]/25 dark:border-[#FFEF93]/30 bg-[#DC0208]/5 dark:bg-[#1D0709] text-xs space-y-2">
+            <div className="flex items-center gap-2 text-[#DC0208] dark:text-[#FFEF93] font-bold">
               <ShieldAlert className="w-4 h-4" />
               <span>Proforma Attendance Rules</span>
             </div>
-            <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] leading-relaxed">
+            <p className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6] leading-relaxed">
               Students with attendance ≥ 75% are eligible for Proforma A. Attendance modifications
               trigger permanent audit entries logged with timestamp and faculty credentials.
             </p>
@@ -1170,25 +1170,25 @@ export const DashboardPage: React.FC = () => {
       {/* 5. Attendance Marking Sheet Drawer */}
       <AnimatePresence>
         {activeHour !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-end bg-[#172033]/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-end bg-[#100001]/60 backdrop-blur-xs">
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-              className="w-full max-w-2xl h-full bg-white dark:bg-[#172338] shadow-2xl flex flex-col overflow-hidden text-left"
+              className="w-full max-w-2xl h-full bg-white dark:bg-[#1D0709] shadow-2xl flex flex-col overflow-hidden text-left"
             >
               {/* Drawer Header */}
-              <div className="p-5 border-b border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-between shrink-0">
+              <div className="p-5 border-b border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center font-extrabold text-sm shadow-xs">
+                  <div className="w-10 h-10 rounded-2xl bg-[#DC0208] text-white flex items-center justify-center font-extrabold text-sm shadow-xs">
                     H{activeHour}
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#172033] dark:text-white">
+                    <h3 className="text-sm font-extrabold text-[#100001] dark:text-white">
                       Hour {activeHour} Attendance Sheet
                     </h3>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] font-medium">
+                    <p className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6] font-medium">
                       {selectedDate} • Day Order {hoursStatusData?.dayOrder || 1}
                     </p>
                   </div>
@@ -1199,8 +1199,8 @@ export const DashboardPage: React.FC = () => {
                     onClick={() => setShowHistory(!showHistory)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 border cursor-pointer ${
                       showHistory
-                        ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                        : 'bg-white dark:bg-[#172338] text-[#64748B] dark:text-[#A7B4C8] border-[#E2E8F0] dark:border-[#29384D]'
+                        ? 'bg-[#DC0208] text-white border-[#DC0208]'
+                        : 'bg-white dark:bg-[#1D0709] text-[#6B5557] dark:text-[#D4B4B6] border-[#E8DFDF] dark:border-[#3D1518]'
                     }`}
                   >
                     <History className="w-3.5 h-3.5" />
@@ -1208,7 +1208,7 @@ export const DashboardPage: React.FC = () => {
                   </button>
                   <button
                     onClick={() => setActiveHour(null)}
-                    className="p-1.5 text-[#64748B] hover:text-[#172033] dark:hover:text-white rounded-xl hover:bg-[#E2E8F0]/50 cursor-pointer"
+                    className="p-1.5 text-[#6B5557] hover:text-[#100001] dark:hover:text-white rounded-xl hover:bg-[#E8DFDF]/50 cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -1218,7 +1218,7 @@ export const DashboardPage: React.FC = () => {
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-5 space-y-4">
                 {/* Batch Actions & Counters */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#111C2E] border border-[#E2E8F0] dark:border-[#29384D]">
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF7F5] dark:bg-[#160405] border border-[#E8DFDF] dark:border-[#3D1518]">
                   <div className="flex items-center gap-2.5 text-xs">
                     <span className="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 tnum">
                       Present: {Object.values(attendanceMap).filter((s) => s === 'PRESENT').length}
@@ -1232,14 +1232,14 @@ export const DashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => markAll('PRESENT')}
-                      className="px-2.5 py-1 bg-white dark:bg-[#172338] hover:bg-emerald-50 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 bg-white dark:bg-[#1D0709] hover:bg-emerald-50 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 rounded-lg text-xs font-bold transition-colors cursor-pointer"
                     >
                       All Present
                     </button>
                     <button
                       type="button"
                       onClick={() => markAll('ABSENT')}
-                      className="px-2.5 py-1 bg-white dark:bg-[#172338] hover:bg-red-50 dark:hover:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-[#DC2626] dark:text-[#F87171] rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 bg-white dark:bg-[#1D0709] hover:bg-red-50 dark:hover:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-[#DC2626] dark:text-[#F87171] rounded-lg text-xs font-bold transition-colors cursor-pointer"
                     >
                       All Absent
                     </button>
@@ -1248,42 +1248,42 @@ export const DashboardPage: React.FC = () => {
 
                 {/* Audit History Panel */}
                 {showHistory && (
-                  <div className="p-4 rounded-2xl bg-[#1D4ED8]/5 dark:bg-[#1D4ED8]/20 border border-[#1D4ED8]/20 space-y-2">
-                    <div className="text-xs font-bold text-[#1D4ED8] dark:text-[#9fb4d4] uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#B80207]/5 dark:bg-[#B80207]/20 border border-[#B80207]/20 space-y-2">
+                    <div className="text-xs font-bold text-[#B80207] dark:text-[#9fb4d4] uppercase tracking-wider flex items-center gap-1.5">
                       <History className="w-3.5 h-3.5" />
                       <span>Hour Modification History</span>
                     </div>
                     {sessionData?.audits && sessionData.audits.length > 0 ? (
-                      <div className="space-y-1.5 text-xs divide-y divide-[#E2E8F0] dark:divide-[#29384D]">
+                      <div className="space-y-1.5 text-xs divide-y divide-[#E8DFDF] dark:divide-[#3D1518]">
                         {sessionData.audits.map((a) => (
                           <div key={a.id} className="pt-1.5 flex items-center justify-between">
                             <div>
-                              <span className="font-bold text-[#172033] dark:text-white">
+                              <span className="font-bold text-[#100001] dark:text-white">
                                 {a.changedBy?.fullName || 'Faculty'}
                               </span>{' '}
                               changed{' '}
                               {a.studentName && (
-                                <span className="font-semibold text-[#172033] dark:text-white">
+                                <span className="font-semibold text-[#100001] dark:text-white">
                                   {a.studentName}{a.studentRegisterNo ? ` (${a.studentRegisterNo})` : ''}
                                 </span>
                               )}{' '}
                               status from{' '}
                               <span className="font-semibold">{a.previousStatus}</span> to{' '}
-                              <span className="font-bold text-[#2563EB] dark:text-[#60A5FA]">{a.newStatus}</span>
+                              <span className="font-bold text-[#DC0208] dark:text-[#FFEF93]">{a.newStatus}</span>
                               {a.reason && (
-                                <p className="text-[10px] text-[#64748B] mt-0.5">
+                                <p className="text-[10px] text-[#6B5557] mt-0.5">
                                   Reason: {a.reason}
                                 </p>
                               )}
                             </div>
-                            <span className="text-[10px] text-[#64748B] shrink-0 tnum">
+                            <span className="text-[10px] text-[#6B5557] shrink-0 tnum">
                               {new Date(a.changedAt).toLocaleTimeString()}
                             </span>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-[#64748B] dark:text-[#A7B4C8]">
+                      <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6]">
                         No prior modifications recorded for this hour session.
                       </p>
                     )}
@@ -1292,19 +1292,19 @@ export const DashboardPage: React.FC = () => {
 
                 {/* Quick Search Inside Drawer */}
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#64748B] dark:text-[#A7B4C8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#6B5557] dark:text-[#D4B4B6] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={drawerSearch}
                     onChange={(e) => setDrawerSearch(e.target.value)}
                     placeholder="Search student by name or Reg No..."
-                    className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white placeholder-[#64748B]/70 dark:placeholder-[#A7B4C8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+                    className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white placeholder-[#6B5557]/70 dark:placeholder-[#D4B4B6] focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208]"
                   />
                   {drawerSearch && (
                     <button
                       type="button"
                       onClick={() => setDrawerSearch('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#64748B] hover:text-[#172033] dark:text-[#A7B4C8] dark:hover:text-white"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#6B5557] hover:text-[#100001] dark:text-[#D4B4B6] dark:hover:text-white"
                     >
                       Clear
                     </button>
@@ -1312,19 +1312,19 @@ export const DashboardPage: React.FC = () => {
                 </div>
 
                 {/* Student Attendance List */}
-                <div className="border border-[#E2E8F0] dark:border-[#29384D] rounded-2xl overflow-hidden divide-y divide-[#f4eaec] dark:divide-[#2d1e26]">
+                <div className="border border-[#E8DFDF] dark:border-[#3D1518] rounded-2xl overflow-hidden divide-y divide-[#f4eaec] dark:divide-[#2d1e26]">
                   {isSessionLoading ? (
-                    <div className="p-8 text-center text-xs text-[#64748B] dark:text-[#A7B4C8] animate-pulse">
+                    <div className="p-8 text-center text-xs text-[#6B5557] dark:text-[#D4B4B6] animate-pulse">
                       Loading classroom roster...
                     </div>
                   ) : !sessionData?.students || sessionData.students.length === 0 ? (
-                    <div className="p-8 text-center text-xs text-[#64748B] dark:text-[#A7B4C8] space-y-3">
-                      <Users className="w-10 h-10 text-[#2563EB]/30 dark:text-[#60A5FA]/30 mx-auto" />
+                    <div className="p-8 text-center text-xs text-[#6B5557] dark:text-[#D4B4B6] space-y-3">
+                      <Users className="w-10 h-10 text-[#DC0208]/30 dark:text-[#FFEF93]/30 mx-auto" />
                       <div>
-                        <p className="font-extrabold text-sm text-[#172033] dark:text-white">
+                        <p className="font-extrabold text-sm text-[#100001] dark:text-white">
                           No Records Found — No Students Enrolled in this Section
                         </p>
-                        <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] max-w-xs mx-auto mt-1">
+                        <p className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6] max-w-xs mx-auto mt-1">
                           This batch/section currently has 0 registered students. Switch to an active section with students to mark attendance.
                         </p>
                       </div>
@@ -1338,7 +1338,7 @@ export const DashboardPage: React.FC = () => {
                               setSelectedSec('');
                             }
                           }}
-                          className="px-4 py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-[#1D4ED8] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                          className="px-4 py-2 bg-[#DC0208] text-white rounded-xl text-xs font-bold hover:bg-[#B80207] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-[#FF69B4]" />
                           <span>Switch to 2024–2027 (Active Section)</span>
@@ -1346,15 +1346,15 @@ export const DashboardPage: React.FC = () => {
                       )}
                     </div>
                   ) : drawerStudents.length === 0 ? (
-                    <div className="p-8 text-center text-xs text-[#64748B] dark:text-[#A7B4C8] space-y-2">
-                      <p className="font-bold text-[#172033] dark:text-white">
+                    <div className="p-8 text-center text-xs text-[#6B5557] dark:text-[#D4B4B6] space-y-2">
+                      <p className="font-bold text-[#100001] dark:text-white">
                         No students found matching your search{drawerSearch ? `: "${drawerSearch}"` : ''}
                       </p>
                       {drawerSearch && (
                         <button
                           type="button"
                           onClick={() => setDrawerSearch('')}
-                          className="text-xs text-[#2563EB] dark:text-[#60A5FA] underline font-semibold cursor-pointer"
+                          className="text-xs text-[#DC0208] dark:text-[#FFEF93] underline font-semibold cursor-pointer"
                         >
                           Clear search filter
                         </button>
@@ -1368,11 +1368,11 @@ export const DashboardPage: React.FC = () => {
                       return (
                         <div
                           key={st.id}
-                          className="p-3 sm:p-3.5 flex items-center justify-between gap-3 hover:bg-[#F5F7FB]/60 dark:hover:bg-[#1D2D43]/50 transition-colors"
+                          className="p-3 sm:p-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF7F5]/60 dark:hover:bg-[#270B0E]/50 transition-colors"
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-extrabold text-xs text-[#172033] dark:text-white truncate">
+                              <span className="font-extrabold text-xs text-[#100001] dark:text-white truncate">
                                 {st.fullName}
                               </span>
                               {st.hasMLOD && (
@@ -1386,7 +1386,7 @@ export const DashboardPage: React.FC = () => {
                                 </span>
                               )}
                             </div>
-                            <span className="text-[11px] font-mono text-[#64748B] dark:text-[#A7B4C8]">
+                            <span className="text-[11px] font-mono text-[#6B5557] dark:text-[#D4B4B6]">
                               {st.registerNo}
                             </span>
                           </div>
@@ -1413,7 +1413,7 @@ export const DashboardPage: React.FC = () => {
 
                 {/* Audit Reason Input */}
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A7B4C8] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B5557] dark:text-[#D4B4B6] mb-1">
                     Modification Reason / Remarks (Optional)
                   </label>
                   <input
@@ -1421,17 +1421,17 @@ export const DashboardPage: React.FC = () => {
                     value={modifyReason}
                     onChange={(e) => setModifyReason(e.target.value)}
                     placeholder="e.g. Student reported late with authorized permission slip"
-                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC0208]/20 focus:border-[#DC0208]"
                   />
                 </div>
               </div>
 
               {/* Drawer Footer Actions */}
-              <div className="p-4 border-t border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-between shrink-0">
+              <div className="p-4 border-t border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-between shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveHour(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#64748B] hover:text-[#172033] dark:hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6B5557] hover:text-[#100001] dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1440,7 +1440,7 @@ export const DashboardPage: React.FC = () => {
                   type="button"
                   disabled={saveMutation.isPending}
                   onClick={() => saveMutation.mutate()}
-                  className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm transition-[background-color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.985] disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#DC0208] hover:bg-[#B80207] text-white text-xs font-bold shadow-sm transition-[background-color,transform] duration-150 hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.985] disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   {saveMutation.isPending ? (
                     <>

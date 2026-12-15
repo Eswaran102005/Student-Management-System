@@ -40,7 +40,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.12 }}
             role="tooltip"
-            className={`absolute z-50 px-2.5 py-1 text-[11px] font-bold text-white bg-[#172033] dark:bg-[#1E2E4A] border border-white/10 rounded-lg shadow-xl whitespace-nowrap pointer-events-none ${positionClasses}`}
+            className={`absolute z-50 px-2.5 py-1 text-[11px] font-bold text-white bg-[#100001] dark:bg-[#270B0E] border border-white/10 rounded-lg shadow-xl whitespace-nowrap pointer-events-none ${positionClasses}`}
           >
             {content}
           </motion.div>

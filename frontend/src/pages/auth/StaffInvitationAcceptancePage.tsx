@@ -200,10 +200,10 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
 
   if (isValidating) {
     return (
-      <div className="min-h-screen bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-center p-4">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">
+          <div className="w-12 h-12 border-4 border-[#DC0208] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-xs font-bold text-[#DC0208] dark:text-[#FFEF93] uppercase tracking-wider">
             Validating Institutional Invitation...
           </p>
         </div>
@@ -213,16 +213,16 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
 
   if (validationError) {
     return (
-      <div className="min-h-screen bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-center p-4 sm:p-6 text-center">
-        <div className="max-w-md w-full bg-white dark:bg-[#172338] p-8 rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-2xl">
+      <div className="min-h-screen bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-center p-4 sm:p-6 text-center">
+        <div className="max-w-md w-full bg-white dark:bg-[#1D0709] p-8 rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-2xl">
           <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-lg font-bold text-[#172033] dark:text-white mb-2">Invalid or Expired Invitation</h2>
-          <p className="text-xs text-[#64748B] dark:text-[#d1c2c9] leading-relaxed mb-6">{validationError}</p>
+          <h2 className="text-lg font-bold text-[#100001] dark:text-white mb-2">Invalid or Expired Invitation</h2>
+          <p className="text-xs text-[#6B5557] dark:text-[#d1c2c9] leading-relaxed mb-6">{validationError}</p>
           <Link
             to="/login"
-            className="inline-block bg-[#2563EB] text-white px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#1D4ED8] transition-colors"
+            className="inline-block bg-[#DC0208] text-white px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#B80207] transition-colors"
           >
             Return to Login
           </Link>
@@ -232,37 +232,37 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
+    <div className="min-h-screen bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
       <div className="w-full max-w-xl relative z-10">
-        <div className="p-6 sm:p-10 shadow-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] rounded-3xl relative overflow-hidden text-left">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#881144] to-[#60A5FA]" />
+        <div className="p-6 sm:p-10 shadow-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] rounded-3xl relative overflow-hidden text-left">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#DC0208] via-[#881144] to-[#FFEF93]" />
 
           {/* Header */}
           <div className="text-center mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-[#EFF6FF] dark:ring-[#1E2E4A]">
-              <Shield className="w-6 h-6 text-[#DBEAFE]" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#DC0208] to-[#881144] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-[#FFF5F5] dark:ring-[#270B0E]">
+              <Shield className="w-6 h-6 text-[#FFE3E3]" />
             </div>
-            <h1 className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC]">
+            <h1 className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5]">
               Staff & Faculty Account Activation
             </h1>
-            <p className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wider uppercase mt-1">
+            <p className="text-xs font-bold text-[#DC0208] dark:text-[#FFEF93] tracking-wider uppercase mt-1">
               Authorized Institutional Onboarding
             </p>
           </div>
 
           {/* Invitation Details Banner */}
           {invitation && step < 4 && (
-            <div className="mb-6 p-3.5 bg-[#FFF0F3] dark:bg-[#1E2E4A]/30 rounded-2xl border border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between text-xs">
+            <div className="mb-6 p-3.5 bg-[#FFF0F3] dark:bg-[#270B0E]/30 rounded-2xl border border-[#E8DFDF] dark:border-[#3D1518] flex items-center justify-between text-xs">
               <div>
-                <span className="text-[10px] text-[#64748B] uppercase font-bold block">Assigned Role</span>
-                <span className="font-extrabold text-[#2563EB] dark:text-[#60A5FA] text-sm">{invitation.roleName}</span>
+                <span className="text-[10px] text-[#6B5557] uppercase font-bold block">Assigned Role</span>
+                <span className="font-extrabold text-[#DC0208] dark:text-[#FFEF93] text-sm">{invitation.roleName}</span>
                 {invitation.department && (
-                  <span className="text-[11px] text-[#64748B] dark:text-[#A7B4C8] block mt-0.5">{invitation.department}</span>
+                  <span className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6] block mt-0.5">{invitation.department}</span>
                 )}
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-[#64748B] uppercase font-bold block">Official Email</span>
-                <span className="font-mono font-bold text-[#172033] dark:text-white">{invitation.maskedEmail}</span>
+                <span className="text-[10px] text-[#6B5557] uppercase font-bold block">Official Email</span>
+                <span className="font-mono font-bold text-[#100001] dark:text-white">{invitation.maskedEmail}</span>
               </div>
             </div>
           )}
@@ -277,7 +277,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
           {/* STEP 1: Email OTP */}
           {step === 1 && (
             <div className="space-y-4">
-              <p className="text-xs text-[#64748B] dark:text-[#d1c2c9] leading-relaxed">
+              <p className="text-xs text-[#6B5557] dark:text-[#d1c2c9] leading-relaxed">
                 To confirm account ownership, please verify your official email address: <strong>{invitation?.maskedEmail}</strong>.
               </p>
 
@@ -286,7 +286,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                   type="button"
                   onClick={handleSendOtp}
                   disabled={isLoading}
-                  className="w-full font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all text-xs sm:text-sm cursor-pointer disabled:opacity-50"
+                  className="w-full font-bold shadow-lg bg-[#DC0208] hover:bg-[#B80207] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all text-xs sm:text-sm cursor-pointer disabled:opacity-50"
                 >
                   <Mail className="w-4 h-4" />
                   <span>{isLoading ? 'Sending Code...' : 'Send 6-Digit Verification Code'}</span>
@@ -294,7 +294,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
               ) : (
                 <form onSubmit={handleVerifyOtp} className="space-y-4">
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5 text-center">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1.5 text-center">
                       Enter 6-Digit Code Sent to Email
                     </label>
                     <OtpInput
@@ -312,7 +312,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isLoading || otp.length !== 6}
-                    className="w-full font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                    className="w-full font-bold shadow-lg bg-[#DC0208] hover:bg-[#B80207] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
                   >
                     <span>{isLoading ? 'Verifying...' : 'Verify Email & Setup Profile'}</span>
                     <ShieldCheck className="w-4 h-4" />
@@ -323,7 +323,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                       type="button"
                       disabled={cooldown > 0 || isLoading}
                       onClick={handleSendOtp}
-                      className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline disabled:opacity-50"
+                      className="text-xs font-bold text-[#DC0208] dark:text-[#FFEF93] hover:underline disabled:opacity-50"
                     >
                       {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend Code'}
                     </button>
@@ -338,7 +338,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
             <form onSubmit={handleProceedToMfa} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -347,12 +347,12 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Prof. / Dr. / Name"
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Contact Mobile Number *
                   </label>
                   <input
@@ -361,14 +361,14 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                     onChange={(e) => setContactNo(e.target.value)}
                     placeholder="10-digit mobile"
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Designation
                   </label>
                   <input
@@ -376,12 +376,12 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
                     placeholder="e.g. Associate Professor"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Employee ID
                   </label>
                   <input
@@ -389,15 +389,15 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                     value={employeeId}
                     onChange={(e) => setEmployeeId(e.target.value)}
                     placeholder="e.g. FAC-2026-012"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                   />
                 </div>
               </div>
 
               {/* Password */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E2E8F0] dark:border-[#29384D]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#E8DFDF] dark:border-[#3D1518]">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Create Password *
                   </label>
                   <div className="relative">
@@ -407,12 +407,12 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min 8 chars (1 uppercase, 1 number)"
                       required
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B5557]"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -420,7 +420,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1">
                     Confirm Password *
                   </label>
                   <input
@@ -429,7 +429,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
                     required
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#172033] dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#100001] dark:text-white focus:outline-none focus:border-[#DC0208]"
                   />
                 </div>
               </div>
@@ -437,7 +437,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full mt-4 font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                className="w-full mt-4 font-bold shadow-lg bg-[#DC0208] hover:bg-[#B80207] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
               >
                 <span>Continue to Mandatory MFA Enrollment</span>
                 <ArrowRight className="w-4 h-4" />
@@ -457,23 +457,23 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                   <img
                     src={qrCodeDataUrl}
                     alt="MFA QR Code"
-                    className="w-44 h-44 mx-auto rounded-xl border border-[#E2E8F0] dark:border-[#29384D] p-2 bg-white"
+                    className="w-44 h-44 mx-auto rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] p-2 bg-white"
                   />
                 </div>
               ) : (
-                <div className="p-4 bg-[#F5F7FB] dark:bg-[#111C2E] rounded-xl border border-[#E2E8F0] dark:border-[#29384D] text-center font-mono text-sm font-bold text-[#2563EB]">
+                <div className="p-4 bg-[#FAF7F5] dark:bg-[#160405] rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] text-center font-mono text-sm font-bold text-[#DC0208]">
                   Secret: {mfaSecret}
                 </div>
               )}
 
               {/* Secret key copy box */}
               {mfaSecret && (
-                <div className="flex items-center justify-between p-2.5 bg-[#F5F7FB] dark:bg-[#111C2E] rounded-xl border border-[#E2E8F0] dark:border-[#29384D] text-xs">
-                  <span className="font-mono text-[#64748B] truncate mr-2">{mfaSecret}</span>
+                <div className="flex items-center justify-between p-2.5 bg-[#FAF7F5] dark:bg-[#160405] rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] text-xs">
+                  <span className="font-mono text-[#6B5557] truncate mr-2">{mfaSecret}</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(mfaSecret)}
-                    className="text-[#2563EB] font-bold flex items-center gap-1 shrink-0 hover:underline cursor-pointer"
+                    className="text-[#DC0208] font-bold flex items-center gap-1 shrink-0 hover:underline cursor-pointer"
                   >
                     {copiedSecret ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedSecret ? 'Copied' : 'Copy'}</span>
@@ -482,7 +482,7 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#172033] dark:text-[#F8FAFC] mb-1.5 text-center">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#100001] dark:text-[#FFF7F5] mb-1.5 text-center">
                   Enter 6-Digit Authenticator Code to Verify
                 </label>
                 <input
@@ -493,14 +493,14 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                   placeholder="000000"
                   required
                   autoFocus
-                  className="w-full text-center py-3 text-2xl font-mono font-extrabold tracking-widest rounded-xl border border-[#E2E8F0] dark:border-[#29384D] bg-[#F5F7FB] dark:bg-[#111C2E] text-[#2563EB] dark:text-[#60A5FA] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full text-center py-3 text-2xl font-mono font-extrabold tracking-widest rounded-xl border border-[#E8DFDF] dark:border-[#3D1518] bg-[#FAF7F5] dark:bg-[#160405] text-[#DC0208] dark:text-[#FFEF93] focus:outline-none focus:border-[#DC0208]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading || mfaCode.length !== 6}
-                className="w-full font-bold shadow-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
+                className="w-full font-bold shadow-lg bg-[#DC0208] hover:bg-[#B80207] text-white flex items-center justify-center gap-2 py-3 rounded-xl transition-all disabled:opacity-50 text-xs sm:text-sm cursor-pointer"
               >
                 <span>{isLoading ? 'Activating Account...' : 'Verify MFA & Activate Account'}</span>
                 <CheckCircle2 className="w-4 h-4" />
@@ -515,18 +515,18 @@ export const StaffInvitationAcceptancePage: React.FC = () => {
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
-              <h2 className="text-xl font-extrabold text-[#172033] dark:text-white">
+              <h2 className="text-xl font-extrabold text-[#100001] dark:text-white">
                 Account Successfully Activated!
               </h2>
 
-              <p className="text-xs text-[#64748B] dark:text-[#d1c2c9] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-[#6B5557] dark:text-[#d1c2c9] max-w-md mx-auto leading-relaxed">
                 Welcome to EduAttend, <strong>{fullName}</strong>. Your account has been activated with role <strong>{invitation?.roleName}</strong> and Multi-Factor Authentication has been configured.
               </p>
 
               <div className="pt-4">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md hover:bg-[#1D4ED8] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#DC0208] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md hover:bg-[#B80207] transition-colors"
                 >
                   Proceed to Login
                 </Link>

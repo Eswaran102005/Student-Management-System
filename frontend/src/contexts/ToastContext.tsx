@@ -88,14 +88,14 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     success: <CheckCircle2 className="w-5 h-5 text-[#059669] dark:text-[#34D399] shrink-0" />,
     error: <XCircle className="w-5 h-5 text-[#DC2626] dark:text-[#F87171] shrink-0" />,
     warning: <AlertTriangle className="w-5 h-5 text-[#D97706] dark:text-[#FBBF24] shrink-0" />,
-    info: <Info className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />,
+    info: <Info className="w-5 h-5 text-[#DC0208] dark:text-[#FFEF93] shrink-0" />,
   };
 
   const borders = {
-    success: 'border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/95 dark:bg-[#172338]/95 shadow-emerald-500/5',
-    error: 'border-red-200 dark:border-red-800/50 bg-red-50/95 dark:bg-[#172338]/95 shadow-red-500/5',
-    warning: 'border-amber-200 dark:border-amber-800/50 bg-amber-50/95 dark:bg-[#172338]/95 shadow-amber-500/5',
-    info: 'border-[#BFDBFE] dark:border-[#29384D] bg-[#EFF6FF]/95 dark:bg-[#172338]/95 shadow-[#2563EB]/10',
+    success: 'border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/95 dark:bg-[#1D0709]/95 shadow-emerald-500/5',
+    error: 'border-red-200 dark:border-red-800/50 bg-red-50/95 dark:bg-[#1D0709]/95 shadow-red-500/5',
+    warning: 'border-amber-200 dark:border-amber-800/50 bg-amber-50/95 dark:bg-[#1D0709]/95 shadow-amber-500/5',
+    info: 'border-[#FFB8BA] dark:border-[#3D1518] bg-[#FFF5F5]/95 dark:bg-[#1D0709]/95 shadow-[#DC0208]/10',
   };
 
   return (
@@ -118,9 +118,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             >
               {icons[t.type]}
               <div className="flex-1 min-w-0 pr-1">
-                <p className="text-xs font-bold text-[#172033] dark:text-[#F8FAFC]">{t.title}</p>
+                <p className="text-xs font-bold text-[#100001] dark:text-[#FFF7F5]">{t.title}</p>
                 {t.message && (
-                  <p className="text-[11px] text-[#64748B] dark:text-[#c2b5bc] mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-[#6B5557] dark:text-[#c2b5bc] mt-0.5 leading-relaxed">
                     {t.message}
                   </p>
                 )}
@@ -128,7 +128,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               <button
                 type="button"
                 onClick={() => removeToast(t.id)}
-                className="text-[#64748B] hover:text-[#172033] dark:hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+                className="text-[#6B5557] hover:text-[#100001] dark:hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
                 aria-label="Close notification"
               >
                 <X className="w-3.5 h-3.5" />

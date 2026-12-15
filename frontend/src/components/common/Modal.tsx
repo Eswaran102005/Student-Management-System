@@ -57,7 +57,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.2, 0.8, 0.2, 1] }}
-            className="fixed inset-0 bg-[#0B1220]/70 dark:bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#100001]/70 dark:bg-black/80 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
@@ -65,20 +65,20 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative my-auto w-full ${maxWidthClasses} bg-white dark:bg-[#172338] rounded-2xl shadow-2xl border border-[#E2E8F0] dark:border-[#29384D] p-6 z-10 text-left`}
+            className={`relative my-auto w-full ${maxWidthClasses} bg-white dark:bg-[#1D0709] rounded-2xl shadow-2xl border border-[#E8DFDF] dark:border-[#3D1518] p-6 z-10 text-left`}
           >
             <div className="flex items-start justify-between mb-5">
               <div>
-                <h3 className="text-lg font-bold text-[#172033] dark:text-[#F8FAFC]">{title}</h3>
+                <h3 className="text-lg font-bold text-[#100001] dark:text-[#FFF7F5]">{title}</h3>
                 {description && (
-                  <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#A7B4C8] mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#6B5557] dark:text-[#D4B4B6] mt-1 leading-relaxed">
                     {description}
                   </p>
                 )}
               </div>
               <button
                 onClick={onClose}
-                className="text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] rounded-xl p-1.5 hover:bg-[#EFF6FF] dark:hover:bg-[#1D2D43] transition-colors cursor-pointer"
+                className="text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#DC0208] dark:hover:text-[#FFEF93] rounded-xl p-1.5 hover:bg-[#FFF5F5] dark:hover:bg-[#270B0E] transition-colors cursor-pointer"
                 title="Close dialog"
               >
                 <X className="w-5 h-5" />

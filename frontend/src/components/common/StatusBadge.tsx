@@ -114,9 +114,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
       label: 'Locked',
     },
     UNMARKED: {
-      bg: 'bg-[#F5F7FB] dark:bg-[#1a1216] border-[#E2E8F0] dark:border-[#29384D]',
-      text: 'text-[#64748B] dark:text-[#a899a1]',
-      dot: 'bg-[#64748B] ring-[#E2E8F0] dark:ring-[#29384D]',
+      bg: 'bg-[#FAF7F5] dark:bg-[#1a1216] border-[#E8DFDF] dark:border-[#3D1518]',
+      text: 'text-[#6B5557] dark:text-[#a899a1]',
+      dot: 'bg-[#6B5557] ring-[#E8DFDF] dark:ring-[#3D1518]',
       label: 'Unmarked',
     },
     SUCCESS: {

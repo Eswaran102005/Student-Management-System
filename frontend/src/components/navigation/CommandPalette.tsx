@@ -137,7 +137,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             animate="visible"
             exit="exit"
             onClick={onClose}
-            className="fixed inset-0 bg-[#172033]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#100001]/60 backdrop-blur-xs"
           />
 
           {/* Dialog */}
@@ -146,23 +146,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="w-full max-w-lg bg-white dark:bg-[#172338] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#29384D] shadow-2xl relative z-10 overflow-hidden text-left"
+            className="w-full max-w-lg bg-white dark:bg-[#1D0709] rounded-2xl sm:rounded-3xl border border-[#E8DFDF] dark:border-[#3D1518] shadow-2xl relative z-10 overflow-hidden text-left"
           >
             {/* Search Header */}
-            <div className="p-4 border-b border-[#E2E8F0] dark:border-[#29384D] flex items-center gap-3">
-              <Search className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
+            <div className="p-4 border-b border-[#E8DFDF] dark:border-[#3D1518] flex items-center gap-3">
+              <Search className="w-5 h-5 text-[#DC0208] dark:text-[#FFEF93] shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or module name..."
-                className="w-full text-sm font-medium bg-transparent text-[#172033] dark:text-white placeholder-[#64748B] dark:placeholder-[#7d6a75] focus:outline-none"
+                className="w-full text-sm font-medium bg-transparent text-[#100001] dark:text-white placeholder-[#6B5557] dark:placeholder-[#7d6a75] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="text-[#64748B] hover:text-[#172033] dark:hover:text-white p-1 rounded-lg"
+                className="text-[#6B5557] hover:text-[#100001] dark:hover:text-white p-1 rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -171,7 +171,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             {/* Command Results */}
             <div className="max-h-80 overflow-y-auto p-2 divide-y divide-[#f4eaec] dark:divide-[#2d1e26]">
               {filteredCommands.length === 0 ? (
-                <div className="p-8 text-center text-xs text-[#64748B] dark:text-[#A7B4C8]">
+                <div className="p-8 text-center text-xs text-[#6B5557] dark:text-[#D4B4B6]">
                   No matching module found.
                 </div>
               ) : (
@@ -190,8 +190,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`w-full p-2.5 rounded-xl flex items-center justify-between transition-colors text-left text-xs ${
                         isSelected
-                          ? 'bg-[#2563EB] text-white shadow-xs'
-                          : 'text-[#172033] dark:text-[#F8FAFC] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43]'
+                          ? 'bg-[#DC0208] text-white shadow-xs'
+                          : 'text-[#100001] dark:text-[#FFF7F5] hover:bg-[#FAF7F5] dark:hover:bg-[#270B0E]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -199,7 +199,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isSelected
                               ? 'bg-white/20 text-white'
-                              : 'bg-[#EFF6FF] dark:bg-[#1E2E4A] text-[#2563EB] dark:text-[#60A5FA]'
+                              : 'bg-[#FFF5F5] dark:bg-[#270B0E] text-[#DC0208] dark:text-[#FFEF93]'
                           }`}
                         >
                           <Icon className="w-4 h-4" />
@@ -208,7 +208,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                           <p className="font-bold truncate">{cmd.name}</p>
                           <p
                             className={`text-[10px] ${
-                              isSelected ? 'text-white/80' : 'text-[#64748B] dark:text-[#A7B4C8]'
+                              isSelected ? 'text-white/80' : 'text-[#6B5557] dark:text-[#D4B4B6]'
                             }`}
                           >
                             {cmd.category}
@@ -226,26 +226,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             </div>
 
             {/* Footer Navigation Hints */}
-            <div className="p-3 bg-[#F5F7FB] dark:bg-[#111C2E] border-t border-[#E2E8F0] dark:border-[#29384D] flex items-center justify-between text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
+            <div className="p-3 bg-[#FAF7F5] dark:bg-[#160405] border-t border-[#E8DFDF] dark:border-[#3D1518] flex items-center justify-between text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
               <div className="flex items-center gap-3">
                 <span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#1D2D43] border border-[#E2E8F0] dark:border-[#29384D] font-mono text-[10px]">
+                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#270B0E] border border-[#E8DFDF] dark:border-[#3D1518] font-mono text-[10px]">
                     ↑
                   </kbd>{' '}
-                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#1D2D43] border border-[#E2E8F0] dark:border-[#29384D] font-mono text-[10px]">
+                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#270B0E] border border-[#E8DFDF] dark:border-[#3D1518] font-mono text-[10px]">
                     ↓
                   </kbd>{' '}
                   to navigate
                 </span>
                 <span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#1D2D43] border border-[#E2E8F0] dark:border-[#29384D] font-mono text-[10px]">
+                  <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#270B0E] border border-[#E8DFDF] dark:border-[#3D1518] font-mono text-[10px]">
                     ↵
                   </kbd>{' '}
                   to select
                 </span>
               </div>
               <span>
-                <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#1D2D43] border border-[#E2E8F0] dark:border-[#29384D] font-mono text-[10px]">
+                <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#270B0E] border border-[#E8DFDF] dark:border-[#3D1518] font-mono text-[10px]">
                   ESC
                 </kbd>{' '}
                 to close

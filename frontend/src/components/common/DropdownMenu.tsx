@@ -39,7 +39,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
               initial="closed"
               animate="open"
               exit="closed"
-              className={`absolute mt-2 w-48 rounded-2xl bg-white dark:bg-[#172338] border border-[#E2E8F0] dark:border-[#29384D] shadow-xl p-1.5 z-40 ${
+              className={`absolute mt-2 w-48 rounded-2xl bg-white dark:bg-[#1D0709] border border-[#E8DFDF] dark:border-[#3D1518] shadow-xl p-1.5 z-40 ${
                 align === 'right' ? 'right-0' : 'left-0'
               }`}
             >
@@ -57,7 +57,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
                     className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                       item.danger
                         ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'
-                        : 'text-[#172033] dark:text-[#F8FAFC] hover:bg-[#F5F7FB] dark:hover:bg-[#1D2D43]'
+                        : 'text-[#100001] dark:text-[#FFF7F5] hover:bg-[#FAF7F5] dark:hover:bg-[#270B0E]'
                     }`}
                   >
                     {Icon && <Icon className="w-3.5 h-3.5 shrink-0" />}

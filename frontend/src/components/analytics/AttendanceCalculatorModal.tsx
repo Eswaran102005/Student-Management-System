@@ -52,12 +52,12 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Attendance Leave Calculator" maxWidth="md">
       <div className="space-y-6">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#29384D]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#3D1518]">
           <div>
             <h4 className="text-sm font-semibold text-slate-800 dark:text-white">
               {studentName || data?.student?.fullName || 'Student Attendance Advice'}
             </h4>
-            <p className="text-xs text-slate-500 dark:text-[#A7B4C8]">Calculate eligibility and simulate leaves</p>
+            <p className="text-xs text-slate-500 dark:text-[#D4B4B6]">Calculate eligibility and simulate leaves</p>
           </div>
           <Badge variant={isEligible ? 'success' : 'danger'}>
             {isEligible ? 'Eligible' : 'Shortage Risk'}
@@ -65,7 +65,7 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
         </div>
 
         {/* Circular Progress & Metrics */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 p-4 bg-slate-50 dark:bg-[#111C2E] border border-transparent dark:border-[#29384D] rounded-xl">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 p-4 bg-slate-50 dark:bg-[#160405] border border-transparent dark:border-[#3D1518] rounded-xl">
           <div className="relative w-36 h-36 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128">
               {/* Background Ring */}
@@ -73,7 +73,7 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
                 cx="64"
                 cy="64"
                 r={radius}
-                className="text-slate-200 dark:text-[#29384D] stroke-current"
+                className="text-slate-200 dark:text-[#3D1518] stroke-current"
                 strokeWidth="10"
                 fill="transparent"
               />
@@ -83,7 +83,7 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
                 cy="64"
                 r={radius}
                 className={`transition-all duration-500 stroke-current ${
-                  isEligible ? 'text-indigo-600 dark:text-[#60A5FA]' : 'text-rose-500'
+                  isEligible ? 'text-indigo-600 dark:text-[#FFEF93]' : 'text-rose-500'
                 }`}
                 strokeWidth="10"
                 strokeDasharray={circumference}
@@ -94,22 +94,22 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
             </svg>
             <div className="absolute flex flex-col items-center justify-center text-center">
               <span className="text-2xl font-bold text-slate-900 dark:text-white">{projectedPct}%</span>
-              <span className="text-[10px] text-slate-500 dark:text-[#A7B4C8] uppercase tracking-wider font-semibold">
+              <span className="text-[10px] text-slate-500 dark:text-[#D4B4B6] uppercase tracking-wider font-semibold">
                 Projected
               </span>
             </div>
           </div>
 
-          <div className="space-y-2 text-xs text-slate-600 dark:text-[#A7B4C8] sm:w-48">
-            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#29384D]">
+          <div className="space-y-2 text-xs text-slate-600 dark:text-[#D4B4B6] sm:w-48">
+            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#3D1518]">
               <span>Current Attendance:</span>
               <span className="font-semibold text-slate-900 dark:text-white">{currentPct}%</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#29384D]">
+            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#3D1518]">
               <span>Required Threshold:</span>
-              <span className="font-semibold text-indigo-700 dark:text-[#60A5FA]">{targetThreshold}%</span>
+              <span className="font-semibold text-indigo-700 dark:text-[#FFEF93]">{targetThreshold}%</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#29384D]">
+            <div className="flex justify-between py-1 border-b border-slate-200 dark:border-[#3D1518]">
               <span>Hours Attended:</span>
               <span className="font-semibold text-slate-900 dark:text-white">{data?.effectivePresentHours || 0} hrs</span>
             </div>
@@ -149,9 +149,9 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
         {/* Interactive Sliders */}
         <div className="space-y-4 pt-1">
           <div>
-            <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-[#A7B4C8] mb-1">
+            <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-[#D4B4B6] mb-1">
               <span>Simulate Absence:</span>
-              <span className="text-indigo-600 dark:text-[#60A5FA] font-bold">{simulatedHours} Hour(s)</span>
+              <span className="text-indigo-600 dark:text-[#FFEF93] font-bold">{simulatedHours} Hour(s)</span>
             </div>
             <input
               type="range"
@@ -160,7 +160,7 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
               step="1"
               value={simulatedHours}
               onChange={(e) => setSimulatedHours(parseInt(e.target.value, 10))}
-              className="w-full accent-indigo-600 h-2 bg-slate-200 dark:bg-[#29384D] rounded-lg cursor-pointer"
+              className="w-full accent-indigo-600 h-2 bg-slate-200 dark:bg-[#3D1518] rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1">
               <span>0 hrs (No leave)</span>
@@ -170,9 +170,9 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-[#A7B4C8] mb-1">
+            <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-[#D4B4B6] mb-1">
               <span>Target Eligibility Threshold:</span>
-              <span className="text-indigo-600 dark:text-[#60A5FA] font-bold">{targetThreshold}%</span>
+              <span className="text-indigo-600 dark:text-[#FFEF93] font-bold">{targetThreshold}%</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[75, 80, 85].map((t) => (
@@ -182,8 +182,8 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
                   onClick={() => setTargetThreshold(t)}
                   className={`py-1.5 text-xs rounded-lg font-medium border transition-colors ${
                     targetThreshold === t
-                      ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
-                      : 'bg-white dark:bg-[#111C2E] text-slate-700 dark:text-[#A7B4C8] border-slate-300 dark:border-[#29384D] hover:bg-slate-50 dark:hover:bg-[#291b24]'
+                      ? 'bg-[#DC0208] text-white border-[#DC0208] shadow-sm'
+                      : 'bg-white dark:bg-[#160405] text-slate-700 dark:text-[#D4B4B6] border-slate-300 dark:border-[#3D1518] hover:bg-slate-50 dark:hover:bg-[#291b24]'
                   }`}
                 >
                   {t}% Regular
@@ -194,7 +194,7 @@ export const AttendanceCalculatorModal: React.FC<AttendanceCalculatorModalProps>
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#29384D]">
+        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-[#3D1518]">
           <Button variant="secondary" size="sm" onClick={onClose}>
             Close
           </Button>

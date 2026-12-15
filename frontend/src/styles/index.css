@@ -4,57 +4,59 @@
 
 @layer base {
   :root {
-    /* Enterprise Light Theme Tokens */
-    --bg-page: #F5F7FB;
+    /* Enterprise Light Theme Tokens (Warm Ivory + Black Red Ink + Crimson + Champagne) */
+    --bg-page: #FAF7F5;
     --bg-sidebar: #FFFFFF;
     --surface-card: #FFFFFF;
-    --surface-elevated: #F8FAFC;
-    --surface-hover: #F1F5F9;
-    --surface-blush: #ECFEFF;
-    --border-subtle: #E2E8F0;
-    --border-hover: #2563EB;
-    --text-primary: #172033;
-    --text-secondary: #64748B;
-    --text-muted: #64748B;
-    --accent-cyan: #2563EB;
-    --accent-turquoise: #1D4ED8;
-    --accent-blue: #2563EB;
+    --surface-elevated: #FCF8F6;
+    --surface-hover: #F5ECEA;
+    --surface-blush: #FFF5F5;
+    --border-subtle: #E8DFDF;
+    --border-hover: #DC0208;
+    --text-primary: #100001;
+    --text-secondary: #6B5557;
+    --text-muted: #8C7274;
+    --accent-cyan: #DC0208;
+    --accent-turquoise: #FFEF93;
+    --accent-blue: #DC0208;
     --status-success: #059669;
     --status-warning: #D97706;
-    --status-error: #DC2626;
-    --status-info: #2563EB;
-    --accent-glow: rgba(8, 145, 178, 0.10);
+    --status-error: #DC0208;
+    --status-info: #DC0208;
+    --accent-glow: rgba(220, 2, 8, 0.10);
     /* Backward-compatible semantic aliases */
-    --brand-burgundy: #2563EB;
-    --brand-wine: #1D4ED8;
-    --brand-slate: #172033;
+    --brand-burgundy: #DC0208;
+    --brand-wine: #B80207;
+    --brand-slate: #100001;
+    --accent-champagne: #FFEF93;
   }
 
   .dark {
-    /* Enterprise Dark Navy + Cyan + Turquoise Theme Tokens */
-    --bg-page: #080F1D;
-    --bg-sidebar: #111827;
-    --surface-card: #172338;
-    --surface-elevated: #1D2D43;
-    --surface-hover: #1D2D43;
-    --surface-blush: #132A3E;
-    --border-subtle: #29384D;
-    --border-hover: #60A5FA;
-    --text-primary: #F8FAFC;
-    --text-secondary: #A7B4C8;
-    --text-muted: #8FA1B8;
-    --accent-cyan: #60A5FA;
-    --accent-turquoise: #3B82F6;
-    --accent-blue: #2495E8;
+    /* Luxury Black Red (#100001) + Crimson Red (#DC0208) + Champagne Yellow (#FFEF93) */
+    --bg-page: #100001;
+    --bg-sidebar: #160405;
+    --surface-card: #1D0709;
+    --surface-elevated: #270B0E;
+    --surface-hover: #270B0E;
+    --surface-blush: #270B0E;
+    --border-subtle: #3D1518;
+    --border-hover: #DC0208;
+    --text-primary: #FFF7F5;
+    --text-secondary: #D4B4B6;
+    --text-muted: #A88487;
+    --accent-cyan: #DC0208;
+    --accent-turquoise: #FFEF93;
+    --accent-blue: #DC0208;
     --status-success: #34D399;
-    --status-warning: #FBBF24;
-    --status-error: #F87171;
-    --status-info: #60A5FA;
-    --accent-glow: rgba(34, 184, 230, 0.14);
+    --status-warning: #FFEF93;
+    --status-error: #FF6B6B;
+    --status-info: #FFEF93;
+    --accent-glow: rgba(220, 2, 8, 0.20);
     /* Backward-compatible semantic aliases */
-    --brand-burgundy: #60A5FA;
-    --brand-wine: #3B82F6;
-    --brand-slate: #2495E8;
+    --brand-burgundy: #DC0208;
+    --brand-wine: #B80207;
+    --brand-slate: #FFEF93;
+    --accent-champagne: #FFEF93;
   }
 
   .high-contrast {
@@ -63,23 +65,23 @@
     --surface-card: #0a0a0a;
     --surface-elevated: #141414;
     --surface-hover: #1a1a1a;
-    --surface-blush: #082f49;
+    --surface-blush: #1f0406;
     --border-subtle: #ffffff;
-    --border-hover: #38bdf8;
+    --border-hover: #FFEF93;
     --text-primary: #ffffff;
     --text-secondary: #f3f4f6;
     --text-muted: #d1d5db;
-    --accent-cyan: #38bdf8;
-    --accent-turquoise: #2dd4bf;
-    --accent-blue: #60a5fa;
+    --accent-cyan: #DC0208;
+    --accent-turquoise: #FFEF93;
+    --accent-blue: #FFEF93;
     --status-success: #34d399;
-    --status-warning: #fbbf24;
-    --status-error: #f87171;
-    --status-info: #60a5fa;
-    --accent-glow: rgba(56, 189, 248, 0.2);
-    --brand-burgundy: #38bdf8;
-    --brand-wine: #2dd4bf;
-    --brand-slate: #60a5fa;
+    --status-warning: #FFEF93;
+    --status-error: #ff6b6b;
+    --status-info: #FFEF93;
+    --accent-glow: rgba(255, 239, 147, 0.25);
+    --brand-burgundy: #DC0208;
+    --brand-wine: #FFEF93;
+    --brand-slate: #FFEF93;
   }
 
   body {
@@ -148,58 +150,58 @@ html.theme-transition *::after {
   .dark .crimson-card,
   .dark .glass-card,
   .dark .stitch-card {
-    background: linear-gradient(180deg, rgba(23, 36, 56, 0.96) 0%, rgba(20, 32, 50, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(29, 7, 9, 0.98) 0%, rgba(22, 4, 5, 0.99) 100%);
     border-color: var(--border-subtle);
-    box-shadow: 0 8px 28px -6px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 239, 147, 0.05);
   }
 
   .edu-card:hover,
   .crimson-card:hover {
-    border-color: rgba(8, 145, 178, 0.45);
-    box-shadow: 0 10px 28px -6px rgba(8, 145, 178, 0.12);
+    border-color: rgba(220, 2, 8, 0.45);
+    box-shadow: 0 10px 28px -6px rgba(220, 2, 8, 0.12);
   }
 
   .dark .edu-card:hover,
   .dark .crimson-card:hover {
-    border-color: rgba(34, 184, 230, 0.45);
-    box-shadow: 0 12px 32px -8px rgba(34, 184, 230, 0.16), 0 8px 24px -6px rgba(2, 6, 23, 0.65);
+    border-color: rgba(220, 2, 8, 0.55);
+    box-shadow: 0 12px 32px -8px rgba(220, 2, 8, 0.18), 0 8px 24px -6px rgba(0, 0, 0, 0.75);
   }
 
   .crimson-card-active {
-    border-color: var(--accent-cyan);
-    box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.16), 0 8px 24px -4px rgba(8, 145, 178, 0.14);
+    border-color: #DC0208;
+    box-shadow: 0 0 0 2px rgba(220, 2, 8, 0.18), 0 8px 24px -4px rgba(220, 2, 8, 0.14);
   }
 
   .dark .crimson-card-active {
-    border-color: var(--accent-cyan);
-    box-shadow: 0 0 0 2px rgba(34, 184, 230, 0.22), 0 8px 24px -4px rgba(34, 184, 230, 0.18);
+    border-color: #DC0208;
+    box-shadow: 0 0 0 2px rgba(220, 2, 8, 0.26), 0 8px 24px -4px rgba(255, 239, 147, 0.12);
   }
 
   .crimson-surface-blush {
-    background: linear-gradient(135deg, rgba(244, 247, 251, 0.95), rgba(236, 254, 255, 0.7));
+    background: linear-gradient(135deg, rgba(250, 247, 245, 0.95), rgba(255, 245, 245, 0.85));
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
   }
 
   .dark .crimson-surface-blush {
-    background: linear-gradient(135deg, rgba(23, 36, 56, 0.95), rgba(29, 45, 67, 0.8));
+    background: linear-gradient(135deg, rgba(29, 7, 9, 0.95), rgba(39, 11, 14, 0.85));
     border-color: var(--border-subtle);
   }
 }
 
 .toggle-morph {
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @keyframes cyan-glow {
   0% {
-    box-shadow: 0 0 0 0 rgba(34, 184, 230, 0.42);
+    box-shadow: 0 0 0 0 rgba(220, 2, 8, 0.42);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(34, 184, 230, 0);
+    box-shadow: 0 0 0 12px rgba(220, 2, 8, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(34, 184, 230, 0);
+    box-shadow: 0 0 0 0 rgba(220, 2, 8, 0);
   }
 }
 
@@ -218,18 +220,18 @@ html.theme-transition *::after {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #D6C9C9;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #29384D;
+  background: #3D1518;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
+  background: #DC0208;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #60A5FA;
+  background: #DC0208;
 }

@@ -15,11 +15,11 @@ export interface BreadcrumbsProps {
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items = [], className = '' }) => {
   return (
     <nav aria-label="Breadcrumb" className={`flex items-center ${className}`}>
-      <ol className="flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#A7B4C8]">
+      <ol className="flex items-center gap-1.5 text-xs text-[#6B5557] dark:text-[#D4B4B6]">
         <li>
           <Link
             to="/"
-            className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors flex items-center"
+            className="hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors flex items-center"
             title="Home"
           >
             <Home className="w-3.5 h-3.5" />
@@ -29,15 +29,15 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items = [], className 
           const isLast = idx === items.length - 1;
           return (
             <li key={idx} className="flex items-center gap-1.5">
-              <ChevronRight className="w-3 h-3 text-[#64748B]/60 dark:text-[#A7B4C8]/60" />
+              <ChevronRight className="w-3 h-3 text-[#6B5557]/60 dark:text-[#D4B4B6]/60" />
               {isLast || !crumb.href ? (
-                <span className="font-semibold text-[#172033] dark:text-[#F8FAFC] truncate max-w-[200px]">
+                <span className="font-semibold text-[#100001] dark:text-[#FFF7F5] truncate max-w-[200px]">
                   {crumb.label}
                 </span>
               ) : (
                 <Link
                   to={crumb.href}
-                  className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors truncate max-w-[180px]"
+                  className="hover:text-[#DC0208] dark:hover:text-[#FFEF93] transition-colors truncate max-w-[180px]"
                 >
                   {crumb.label}
                 </Link>

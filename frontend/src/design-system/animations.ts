@@ -170,7 +170,7 @@ export const cardHoverVariants: Variants = {
   },
   hover: {
     y: -2,
-    boxShadow: '0 10px 24px -4px rgba(37, 99, 235, 0.12)',
+    boxShadow: '0 10px 24px -4px rgba(220, 2, 8, 0.12)',
     transition: { duration: 0.18, ease: [0.2, 0.8, 0.2, 1] },
   },
 };

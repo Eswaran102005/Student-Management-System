@@ -176,10 +176,10 @@ export const OtpInput: React.FC<OtpInputProps> = ({
                 hasError
                   ? 'border-[#DC2626] dark:border-[#F87171] bg-red-50/50 dark:bg-red-950/20 text-red-700 dark:text-red-300 ring-2 ring-[#DC2626]/20'
                   : isFocused
-                  ? 'border-[#2563EB] dark:border-[#60A5FA] bg-white dark:bg-[#172338] ring-2 ring-[#2563EB]/20 dark:ring-[#60A5FA]/25 shadow-[0_6px_20px_rgba(37,99,235,0.14)] z-10'
+                  ? 'border-[#DC0208] dark:border-[#FFEF93] bg-white dark:bg-[#1D0709] ring-2 ring-[#DC0208]/20 dark:ring-[#FFEF93]/25 shadow-[0_6px_20px_rgba(220,2,8,0.14)] z-10'
                   : isFilled
-                  ? 'border-[#2563EB]/50 dark:border-[#60A5FA]/50 bg-white dark:bg-[#172338] shadow-xs'
-                  : 'border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] hover:border-[#2563EB]/40 dark:hover:border-[#60A5FA]/40'
+                  ? 'border-[#DC0208]/50 dark:border-[#FFEF93]/50 bg-white dark:bg-[#1D0709] shadow-xs'
+                  : 'border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] hover:border-[#DC0208]/40 dark:hover:border-[#FFEF93]/40'
               } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
               onClick={() => {
                 if (!disabled) {
@@ -204,7 +204,7 @@ export const OtpInput: React.FC<OtpInputProps> = ({
                           ease: [0.16, 1, 0.3, 1], // Smooth fluid reveal
                         }
                   }
-                  className="absolute inset-0 bg-gradient-to-t from-[#2563EB]/12 via-[#2563EB]/6 to-transparent dark:from-[#2563EB]/30 dark:via-[#2563EB]/12 dark:to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#DC0208]/12 via-[#DC0208]/6 to-transparent dark:from-[#DC0208]/30 dark:via-[#DC0208]/12 dark:to-transparent"
                 />
 
                 {/* Subtle success glow when fully completed */}
@@ -227,7 +227,7 @@ export const OtpInput: React.FC<OtpInputProps> = ({
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.65, y: -3 }}
                       transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-xl sm:text-2xl font-mono font-extrabold text-[#2563EB] dark:text-[#60A5FA] pointer-events-none"
+                      className="text-xl sm:text-2xl font-mono font-extrabold text-[#DC0208] dark:text-[#FFEF93] pointer-events-none"
                     >
                       {digit}
                     </motion.span>
@@ -237,10 +237,10 @@ export const OtpInput: React.FC<OtpInputProps> = ({
                       initial={{ opacity: 0 }}
                       animate={{ opacity: [0, 1, 0] }}
                       transition={{ repeat: Infinity, duration: 0.9, ease: 'easeInOut' }}
-                      className="w-0.5 h-5 sm:h-6 bg-[#2563EB] dark:bg-[#60A5FA] rounded-full inline-block pointer-events-none"
+                      className="w-0.5 h-5 sm:h-6 bg-[#DC0208] dark:bg-[#FFEF93] rounded-full inline-block pointer-events-none"
                     />
                   ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E2E8F0] dark:bg-[#29384D] pointer-events-none" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E8DFDF] dark:bg-[#3D1518] pointer-events-none" />
                   )}
                 </AnimatePresence>
               </div>

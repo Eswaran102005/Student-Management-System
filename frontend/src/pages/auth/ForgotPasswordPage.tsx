@@ -31,8 +31,8 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] dark:bg-[#111C2E] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
-      <div className="absolute top-1/4 -left-36 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-[#FAF7F5] dark:bg-[#160405] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden transition-colors">
+      <div className="absolute top-1/4 -left-36 w-96 h-96 bg-[#DC0208]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-36 w-96 h-96 bg-[#881144]/10 rounded-full blur-3xl pointer-events-none" />
 
       <motion.div
@@ -41,31 +41,31 @@ export const ForgotPasswordPage: React.FC = () => {
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <div className="p-8 sm:p-10 shadow-2xl border border-[#E2E8F0] dark:border-[#29384D] bg-white dark:bg-[#172338] rounded-3xl relative overflow-hidden text-left">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#881144] to-[#60A5FA]" />
+        <div className="p-8 sm:p-10 shadow-2xl border border-[#E8DFDF] dark:border-[#3D1518] bg-white dark:bg-[#1D0709] rounded-3xl relative overflow-hidden text-left">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#DC0208] via-[#881144] to-[#FFEF93]" />
 
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B] dark:text-[#A7B4C8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] mb-6 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6B5557] dark:text-[#D4B4B6] hover:text-[#DC0208] dark:hover:text-[#FFEF93] mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Login
           </Link>
 
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#881144] text-white flex items-center justify-center shadow-md">
-              <GraduationCap className="w-5 h-5 text-[#DBEAFE]" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#DC0208] to-[#881144] text-white flex items-center justify-center shadow-md">
+              <GraduationCap className="w-5 h-5 text-[#FFE3E3]" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-[#172033] dark:text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-extrabold text-[#100001] dark:text-[#FFF7F5] tracking-tight">
                 Forgot Password
               </h1>
-              <p className="text-[11px] text-[#64748B] dark:text-[#A7B4C8]">
+              <p className="text-[11px] text-[#6B5557] dark:text-[#D4B4B6]">
                 Institutional credential recovery
               </p>
             </div>
           </div>
 
-          <p className="text-xs text-[#64748B] dark:text-[#A7B4C8] mb-6 leading-relaxed">
+          <p className="text-xs text-[#6B5557] dark:text-[#D4B4B6] mb-6 leading-relaxed">
             Enter your registered institutional email address and we will dispatch a secure 30-minute password reset link.
           </p>
 
